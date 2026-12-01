@@ -7,31 +7,38 @@ import { LandingFooter } from "@/components/landing/landing-footer";
 import { getCurrent } from "@/lib/auth/session";
 import { dashboardFor } from "@/lib/permissions";
 
-const TAGLINE = "Every question you rehearse is one less surprise in the room. Preparation, organized around the job you want.";
+const TAGLINE = "Every question you rehearse out loud is one less surprise in the room. A voice interview, built around the role you want.";
 const FEATURES: { name: string; text: string; soon?: boolean }[] = [
   {
-    name: "Personalized preparation profile",
-    text: "Tell us your career stage, target role and goals. Your dashboard and next steps are built from them.",
+    name: "AI voice interviews",
+    text: "Speak your answers and hear each question read aloud, with follow-ups and rubric based feedback.",
   },
   {
-    name: "Technical and aptitude practice",
-    text: "Timed sets and explained answers across fundamentals, coding and reasoning.",
-    soon: true,
+    name: "Personalized interview profile",
+    text: "Tell us your career stage, target role and experience. Every interview is tailored to them.",
   },
   {
-    name: "Behavioral interview preparation",
+    name: "Technical and coding rounds",
+    text: "Practice coding, system design and technical questions in a realistic voice format.",
+  },
+  {
+    name: "Behavioral rounds",
     text: "Rehearse HR and behavioral questions with a clear structure for your answers.",
-    soon: true,
   },
-  { name: "Resume improvement", text: "See how your resume reads against a role and get specific, explainable edits.", soon: true },
-  { name: "AI mock interviews", text: "Practice with follow up questions and rubric based guidance on your answers.", soon: true },
-  { name: "Career skill gap analysis", text: "Compare your skills with your target role and see what to work on first.", soon: true },
+  {
+    name: "Voice delivery analysis",
+    text: "Optional pacing and filler-word metrics to help you speak more clearly.",
+  },
+  {
+    name: "Honest scorecards",
+    text: "Get a rubric based report with strengths, improvements and next steps after each interview.",
+  },
 ];
 const STEPS = [
   ["Create your account", "Sign up with your email."],
   ["Choose your career stage and target role", "Student, fresher or working professional."],
-  ["Build your preparation profile", "Add your goals and the skills you want to improve."],
-  ["Follow your preparation journey", "Your dashboard shows only what you actually did."],
+  ["Build your interview profile", "Add your experience and the skills you want to improve."],
+  ["Start a voice interview", "Give consent, then speak and hear your questions."],
 ];
 const FAQ: [string, string][] = [
   [
@@ -40,15 +47,15 @@ const FAQ: [string, string][] = [
   ],
   [
     "How does personalization work?",
-    "You choose your career stage, target role, experience level and preparation goals. Recommended next steps come from what is missing or relevant in your profile. Nothing is guessed about you.",
+    "You choose your career stage, target role and experience level. Every voice interview is generated from your profile and the role you are targeting.",
   ],
   [
-    "Are the AI features available yet?",
-    "Not yet. AI mock interviews, resume analysis and skill gap analysis are planned and marked Coming soon. Today you can create your profile, set goals and use your dashboard.",
+    "Are the AI voice interviews available now?",
+    "Yes. AI voice interviews are available today and work out of the box with your browser's built-in speech, so no API keys are required.",
   ],
   [
     "How is my account data handled?",
-    "Your details are used to personalize your preparation. Passwords are stored as hashes, and you can delete your account from Settings. See the privacy policy for more.",
+    "Your details are used to personalize your interviews. Passwords are stored as hashes. See the privacy policy for more.",
   ],
 ];
 
@@ -89,7 +96,7 @@ export default async function Home() {
               </a>
             </div>
             <p className="lp-note">
-              AI practice tools are in development. Today you can create a profile, set goals and use your dashboard.
+              Start a voice interview today. It works out of the box with your browser, so no API keys are required.
             </p>
             <Card className="lp-preview" style={{ maxWidth: 560 }}>
               <Badge>Sample layout, not real data</Badge>
@@ -163,11 +170,11 @@ export default async function Home() {
                 <h3>What you can prepare for</h3>
                 <ul className="list" style={{ marginTop: 12 }}>
                   {[
-                    "Aptitude and reasoning rounds",
-                    "Programming fundamentals and coding",
-                    "Technical and HR interviews",
+                    "Technical and coding rounds",
+                    "System design discussions",
+                    "Behavioral and HR interviews",
                     "Communication skills",
-                    "Resume preparation for a first role",
+                    "A voice interview for a first role",
                   ].map((x) => (
                     <li key={x}>{x}</li>
                   ))}
@@ -197,7 +204,7 @@ export default async function Home() {
                     "System design discussions",
                     "Behavioral and managerial questions",
                     "Career transitions to a new role or domain",
-                    "Finding and closing skill gaps",
+                    "Voice interview debriefs and scorecards",
                   ].map((x) => (
                     <li key={x}>{x}</li>
                   ))}

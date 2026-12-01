@@ -9,14 +9,13 @@ import { CAREER_STAGE_LABELS } from "@/lib/utils/labels";
 
 interface Props {
   stage: "STUDENT" | "FRESHER" | "PROFESSIONAL";
-  isAdmin?: boolean;
   children: ReactNode;
 }
 
 // Simple 24px outline icons, drawn for this project. Each shape sets its own fill and stroke.
 const S = { fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
-export function AppShell({ stage, isAdmin, children }: Props) {
+export function AppShell({ stage, children }: Props) {
   const [collapsed, setCollapsed] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const path = usePathname();
@@ -25,7 +24,6 @@ export function AppShell({ stage, isAdmin, children }: Props) {
     { href: dash, label: "Overview", icon: "i-home" },
     { href: "/mock-interviews", label: "AI Voice Interviews", icon: "i-mic" },
     { href: "/profile", label: "My Profile", icon: "i-user" },
-    ...(isAdmin ? [{ href: "/admin", label: "Administration", icon: "i-cog" }] : []),
   ];
   const current = (href: string) => path === href || path.startsWith(href + "/");
 

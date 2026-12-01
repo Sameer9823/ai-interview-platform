@@ -197,7 +197,7 @@ export function MockInterviewHistoryClient({ userId }: MockInterviewHistoryProps
       {sessions.length === 0 ? (
         <EmptyState>
           <h3>No interview sessions yet</h3>
-          <p>Start your first mock interview from the <a href="/mock-interviews/new">interview dashboard</a>.</p>
+          <p>Start your first mock interview from the <Link href="/mock-interviews/new">interview dashboard</Link>.</p>
         </EmptyState>
       ) : (
         <>

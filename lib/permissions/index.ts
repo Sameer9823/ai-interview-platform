@@ -40,8 +40,6 @@ export function authorizeRoute(pathname: string, user: SessionUser | null): Rout
   const group = groupOf(stage);
   if (under(pathname, "/student")) return group === "student" ? allow : deny(dashboardFor(stage));
   if (under(pathname, "/professional")) return group === "professional" ? allow : deny(dashboardFor(stage));
-  // Administration is a separate permission. A career stage never grants it.
-  if (under(pathname, "/admin")) return user.platformRole === "ADMIN" ? allow : deny(dashboardFor(stage));
   if (SHARED_PRIVATE.some((p) => under(pathname, p))) return allow;
 
   // Unknown private paths are denied by default.

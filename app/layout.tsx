@@ -5,8 +5,8 @@ import "./globals.css";
 
 const name = process.env.NEXT_PUBLIC_APP_NAME ?? "InterviewPilot";
 export const metadata: Metadata = {
-  title: { default: `${name}: AI interview and career preparation`, template: `%s | ${name}` },
-  description: "Improve your resume, rehearse tough interview questions and see what to work on next.",
+  title: { default: `${name}: AI voice interview`, template: `%s | ${name}` },
+  description: "Rehearse tough interview questions out loud with an AI voice interview and get rubric based feedback.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
