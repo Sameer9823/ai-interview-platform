@@ -37,13 +37,7 @@ export async function getCurrent(): Promise<{ record: CurrentUser | null; sessio
 
   const user = await db.user.findUnique({
     where: { id: payload.uid },
-    include: {
-      profile: true,
-      goals: true,
-      preference: true,
-      activityLogs: { orderBy: { createdAt: "desc" }, take: 10 },
-      notifications: { orderBy: { createdAt: "desc" }, take: 10, where: { readAt: null } },
-    },
+    include: { profile: true },
   });
 
   if (!user) return { record: null, session: null };
@@ -76,14 +70,6 @@ export async function getCurrent(): Promise<{ record: CurrentUser | null; sessio
       skills: [],
       skillsToImprove: [],
     },
-    goals: user.goals.map((g) => g.category),
-    prefs: user.preference ? {
-      theme: user.preference.theme,
-      emailNotifications: user.preference.emailNotifications,
-      productUpdates: user.preference.productUpdates,
-    } : { theme: "DARK", emailNotifications: true, productUpdates: false },
-    activity: user.activityLogs.map((a) => ({ id: a.id, title: a.type, at: a.createdAt.toISOString() })),
-    notifications: user.notifications.map((n) => ({ id: n.id, title: n.title, at: n.createdAt.toISOString(), read: !!n.readAt })),
   };
 
   return {

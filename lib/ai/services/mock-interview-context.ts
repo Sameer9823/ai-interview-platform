@@ -1,11 +1,9 @@
 import "server-only";
-import { PrismaClient } from "@prisma/client";
+import { db as prisma } from "@/lib/db/client";
 import { getAiClient, generateStructured } from "../samai-service";
 import { mockInterviewPlanSchema, type MockInterviewPlan } from "../schemas";
 import { AiServiceError } from "@/lib/ai/errors";
 import { checkUsageLimit, recordUsage } from "./usage-manager";
-
-const prisma = new PrismaClient();
 
 export interface MockInterviewContextInput {
   userId: string;
@@ -84,39 +82,11 @@ export interface MockInterviewContext {
 export async function buildMockInterviewContext(input: MockInterviewContextInput): Promise<MockInterviewContext> {
   const user = await prisma.user.findUnique({
     where: { id: input.userId },
-    include: {
-      profile: true,
-      goals: true,
-    practiceSessions: {
-         where: { status: "COMPLETED" },
-         orderBy: { createdAt: "desc" },
-         take: 20,
-        include: { questions: true, answers: { include: { evaluation: true } } },
-      },
-       assessmentAttempts: {
-         where: { status: "COMPLETED" },
-         orderBy: { submittedAt: "desc" },
-         take: 20,
-        include: { result: true },
-      },
-      preparationPlans: {
-        where: { status: "ACTIVE" },
-        take: 1,
-        orderBy: { createdAt: "desc" },
-        include: { tasks: true },
-      },
-      resumes: {
-        where: { status: "COMPLETED" },
-        take: 1,
-        orderBy: { createdAt: "desc" },
-        include: { versions: { take: 1, orderBy: { versionNumber: "desc" }, include: { extractedProfile: true } } },
-      },
-    },
+    include: { profile: true },
   });
 
   if (!user) throw new Error("User not found");
 
-  // Build user profile context
   const userProfile = {
     careerStage: user.careerStage ?? undefined,
     targetRole: user.profile?.targetRole ?? undefined,
@@ -131,139 +101,18 @@ export async function buildMockInterviewContext(input: MockInterviewContextInput
     primaryProgrammingLanguage: user.profile?.primaryProgrammingLanguage ?? undefined,
   };
 
-  // Preparation goals
-  const preparationGoals = user.goals.map(g => g.category);
-
-  // Company context
-  let company = null;
-  if (input.companyId) {
-    const c = await prisma.company.findUnique({
-      where: { id: input.companyId, publication: "PUBLISHED" },
-      select: { id: true, name: true, industry: true, hiringInfo: true, roleCategories: true, prepCategories: true },
-    });
-    company = c;
-  }
-
-  // Resume context
-  let resume = null;
-  if (input.resumeVersionId) {
-    const rv = await prisma.resumeVersion.findUnique({
-      where: { id: input.resumeVersionId },
-      include: { extractedProfile: true },
-    });
-    if (rv) {
-      resume = {
-        extractedProfile: rv.extractedProfile?.profileJson ?? null,
-        targetRole: rv.targetRole ?? undefined,
-      };
-    }
-  }
-
-  // Job description context
-  let jobDescription = null;
-  if (input.jobDescription) {
-    jobDescription = input.jobDescription;
-  }
-
-  // Previous practice analysis
-  const weakTopics = new Map<string, number>();
-  const strongTopics = new Map<string, number>();
-
-  for (const session of user.practiceSessions) {
-    for (const answer of session.answers) {
-      if (answer.evaluation) {
-        const evalData = answer.evaluation as any;
-        if (evalData.criteria) {
-          for (const criterion of evalData.criteria) {
-            const topic = session.topic || "general";
-            if (criterion.score < 70) {
-              weakTopics.set(topic, (weakTopics.get(topic) || 0) + 1);
-            } else {
-              strongTopics.set(topic, (strongTopics.get(topic) || 0) + 1);
-            }
-          }
-        }
-      }
-    }
-  }
-
-  const previousPractice = {
-    weakTopics: Array.from(weakTopics.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 10)
-      .map(([topic]) => topic),
-    strongTopics: Array.from(strongTopics.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 10)
-      .map(([topic]) => topic),
-    recentSessions: user.practiceSessions.length,
-  };
-
-  // Preparation plan context
-  let preparationPlan = null;
-  if (user.preparationPlans.length > 0) {
-    const plan = user.preparationPlans[0];
-    if (plan) {
-      const weakAreas = plan.tasks
-        .filter((t) => t.status === "TODO")
-        .map((t) => t.topic)
-        .filter(Boolean)
-        .slice(0, 10);
-      preparationPlan = {
-        goal: plan.goal,
-        recommendedTopics: plan.tasks.map((t) => t.topic).filter(Boolean),
-        weakAreas,
-      };
-    }
-  }
-
-  // Assessment history
-  let averageScore = 0;
-  const weakCategories = new Map<string, number>();
-  const strongCategories = new Map<string, number>();
-
-  for (const attempt of user.assessmentAttempts) {
-    if (attempt.result && attempt.percentage !== null) {
-      averageScore += attempt.percentage;
-      for (const breakdown of (attempt.result as any).breakdown || []) {
-        if (breakdown.isCorrect === true) {
-          strongCategories.set(breakdown.category || "general", (strongCategories.get(breakdown.category || "general") || 0) + 1);
-        } else if (breakdown.isCorrect === false) {
-          weakCategories.set(breakdown.category || "general", (weakCategories.get(breakdown.category || "general") || 0) + 1);
-        }
-      }
-    }
-  }
-
-  if (user.assessmentAttempts.length > 0) {
-    averageScore = averageScore / user.assessmentAttempts.length;
-  }
-
-  const assessmentHistory = {
-    averageScore,
-    weakCategories: Array.from(weakCategories.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 10)
-      .map(([cat]) => cat),
-    strongCategories: Array.from(strongCategories.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 10)
-      .map(([cat]) => cat),
-  };
-
-  // Determine target role
   const targetRoleFinal = input.targetRole || user.profile?.targetRole || "Software Engineer";
 
   return {
     userProfile,
-    preparationGoals,
+    preparationGoals: [],
     targetRole: targetRoleFinal,
-    company,
-    resume,
-    jobDescription,
-    previousPractice,
-    preparationPlan,
-    assessmentHistory,
+    company: null,
+    resume: null,
+    jobDescription: input.jobDescription ?? null,
+    previousPractice: { weakTopics: [], strongTopics: [], recentSessions: 0 },
+    preparationPlan: null,
+    assessmentHistory: { averageScore: 0, weakCategories: [], strongCategories: [] },
     mode: input.mode,
     targetRoleFinal,
     difficulty: input.difficulty,

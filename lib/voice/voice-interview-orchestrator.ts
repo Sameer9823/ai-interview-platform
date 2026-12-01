@@ -1,13 +1,11 @@
 import "server-only";
-import { PrismaClient } from "@prisma/client";
+import { db as prisma } from "@/lib/db/client";
 import { TranscriptionProvider, SynthesisProvider } from "./voice-provider";
 import { getAiClient, generateStructured, generateText } from "@/lib/ai/samai-service";
 import { AiServiceError } from "@/lib/ai/errors";
 import { createTranscriptionProvider } from "./transcription-service";
 import { createSynthesisProvider } from "./synthesis-service";
 import { createVoiceConsentLog, updateVoiceConsentLog } from "@/lib/voice/consent-service";
-
-const prisma = new PrismaClient();
 
 export interface VoiceInterviewConfig {
   mode: string;

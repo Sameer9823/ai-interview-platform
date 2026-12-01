@@ -1,13 +1,11 @@
 import "server-only";
-import { PrismaClient } from "@prisma/client";
+import { db as prisma } from "@/lib/db/client";
 import { generateMockInterviewPlan } from "./mock-interview-context";
 import { generateMockInterviewQuestion, generateFollowUpQuestion, generateHint } from "./mock-interview-question-generator";
 import { evaluateMockInterviewAnswer, evaluateCodingAnswer, evaluateSQLAnswer } from "./mock-interview-evaluation";
 import { generateMockInterviewReport, buildDeterministicReport } from "./mock-interview-report";
 import { checkUsageLimit, recordUsage } from "./usage-manager";
 import { AiServiceError } from "@/lib/ai/errors";
-
-const prisma = new PrismaClient();
 
 export interface CreateMockInterviewInput {
   userId: string;
@@ -54,8 +52,6 @@ export async function createMockInterview(input: CreateMockInterviewInput) {
       mode: input.mode as any,
       targetRole: input.targetRole,
       careerLevel: input.careerLevel as any,
-      companyId: input.companyId,
-      resumeVersionId: input.resumeVersionId,
       jobDescriptionSnapshot: input.jobDescription ? { text: input.jobDescription } : undefined,
       contextSnapshot: {
         userId: input.userId,

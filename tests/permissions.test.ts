@@ -13,8 +13,6 @@ const student = mk("STUDENT"),
   fresher = mk("FRESHER"),
   pro = mk("PROFESSIONAL");
 
-const adminUser = mk("PROFESSIONAL", { platformRole: "ADMIN" });
-
 describe("dashboards", () => {
   it("students and freshers share a dashboard, professionals have their own", () => {
     expect(groupOf("STUDENT")).toBe("student");
@@ -31,7 +29,7 @@ describe("authorizeRoute", () => {
   });
   it("sends signed out visitors to sign in and remembers the page", () => {
     expect(authorizeRoute("/student/dashboard", null)).toEqual({ allowed: false, redirectTo: "/sign-in?next=%2Fstudent%2Fdashboard" });
-    for (const p of ["/profile", "/goals", "/settings/security", "/library"]) expect(authorizeRoute(p, null).allowed).toBe(false);
+    for (const p of ["/profile", "/mock-interviews"]) expect(authorizeRoute(p, null).allowed).toBe(false);
   });
   it("shows auth pages only to signed out visitors", () => {
     expect(authorizeRoute("/sign-in", null)).toEqual({ allowed: true });
@@ -69,48 +67,15 @@ describe("authorizeRoute", () => {
     expect(authorizeRoute("/onboarding", pro)).toEqual({ allowed: false, redirectTo: "/professional/dashboard" });
   });
   it("lets signed in users reach the shared private pages", () => {
-    for (const p of ["/profile", "/goals", "/library", "/assessments", "/mock-interviews", "/resume", "/settings/security"]) {
+    for (const p of ["/profile", "/mock-interviews"]) {
       expect(authorizeRoute(p, student)).toEqual({ allowed: true });
       expect(authorizeRoute(p, pro)).toEqual({ allowed: true });
     }
   });
   it("denies unknown private paths and anything recruiter related", () => {
-    for (const p of ["/admin", "/recruiter/dashboard", "/jobs", "/candidates"]) expect(authorizeRoute(p, pro).allowed).toBe(false);
+    for (const p of ["/recruiter/dashboard", "/jobs", "/candidates"]) expect(authorizeRoute(p, pro).allowed).toBe(false);
   });
   it("platform admin does not bypass stage routing", () => {
     expect(authorizeRoute("/student/dashboard", mk("PROFESSIONAL", { platformRole: "ADMIN" })).allowed).toBe(false);
-  });
-
-  it("published content pages are public, and bookmarks are private", () => {
-    for (const p of [
-      "/companies",
-      "/companies/google",
-      "/questions",
-      "/questions/two-sum-indices",
-      "/interview-experiences",
-      "/interview-experiences/x",
-      "/topics/sql",
-    ]) {
-      expect(authorizeRoute(p, null)).toEqual({ allowed: true });
-      expect(authorizeRoute(p, student)).toEqual({ allowed: true });
-    }
-    expect(authorizeRoute("/saved", null).allowed).toBe(false);
-    expect(authorizeRoute("/saved", student)).toEqual({ allowed: true });
-  });
-  it("does not treat look alike prefixes as public", () => {
-    for (const p of ["/companies-private", "/questionsx", "/topicsx"]) expect(authorizeRoute(p, null).allowed).toBe(false);
-  });
-  it("keeps /admin for administrators only, whatever the career stage", () => {
-    for (const p of ["/admin", "/admin/questions", "/admin/imports/123"]) {
-      expect(authorizeRoute(p, null)).toEqual({ allowed: false, redirectTo: `/sign-in?next=${encodeURIComponent(p)}` });
-      expect(authorizeRoute(p, student)).toEqual({ allowed: false, redirectTo: "/student/dashboard" });
-      expect(authorizeRoute(p, fresher).allowed).toBe(false);
-      expect(authorizeRoute(p, pro)).toEqual({ allowed: false, redirectTo: "/professional/dashboard" });
-      expect(authorizeRoute(p, adminUser)).toEqual({ allowed: true });
-    }
-    expect(authorizeRoute("/administrator", adminUser).allowed).toBe(false);
-  });
-  it("sends an admin who has not finished onboarding to onboarding first", () => {
-    expect(authorizeRoute("/admin", mk(null, { platformRole: "ADMIN" }))).toEqual({ allowed: false, redirectTo: "/onboarding" });
   });
 });

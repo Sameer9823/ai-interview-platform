@@ -30,15 +30,11 @@ export async function signUpAction(_: FormState, fd: FormData): Promise<FormStat
       email,
       name: parsed.data.name,
       passwordHash,
+      // shortcut: no email verification yet, build before public launch
       emailVerified: new Date(),
       platformRole: devAdmin ? "ADMIN" : "NONE",
       profile: { create: { preferredLanguage: "en", skillsToImprove: [] } },
-      preference: { create: { theme: "DARK", emailNotifications: true, productUpdates: false } },
     },
-  });
-
-  await db.activityLog.create({
-    data: { userId: user.id, type: "ACCOUNT_CREATED", metadata: { name: user.name } },
   });
 
   await createSession(user.id);
@@ -60,7 +56,6 @@ export async function signInAction(_: FormState, fd: FormData): Promise<FormStat
   if (!user || !ok) return { formError: "Email or password is incorrect.", values };
 
   resetRateLimit(key);
-  await db.activityLog.create({ data: { userId: user.id, type: "SIGNED_IN" } });
   await createSession(user.id);
   redirect(safeRedirect(values.next, user.careerStage ? dashboardFor(user.careerStage) : "/onboarding"));
 }

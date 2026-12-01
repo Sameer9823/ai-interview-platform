@@ -1,9 +1,8 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 import type { Provider } from "samai-sdk";
 import { buildClient, generateStructuredWith } from "@/lib/ai/samai-service";
 import { AiServiceError } from "@/lib/ai/errors";
-import { normalizeText, jaccardSimilarity } from "@/lib/ai/services/question-generator";
 import { checkObjectiveAnswer, scoreToBand } from "@/lib/ai/services/answer-evaluator";
 import { validateLengths, getLimitsConfig } from "@/lib/ai/services/usage-manager";
 import { wrapUntrusted } from "@/lib/ai/prompts-base";
@@ -32,37 +31,6 @@ function mockProvider(replies: string[]) {
   };
   return { provider, calls };
 }
-
-describe("Question Generator - Duplicate Detection", () => {
-  it("normalizes text correctly", () => {
-    expect(normalizeText("Hello, World!")).toBe("hello world");
-    expect(normalizeText("  Multiple   Spaces  ")).toBe("multiple spaces");
-    expect(normalizeText("Special@#$Chars")).toBe("special chars");
-  });
-
-  it("calculates Jaccard similarity", () => {
-    expect(jaccardSimilarity("hello world", "hello world")).toBe(1);
-    expect(jaccardSimilarity("hello world", "world hello")).toBe(1);
-    expect(jaccardSimilarity("hello world", "goodbye world")).toBeCloseTo(0.33, 1);
-    expect(jaccardSimilarity("hello", "world")).toBe(0);
-    expect(jaccardSimilarity("", "")).toBe(1);
-    expect(jaccardSimilarity("", "hello")).toBe(0);
-  });
-
-  it("filters duplicates above threshold", async () => {
-    const { findDuplicates } = await import("@/lib/ai/services/question-generator");
-    const newQuestions = [
-      { text: "What is a binary tree?", type: "SHORT_ANSWER", difficulty: "BEGINNER" as const, topic: "Trees", subtopic: "", skills: [], estimatedMinutes: 5, hints: [], answerOutline: "", explanation: "", exampleAnswer: "", codeSolution: "", codeLanguage: "", testCases: [], rubric: [], sourceReferences: [] },
-      { text: "What is a binary search tree?", type: "SHORT_ANSWER", difficulty: "BEGINNER" as const, topic: "Trees", subtopic: "", skills: [], estimatedMinutes: 5, hints: [], answerOutline: "", explanation: "", exampleAnswer: "", codeSolution: "", codeLanguage: "", testCases: [], rubric: [], sourceReferences: [] },
-    ];
-    const existing = [
-      { text: "What is a binary tree?" },
-    ];
-    const filtered = await findDuplicates(newQuestions, existing);
-    expect(filtered.length).toBe(1);
-    expect(filtered[0]?.text).toBe("What is a binary search tree?");
-  });
-});
 
 describe("Answer Evaluator - Deterministic Checking", () => {
   it("correctly identifies MCQ answers", () => {

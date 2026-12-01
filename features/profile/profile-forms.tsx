@@ -1,11 +1,10 @@
 "use client";
 import { useActionState } from "react";
-import { updateProfileAction, updateGoalsAction, updatePreferencesAction, deleteAccountAction } from "./actions";
+import { updateProfileAction } from "./actions";
 import { Button } from "@/components/ui/button";
-import { ChoiceGroup } from "@/components/ui/choice-group";
 import { SelectField, TextField } from "@/components/ui/field";
 import { Card } from "@/components/ui/misc";
-import { DOMAIN_SUGGESTIONS, EDUCATION_LABELS, EXPERIENCE_LEVEL_LABELS, GOAL_LABELS } from "@/lib/utils/labels";
+import { DOMAIN_SUGGESTIONS, EDUCATION_LABELS, EXPERIENCE_LEVEL_LABELS } from "@/lib/utils/labels";
 import type { Profile } from "@/lib/data/profile-mapper";
 import type { FormState } from "@/lib/utils/form";
 
@@ -107,87 +106,6 @@ export function ProfileForm({ professional, name, profile }: { professional: boo
           </Button>
         </div>
         <Status s={s} />
-      </form>
-    </Card>
-  );
-}
-
-export function GoalsForm({ goals }: { goals: string[] }) {
-  const [s, action, pending] = useActionState(updateGoalsAction, init);
-  return (
-    <Card style={{ maxWidth: 560 }}>
-      <form action={action}>
-        <ChoiceGroup
-          legend="What do you want to prepare for? Pick any that apply."
-          name="goals"
-          type="checkbox"
-          defaultValue={goals}
-          error={s.errors?.goals}
-          options={Object.entries(GOAL_LABELS).map(([value, label]) => ({ value, label }))}
-        />
-        <div className="row">
-          <Button type="submit" disabled={pending}>
-            {pending ? "Saving" : "Save goals"}
-          </Button>
-        </div>
-        <Status s={s} />
-      </form>
-    </Card>
-  );
-}
-
-export function PreferencesForm({ prefs }: { prefs: { theme: string; emailNotifications: boolean; productUpdates: boolean } }) {
-  const [s, action, pending] = useActionState(updatePreferencesAction, init);
-  return (
-    <Card style={{ maxWidth: 560 }}>
-      <form action={action}>
-        <div className="sw">
-          <label htmlFor="emailNotifications" style={{ margin: 0 }}>
-            Email notifications<div className="hint">Account and security messages.</div>
-          </label>
-          <input id="emailNotifications" name="emailNotifications" type="checkbox" defaultChecked={prefs.emailNotifications} />
-        </div>
-        <div className="sw">
-          <label htmlFor="productUpdates" style={{ margin: 0 }}>
-            Product updates<div className="hint">News about new tools.</div>
-          </label>
-          <input id="productUpdates" name="productUpdates" type="checkbox" defaultChecked={prefs.productUpdates} />
-        </div>
-        <SelectField
-          id="theme"
-          label="Theme"
-          options={{ DARK: "Dark", LIGHT: "Light" }}
-          defaultValue={prefs.theme}
-          error={s.errors?.theme}
-        />
-        <div className="row">
-          <Button type="submit" disabled={pending}>
-            {pending ? "Saving" : "Save preferences"}
-          </Button>
-        </div>
-        <Status s={s} />
-      </form>
-    </Card>
-  );
-}
-
-export function DeleteAccountForm() {
-  const [s, action, pending] = useActionState(deleteAccountAction, init);
-  const e = s.errors ?? {};
-  return (
-    <Card style={{ maxWidth: 560, marginTop: 16, borderColor: "var(--err)" }}>
-      <h3>Delete account</h3>
-      <p className="sm mut" style={{ marginTop: 4 }}>
-        Removes your profile, goals, preferences and activity. This cannot be undone.
-      </p>
-      <form action={action} noValidate>
-        <TextField id="password" label="Password" type="password" autoComplete="current-password" error={e.password} />
-        <TextField id="confirmation" label="Type DELETE to confirm" autoComplete="off" error={e.confirmation} />
-        <div className="row">
-          <Button type="submit" variant="danger" disabled={pending}>
-            {pending ? "Deleting" : "Delete account"}
-          </Button>
-        </div>
       </form>
     </Card>
   );
