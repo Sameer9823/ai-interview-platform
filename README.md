@@ -1,17 +1,11 @@
-# InterviewPilot
+# InterviewPilot — AI Voice Interview
 
-AI interview and career preparation for students, freshers and working professionals.
+One product: an AI voice interview. Sign up, onboard, configure a voice
+interview, give consent, speak and hear questions, get an evaluation and a
+report.
 
-- **Phase 1** (done): landing page, authentication, onboarding, two dashboards, profile, goals, settings, Samai AI service layer.
-- **Phase 2** (done): company knowledge base, question bank, interview experiences, source registry, authorized imports, admin area, search, bookmarks.
-- **Phase 3** (done): AI question generation, assessments, resume analysis, mock interviews, voice interviews.
-- **Phase 4-8** (done): career roadmaps, gamification, community, study groups, career opportunities, application tracking.
-- **Phase 11** (done): career opportunities, job discovery, application tracking.
-- **Phase 12** (done): career intelligence, placement readiness, personalized progress insights.
-
-No recruiter accounts, hiring workflows or employer features exist. Companies are reference entries for preparation.
-
-Next.js (App Router), React 19, TypeScript strict, Zod 3, Prisma schema for PostgreSQL, samai-sdk 0.3.7.
+Next.js (App Router), React 19, TypeScript strict, Zod 3, Prisma schema for
+PostgreSQL, samai-sdk 0.3.7.
 
 ## Run it
 
@@ -19,67 +13,44 @@ Next.js (App Router), React 19, TypeScript strict, Zod 3, Prisma schema for Post
     cp .env.example .env        # set AUTH_SECRET
     npm run dev                 # http://localhost:3000
 
-The app runs with no database and no AI key. To try the admin area locally, add `ALLOW_DEV_ADMIN=1` and `DEV_ADMIN_EMAIL=you@example.com` to `.env`, sign up with that email, and open `/admin`. This shortcut is for local development only.
+The app runs with no database and no AI key. Voice works out of the box with the
+`BROWSER_NATIVE` provider (browser speech recognition and speech synthesis), so
+no API keys are required.
 
-## Important limits
+## Environment
 
-- **Migrations were not generated or run.** Prisma's engine download is blocked in the build sandbox. The schema (50+ models, 30+ enums) parses with Prisma's parser. Commands are in `docs/PHASE2.md`. The admin grant script and Prisma seed are written but were not run.
-- **No third party source is approved.** 38 sources are registered. Only the platform's own original content is Approved. Everything else is Link only, Manual review required or Unknown and has not been reviewed. Nothing from them is copied.
-- **No interview experiences or interview process records exist.** The seed has none on purpose. The 16 company pages carry only a name, an industry and the official careers link, marked Not yet verified.
-- Email verification and password reset are not built.
-- Playwright specs exist but have not been run (the browser download is blocked here). No real browser, screen reader or axe testing has been done. See `docs/ACCESSIBILITY_DEBT.md`.
-- Tailwind CSS, shadcn/ui and React Hook Form are not used. The UI is a plain CSS design system with server actions.
-- The visual style is ChaiUI, not the white and blue from the brief, by your choice.
+| Variable                       | What it does                                                      |
+| ------------------------------ | ----------------------------------------------------------------- |
+| `DATABASE_URL`                 | PostgreSQL connection string.                                     |
+| `AUTH_SECRET`                  | Signs the session cookie (`openssl rand -base64 32`).             |
+| `AI_PROVIDER` / `AI_MODEL`     | Optional AI provider (`openai` / `anthropic` / `google`) and model. |
+| `OPENAI_API_KEY` etc.          | Provider key for the chosen `AI_PROVIDER`.                        |
+| `AI_TIMEOUT_MS`, `AI_MAX_RETRIES`, `AI_BUDGET_USD` | Optional AI call tuning and spend cap.            |
+| Voice provider keys            | Only needed if you switch away from `BROWSER_NATIVE`.            |
 
-## What was verified (run in the build sandbox)
+## Voice providers
 
-| Check                                                        | Result             |
-| ------------------------------------------------------------ | ------------------ |
-| `npm test` (Vitest, 15 files)                                | 265 passing        |
-| `npm run lint`                                               | pre-existing errors only |
-| `npm run typecheck` (strict)                                 | clean              |
-| `npm run format:check`                                       | clean              |
-| `npm run build`                                              | succeeds, 101 pages |
-| `python3 tests/http-smoke.py` (Phase 1, real server)         | 85 of 85           |
-| `python3 tests/http-smoke-content.py` (Phase 2, real server) | 137 of 137         |
-| `npm run fts:check` (search SQL on PostgreSQL 16)            | 22 of 22           |
-
-## Documentation
-
-| File                         | What it covers                                                                                                                                                                       |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `docs/PHASE2.md`             | routes, models, migration plan, workflow and publishing rules, permissions, admin bootstrap, source registry and approval workflow, search, imports, adding a connector, limitations |
-| `docs/IMPORTS.md`            | CSV and JSON column reference                                                                                                                                                        |
-| `docs/samples/`              | labeled example import files, verified by a test                                                                                                                                     |
-| `docs/DESIGN_SYSTEM.md`      | tokens, type scale, components, measured contrast                                                                                                                                    |
-| `docs/ACCESSIBILITY_DEBT.md` | known accessibility issues                                                                                                                                                           |
-| `docs/AI_GUARDRAILS.md`      | what the AI layer enforces and what is planned                                                                                                                                       |
+The default provider is `BROWSER_NATIVE`: it uses the browser's built-in speech
+recognition and speech synthesis, so it needs no keys and works locally. Other
+providers can be configured through the AI provider settings; the app never
+requires a paid key to run the voice flow.
 
 ## Commands
 
-| Command                                                         | What it does                                                               |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `npm run dev` / `build` / `start`                               | develop, build, serve                                                      |
-| `npm run lint` / `typecheck` / `format:check`                   | quality gates                                                              |
-| `npm test`                                                      | 265 unit tests, no paid AI calls                                           |
-| `npm run test:e2e`                                              | Playwright (needs a browser)                                               |
-| `python3 tests/http-smoke.py` and `tests/http-smoke-content.py` | end to end against a running build (headers list the env to start it with) |
-| `npm run fts:check`                                             | test the PostgreSQL search SQL (needs `FTS_CHECK_URL`)                     |
-| `npm run admin:grant -- email`                                  | give a verified account admin access (needs a database)                    |
-| `npm run seed:stats`                                            | print what the sample seed creates                                         |
-| `npm run contrast`                                              | contrast ratios from the real CSS                                          |
-
-## Samai SDK
-
-Verified against `samai-sdk@0.3.7`. It needs `zod ^3.23.8`, so the project uses Zod 3. Provider SDKs are optional peers, installed as optional dependencies. The SDK lazily imports other optional packages, which breaks Next's bundler, so `next.config.mjs` loads it from `node_modules` at runtime. Configure `AI_PROVIDER`, `AI_MODEL` and the matching key. `/api/health/ai` reports safe status to signed in users. Phase 2 makes no AI calls. See `docs/AI_GUARDRAILS.md`.
+| Command                                       | What it does                          |
+| --------------------------------------------- | ------------------------------------- |
+| `npm run dev` / `build` / `start`             | develop, build, serve                 |
+| `npm run lint` / `typecheck` / `format:check` | quality gates                         |
+| `npm test`                                    | Vitest unit tests, no paid AI calls   |
+| `npm run contrast`                            | contrast ratios from the real CSS     |
 
 ## Structure
 
-    app/                routes and global CSS (public content, private app, /admin)
-    components/         ui, layout, dashboard, landing, content, admin
-    features/           actions and screens: auth, onboarding, profile, saved, admin
-    lib/                validation, permissions, auth, ai, data, content (types, service, search, dto, import)
-    prisma/             schema, search SQL, dev seed
-    scripts/            grant-admin, check-fts, contrast, seed-stats
-    tests/ e2e/         unit, HTTP and browser tests
-    docs/               guides and sample files
+    app/                routes and global CSS (public, private app, voice API)
+    components/         ui, layout, landing, mock-interview
+    features/           actions and screens: auth, onboarding, profile
+    lib/                validation, permissions, auth, ai, voice, data, db
+    prisma/             schema, dev seed
+    scripts/            contrast
+    tests/              unit tests
+    docs/               design system, accessibility, AI guardrails

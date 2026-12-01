@@ -6,7 +6,7 @@ import { ChoiceGroup } from "@/components/ui/choice-group";
 import { SelectField, TextField } from "@/components/ui/field";
 import { Card } from "@/components/ui/misc";
 import { DOMAIN_SUGGESTIONS, EDUCATION_LABELS, EXPERIENCE_LEVEL_LABELS, GOAL_LABELS } from "@/lib/utils/labels";
-import type { Profile } from "@/lib/data/dev-store";
+import type { Profile } from "@/lib/data/profile-mapper";
 import type { FormState } from "@/lib/utils/form";
 
 const init: FormState = {};
