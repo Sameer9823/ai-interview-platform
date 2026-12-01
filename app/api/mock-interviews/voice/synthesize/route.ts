@@ -3,6 +3,7 @@ import { getCurrent } from "@/lib/auth/session";
 import { db } from "@/lib/db/client";
 import { createSynthesisProvider } from "@/lib/voice/synthesis-service";
 import { recordVoiceUsage } from "@/lib/voice/consent-service";
+import { checkUsageLimit } from "@/lib/ai/services/usage-manager";
 import { AiServiceError } from "@/lib/ai/errors";
 
 export async function POST(req: Request) {
@@ -14,6 +15,10 @@ export async function POST(req: Request) {
 
     if (!sessionId || !text) {
       return NextResponse.json({ error: "Session ID and text required" }, { status: 400 });
+    }
+
+    if (typeof text !== "string") {
+      return NextResponse.json({ error: "Text must be a string" }, { status: 400 });
     }
 
     if (text.length > 10000) {
@@ -29,6 +34,11 @@ export async function POST(req: Request) {
     if (!session) return NextResponse.json({ error: "Session not found" }, { status: 404 });
     if (!session.voiceSession) {
       return NextResponse.json({ error: "Voice session not enabled for this interview" }, { status: 400 });
+    }
+
+    const limit = await checkUsageLimit("answer_evaluation");
+    if (!limit.allowed) {
+      return NextResponse.json({ error: limit.reason || "Daily limit reached" }, { status: 429 });
     }
 
     const voiceSession = session.voiceSession;

@@ -20,10 +20,11 @@ export async function POST(req: Request) {
     const result = await completeMockInterview(sessionId, session.id);
     return NextResponse.json({ session: result.session, report: result.report });
   } catch (e) {
+    console.error("Complete mock interview error:", e);
     const error = e instanceof Error ? e.message : "Failed to complete interview";
     let status = 500;
     if (error === "Session not found") status = 404;
     else if (error.includes("not in progress")) status = 409;
-    return NextResponse.json({ error }, { status });
+    return NextResponse.json({ error: status === 500 ? "Failed to complete interview" : error }, { status });
   }
 }

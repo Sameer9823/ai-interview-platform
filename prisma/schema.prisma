@@ -264,6 +264,7 @@ model MockInterviewAnswer {
 
   evaluation      MockInterviewEvaluation?
 
+  @@unique([sessionId, questionId])
   @@index([sessionId, questionId])
   @@index([userId])
 }

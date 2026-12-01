@@ -1,4 +1,5 @@
 import "server-only";
+import { Prisma } from "@prisma/client";
 import { db as prisma } from "@/lib/db/client";
 import { generateMockInterviewPlan } from "./mock-interview-context";
 import { generateMockInterviewQuestion, generateFollowUpQuestion, generateHint } from "./mock-interview-question-generator";
@@ -164,7 +165,11 @@ export async function submitMockInterviewAnswer(
 
   if (!question) throw new Error("Question not found");
 
-  // Check for duplicate submission
+  if (session.expiresAt && session.expiresAt.getTime() < Date.now()) {
+    throw new Error("Session expired");
+  }
+
+  // Check for duplicate submission by idempotency key
   if (idempotencyKey) {
     const existing = await prisma.mockInterviewAnswer.findUnique({
       where: { idempotencyKey },
@@ -182,20 +187,46 @@ export async function submitMockInterviewAnswer(
     throw new Error("Cannot skip ahead. Answer questions in sequence.");
   }
 
-  const answer = await prisma.mockInterviewAnswer.create({
-    data: {
-      sessionId,
-      questionId,
-      userId,
-      answerText,
-      answerCode,
-      programmingLanguage,
-      status: "SUBMITTED",
-      idempotencyKey: idempotencyKey || `${sessionId}-${questionId}-${Date.now()}`,
-    },
+  // Reject a second answer for the same question: return the existing one.
+  const existingForQuestion = await prisma.mockInterviewAnswer.findFirst({
+    where: { sessionId, questionId },
   });
+  if (existingForQuestion) {
+    if (existingForQuestion.status === "SUBMITTED") return existingForQuestion;
+    return prisma.mockInterviewAnswer.update({
+      where: { id: existingForQuestion.id },
+      data: {
+        answerText,
+        answerCode,
+        programmingLanguage,
+        status: "SUBMITTED",
+        submittedAt: new Date(),
+        updatedAt: new Date(),
+      },
+    });
+  }
 
-  return answer;
+  try {
+    return await prisma.mockInterviewAnswer.create({
+      data: {
+        sessionId,
+        questionId,
+        userId,
+        answerText,
+        answerCode,
+        programmingLanguage,
+        status: "SUBMITTED",
+        idempotencyKey: idempotencyKey || `${sessionId}-${questionId}-${Date.now()}`,
+      },
+    });
+  } catch (e) {
+    // Lost a race against the unique(sessionId, questionId) constraint: return the winner.
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
+      const raced = await prisma.mockInterviewAnswer.findFirst({ where: { sessionId, questionId } });
+      if (raced) return raced;
+    }
+    throw e;
+  }
 }
 
 export async function requestHint(sessionId: string, userId: string, questionId: string) {
@@ -218,18 +249,6 @@ export async function requestHint(sessionId: string, userId: string, questionId:
     question.topicTags.join(", "),
     question.difficulty
   );
-
-  // Log hint request as an answer with HINT_REQUESTED status
-  await prisma.mockInterviewAnswer.create({
-    data: {
-      sessionId,
-      questionId,
-      userId: session.userId,
-      answerText: "[HINT REQUESTED]",
-      status: "HINT_REQUESTED",
-      idempotencyKey: `${sessionId}-${questionId}-hint-${Date.now()}`,
-    },
-  });
 
   return { hint };
 }
@@ -256,6 +275,16 @@ export async function skipQuestion(sessionId: string, userId: string, questionId
   const isCurrentQuestion = question.sequenceNumber === answeredCount + 1;
   if (!isCurrentQuestion) {
     throw new Error("Can only skip the current question");
+  }
+
+  const existing = await prisma.mockInterviewAnswer.findFirst({
+    where: { sessionId, questionId },
+  });
+  if (existing) {
+    return prisma.mockInterviewAnswer.update({
+      where: { id: existing.id },
+      data: { answerText: "[SKIPPED]", status: "SKIPPED", updatedAt: new Date() },
+    });
   }
 
   const answer = await prisma.mockInterviewAnswer.create({

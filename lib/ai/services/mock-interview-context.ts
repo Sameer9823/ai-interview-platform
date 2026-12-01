@@ -4,6 +4,7 @@ import { getAiClient, generateStructured } from "../samai-service";
 import { mockInterviewPlanSchema, type MockInterviewPlan } from "../schemas";
 import { AiServiceError } from "@/lib/ai/errors";
 import { checkUsageLimit, recordUsage } from "./usage-manager";
+import { fill } from "@/lib/ai/prompts-base";
 
 export interface MockInterviewContextInput {
   userId: string;
@@ -175,31 +176,30 @@ export async function generateMockInterviewPlan(input: MockInterviewContextInput
 
   const context = await buildMockInterviewContext(input);
 
-  const prompt = PLAN_GENERATION_PROMPT
-    .replace("${mode}", input.mode)
-    .replace("${targetRole}", context.targetRole)
-    .replace("${careerLevel}", input.careerLevel || "Not specified")
-    .replace("${difficulty}", input.difficulty)
-    .replace("${interviewStyle}", input.interviewStyle)
-    .replace("${durationMinutes}", String(input.durationMinutes))
-    .replace("${questionCount}", String(input.questionCount))
-    .replace("${feedbackMode}", input.feedbackMode)
-    .replace("${codingLanguage}", input.codingLanguage || "Not specified")
-    .replace("${userProfile}", JSON.stringify(context.userProfile, null, 2))
-    .replace("${preparationGoals}", context.preparationGoals.join(", "))
-    .replace("${targetRole}", context.targetRole)
-    .replace("${company}", context.company ? JSON.stringify(context.company, null, 2) : "Not specified")
-    .replace("${resume}", context.resume ? JSON.stringify(context.resume, null, 2) : "Not provided")
-    .replace("${jobDescription}", context.jobDescription || "Not provided")
-    .replace("${previousPractice.weakTopics}", context.previousPractice.weakTopics.join(", ") || "None identified")
-    .replace("${previousPractice.strongTopics}", context.previousPractice.strongTopics.join(", ") || "None identified")
-    .replace("${preparationPlan}", context.preparationPlan ? JSON.stringify(context.preparationPlan, null, 2) : "None")
-    .replace("${assessmentHistory.averageScore}", context.assessmentHistory.averageScore.toFixed(1))
-    .replace("${assessmentHistory.weakCategories}", context.assessmentHistory.weakCategories.join(", ") || "None")
-    .replace("${assessmentHistory.strongCategories}", context.assessmentHistory.strongCategories.join(", ") || "None")
-    .replace("${topics}", context.topics.join(", ") || "Auto-select")
-    .replace("${skills}", context.skills.join(", ") || "Auto-select")
-    .replace("${codingLanguage}", context.codingLanguage || "Auto-detect");
+  const prompt = fill(PLAN_GENERATION_PROMPT, {
+    "${mode}": input.mode,
+    "${targetRole}": context.targetRole,
+    "${careerLevel}": input.careerLevel || "Not specified",
+    "${difficulty}": input.difficulty,
+    "${interviewStyle}": input.interviewStyle,
+    "${durationMinutes}": String(input.durationMinutes),
+    "${questionCount}": String(input.questionCount),
+    "${feedbackMode}": input.feedbackMode,
+    "${codingLanguage}": input.codingLanguage || "Not specified",
+    "${userProfile}": JSON.stringify(context.userProfile, null, 2),
+    "${preparationGoals}": context.preparationGoals.join(", "),
+    "${company}": context.company ? JSON.stringify(context.company, null, 2) : "Not specified",
+    "${resume}": context.resume ? JSON.stringify(context.resume, null, 2) : "Not provided",
+    "${jobDescription}": context.jobDescription || "Not provided",
+    "${previousPractice.weakTopics}": context.previousPractice.weakTopics.join(", ") || "None identified",
+    "${previousPractice.strongTopics}": context.previousPractice.strongTopics.join(", ") || "None identified",
+    "${preparationPlan}": context.preparationPlan ? JSON.stringify(context.preparationPlan, null, 2) : "None",
+    "${assessmentHistory.averageScore}": context.assessmentHistory.averageScore.toFixed(1),
+    "${assessmentHistory.weakCategories}": context.assessmentHistory.weakCategories.join(", ") || "None",
+    "${assessmentHistory.strongCategories}": context.assessmentHistory.strongCategories.join(", ") || "None",
+    "${topics}": context.topics.join(", ") || "Auto-select",
+    "${skills}": context.skills.join(", ") || "Auto-select",
+  });
 
   try {
     const result = await generateStructured(mockInterviewPlanSchema, {

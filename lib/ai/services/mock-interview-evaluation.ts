@@ -5,6 +5,7 @@ import { mockInterviewEvaluationSchema, type MockInterviewEvaluation, type MockI
 import { evaluateAnswer, evaluateCodeAnswer } from "./answer-evaluator";
 import { AiServiceError } from "@/lib/ai/errors";
 import { checkUsageLimit, recordUsage } from "./usage-manager";
+import { fill } from "@/lib/ai/prompts-base";
 
 const EVALUATION_SYSTEM = `You are an expert interviewer evaluating candidate responses. Provide fair, detailed, and constructive evaluations based on the given rubric and criteria. Be specific, evidence-based, and constructive.`;
 
@@ -63,19 +64,19 @@ export async function evaluateMockInterviewAnswer(
     .map((c, i) => `${i + 1}. ${c.name} (weight: ${c.weight})`)
     .join("\n");
 
-  const prompt = EVALUATION_PROMPT
-    .replace("${questionText}", question.questionText)
-    .replace("${questionType}", question.questionType)
-    .replace("${topic}", question.topicTags.join(", "))
-    .replace("${difficulty}", String(question.difficulty))
-    .replace("${mode}", "From session")
-    .replace("${targetRole}", "From session")
-    .replace("${rubric}", rubricText)
-    .replace("${answerText}", answerText)
-    .replace("${answerCode}", answerCode || "No code submitted")
-    .replace("${language}", language || "Not specified")
-    .replace("${rubric}", rubricText)
-    .replace("${criteria}", criteriaText);
+  const prompt = fill(EVALUATION_PROMPT, {
+    "${questionText}": question.questionText,
+    "${questionType}": question.questionType,
+    "${topic}": question.topicTags.join(", "),
+    "${difficulty}": String(question.difficulty),
+    "${mode}": "From session",
+    "${targetRole}": "From session",
+    "${rubric}": rubricText,
+    "${answerText}": answerText,
+    "${answerCode}": answerCode || "No code submitted",
+    "${language}": language || "Not specified",
+    "${criteria}": criteriaText,
+  });
 
   try {
     const result = await generateStructured(mockInterviewEvaluationSchema, {
