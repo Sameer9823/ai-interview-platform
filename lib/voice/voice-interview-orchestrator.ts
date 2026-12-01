@@ -5,7 +5,6 @@ import { getAiClient, generateStructured, generateText } from "@/lib/ai/samai-se
 import { AiServiceError } from "@/lib/ai/errors";
 import { createTranscriptionProvider } from "./transcription-service";
 import { createSynthesisProvider } from "./synthesis-service";
-import { createVoiceConsentLog, updateVoiceConsentLog } from "@/lib/voice/consent-service";
 
 export interface VoiceInterviewConfig {
   mode: string;
@@ -74,14 +73,6 @@ export async function createVoiceInterview(input: VoiceInterviewConfig & { userI
       deliveryAnalyticsEnabled: input.deliveryAnalyticsEnabled || false,
       processingStatus: "IDLE",
     },
-  });
-
-  // Log consent
-  await createVoiceConsentLog({
-    userId: input.userId,
-    sessionId: mockSession.id,
-    version: "1.0",
-    accepted: true,
   });
 
   return { mockSession, voiceSession };

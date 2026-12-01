@@ -135,6 +135,7 @@ export async function getMockInterviewSession(sessionId: string, userId: string)
       answers: { orderBy: { submittedAt: "asc" } },
       evaluations: true,
       report: true,
+      voiceSession: true,
     },
   });
   return session;

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { getCurrent } from "@/lib/auth/session";
-import { createMockInterview } from "@/lib/ai/services/mock-interview-orchestrator";
+import { createVoiceInterview } from "@/lib/voice/voice-interview-orchestrator";
 import { mockInterviewConfigSchema } from "@/lib/ai/schemas";
 
 export async function POST(req: Request) {
@@ -14,13 +13,11 @@ export async function POST(req: Request) {
   const input = parsed.data;
 
   try {
-    const mockInterview = await createMockInterview({
+    const { mockSession, voiceSession } = await createVoiceInterview({
       userId: record.id,
       mode: input.mode,
       targetRole: input.targetRole,
       careerLevel: input.careerLevel,
-      companyId: input.companyId,
-      resumeVersionId: input.resumeVersionId,
       jobDescription: input.jobDescription,
       durationMinutes: input.durationMinutes,
       questionCount: input.questionCount,
@@ -30,9 +27,13 @@ export async function POST(req: Request) {
       feedbackMode: input.feedbackMode,
       interviewStyle: input.interviewStyle,
       difficulty: input.difficulty,
+      voiceMode: "VOICE_ONLY",
+      voiceProvider: input.voiceProvider,
+      language: input.language,
+      voiceId: input.voiceId,
     });
 
-    return NextResponse.json({ mockInterview }, { status: 201 });
+    return NextResponse.json({ mockInterview: mockSession, voiceSession }, { status: 201 });
   } catch (e) {
     console.error("Mock interview creation error:", e);
     return NextResponse.json({ error: "Failed to create mock interview" }, { status: 500 });

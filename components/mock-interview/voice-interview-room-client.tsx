@@ -144,6 +144,8 @@ export function VoiceInterviewRoomClient({ sessionId, userId }: VoiceInterviewRo
   const [editedTranscript, setEditedTranscript] = useState("");
   const [synthesizing, setSynthesizing] = useState(false);
   const [playingAudio, setPlayingAudio] = useState(false);
+  const [consentGiven, setConsentGiven] = useState(false);
+  const [consentLoading, setConsentLoading] = useState(false);
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const deadlineRef = useRef<number>(0);
@@ -177,6 +179,31 @@ export function VoiceInterviewRoomClient({ sessionId, userId }: VoiceInterviewRo
     const support = checkAudioSupport();
     setVoiceSupported(support.recording && support.playback);
   }, [fetchSession]);
+
+  // Check voice consent status for this session
+  useEffect(() => {
+    fetch(`/api/mock-interviews/voice/consent?sessionId=${sessionId}`)
+      .then((r) => r.json())
+      .then((d) => setConsentGiven(!!d.hasConsent))
+      .catch(() => setConsentGiven(false));
+  }, [sessionId]);
+
+  const giveConsent = async () => {
+    setConsentLoading(true);
+    try {
+      const res = await fetch("/api/mock-interviews/voice/consent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, version: "1.0", accepted: true }),
+      });
+      if (!res.ok) throw new Error("Failed to record consent");
+      setConsentGiven(true);
+    } catch (e) {
+      alert(e instanceof Error ? e.message : "Failed to record consent");
+    } finally {
+      setConsentLoading(false);
+    }
+  };
 
   // Timer
   useEffect(() => {
@@ -222,6 +249,10 @@ export function VoiceInterviewRoomClient({ sessionId, userId }: VoiceInterviewRo
   // Recording
   const startRecording = async () => {
     if (!session) return;
+    if (!consentGiven) {
+      alert("Please give voice consent before recording.");
+      return;
+    }
     const currentQuestion = getCurrentQuestion();
     if (!currentQuestion) return;
 
@@ -369,7 +400,7 @@ export function VoiceInterviewRoomClient({ sessionId, userId }: VoiceInterviewRo
 
   // Auto-play interviewer question when it loads
   useEffect(() => {
-    if (session?.voiceMode !== "TEXT_ONLY" && session?.questions[currentIndex]) {
+    if (session?.questions[currentIndex]) {
       const question = session.questions[currentIndex];
       if (question) {
         const timer = setTimeout(() => {
@@ -547,7 +578,6 @@ export function VoiceInterviewRoomClient({ sessionId, userId }: VoiceInterviewRo
   const isAnswered = currentQuestion ? isQuestionAnswered(currentQuestion.id) : false;
   const evaluation = session?.evaluations.find(e => e.questionId === currentQuestion?.id);
   const answeredCount = session.answers.filter(a => a.status === "SUBMITTED").length;
-  const voiceMode = session.voiceMode || "TEXT_ONLY";
 
   return (
     <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
@@ -571,9 +601,7 @@ export function VoiceInterviewRoomClient({ sessionId, userId }: VoiceInterviewRo
             </div>
             <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
               <span className="mut">Voice:</span>
-              <Badge style={{ background: voiceMode === "VOICE_ONLY" ? "var(--color-success)" : voiceMode === "HYBRID" ? "var(--color-warning)" : "var(--color-info)" }}>
-                {voiceMode}
-              </Badge>
+              <Badge style={{ background: "var(--color-success)" }}>VOICE</Badge>
             </div>
             <div style={{ width: 200 }}>
               <ProgressBar percent={(answeredCount / session.questions.length) * 100} />
@@ -601,8 +629,20 @@ export function VoiceInterviewRoomClient({ sessionId, userId }: VoiceInterviewRo
 
               <h3 style={{ marginBottom: 16, lineHeight: 1.5 }}>{currentQuestion?.questionText}</h3>
 
+              {!consentGiven && (
+                <div style={{ marginBottom: 16, padding: 16, background: "var(--color-warning-bg, var(--color-surface))", borderRadius: "8px", border: "1px solid var(--color-warning)" }}>
+                  <strong>Voice consent required</strong>
+                  <p className="mut" style={{ margin: "8px 0" }}>
+                    This interview records your voice and transcribes your answers so the AI can evaluate them. By continuing you agree to record and process your voice for this session. You can type your answers instead if you prefer not to record.
+                  </p>
+                  <Button variant="solid" onClick={giveConsent} disabled={consentLoading}>
+                    {consentLoading ? "Recording consent..." : "I agree to record my voice"}
+                  </Button>
+                </div>
+              )}
+
               {/* Voice Controls */}
-              {session.voiceMode !== "TEXT_ONLY" && (
+              {session.voiceSession && (
                 <div style={{ marginBottom: 16, padding: 16, background: "var(--color-surface)", borderRadius: "8px", border: "1px solid var(--color-border)" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12, flexWrap: "wrap" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -624,7 +664,6 @@ export function VoiceInterviewRoomClient({ sessionId, userId }: VoiceInterviewRo
                           <Button
                             variant={recording ? "danger" : "solid"}
                             onClick={recording ? stopRecording : startRecording}
-                            disabled={voiceMode === "TEXT_ONLY"}
                           >
                             {recording ? "Stop Recording" : "Start Recording"}
                           </Button>

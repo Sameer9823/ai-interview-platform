@@ -1,24 +1,5 @@
 ﻿import { z } from "zod";
 
-export const generatedQuestionSchema = z.object({
-  text: z.string().min(1),
-  type: z.string(),
-  difficulty: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"]),
-  topic: z.string(),
-  subtopic: z.string().default(""),
-  skills: z.array(z.string()).default([]),
-  estimatedMinutes: z.number().int().min(1).max(60).default(5),
-  hints: z.array(z.string()).default([]),
-  answerOutline: z.string().default(""),
-  explanation: z.string().default(""),
-  exampleAnswer: z.string().default(""),
-  codeSolution: z.string().default(""),
-  codeLanguage: z.string().default(""),
-  testCases: z.array(z.unknown()).default([]),
-  rubric: z.array(z.string()).default([]),
-  sourceReferences: z.array(z.string()).default([]),
-});
-
 export const evaluationSchema = z.object({
   score: z.number().int().min(0).max(100),
   band: z.string(),
@@ -32,17 +13,8 @@ export const evaluationSchema = z.object({
   confidence: z.number().min(0).max(1).optional(),
 });
 
-export const planSchema = z.object({
-  goal: z.string(),
-  recommendedTopics: z.array(z.string()).default([]),
-  steps: z.array(z.object({ title: z.string(), description: z.string().default(""), estimatedMinutes: z.number().int().min(1).default(15) })).default([]),
-  milestones: z.array(z.string()).default([]),
-  completionCriteria: z.array(z.string()).default([]),
-  rationale: z.string().default(""),
-});
-
 // ============================================================================
-// Phase 6: Mock Interview Schemas
+// Mock Interview Schemas
 // ============================================================================
 
 export const mockInterviewModeSchema = z.enum([
@@ -61,12 +33,20 @@ export const mockInterviewDifficultySchema = z.enum(["EASY", "MEDIUM", "HARD", "
 export const mockInterviewFeedbackModeSchema = z.enum(["AFTER_EACH", "AT_END"]);
 export const mockInterviewStyleSchema = z.enum(["SUPPORTIVE", "STANDARD", "CHALLENGING"]);
 
+export const voiceProviderSchema = z.enum([
+  "OPENAI",
+  "ELEVENLABS",
+  "DEEPGRAM",
+  "ASSEMBLYAI",
+  "BROWSER_NATIVE",
+  "AZURE",
+  "GOOGLE_CLOUD",
+]);
+
 export const mockInterviewConfigSchema = z.object({
   mode: mockInterviewModeSchema,
   targetRole: z.string().min(1).max(100).optional(),
   careerLevel: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"]).optional(),
-  companyId: z.string().optional(),
-  resumeVersionId: z.string().optional(),
   jobDescription: z.string().max(10000).optional(),
   durationMinutes: z.number().int().min(15).max(90).default(30),
   questionCount: z.number().int().min(3).max(20).default(10),
@@ -76,6 +56,9 @@ export const mockInterviewConfigSchema = z.object({
   feedbackMode: z.enum(["AFTER_EACH", "AT_END"]).default("AT_END"),
   interviewStyle: z.enum(["SUPPORTIVE", "STANDARD", "CHALLENGING"]).default("STANDARD"),
   difficulty: z.enum(["EASY", "MEDIUM", "HARD", "ADAPTIVE"]).default("MEDIUM"),
+  language: z.string().min(1).max(16).default("en-US"),
+  voiceProvider: voiceProviderSchema.default("BROWSER_NATIVE"),
+  voiceId: z.string().max(64).optional(),
 });
 
 export type MockInterviewConfig = z.infer<typeof mockInterviewConfigSchema>;
@@ -182,27 +165,3 @@ export const mockInterviewPlanSchema = z.object({
 });
 
 export type MockInterviewPlan = z.infer<typeof mockInterviewPlanSchema>;
-
-// ============================================================================
-// Phase 11: Job Description Analysis Schema
-// ============================================================================
-
-export const jobDescriptionAnalysisSchema = z.object({
-  requiredSkills: z.array(z.string()).default([]),
-  preferredSkills: z.array(z.string()).default([]),
-  experienceRequirements: z.string().optional(),
-  educationRequirements: z.string().optional(),
-  responsibilities: z.array(z.string()).default([]),
-  technicalKeywords: z.array(z.string()).default([]),
-  roleExpectations: z.array(z.string()).default([]),
-  interviewTopics: z.array(z.string()).default([]),
-  overallMatch: z.number().int().min(0).max(100).optional(),
-  matchingSkills: z.array(z.string()).default([]),
-  missingEvidence: z.array(z.string()).default([]),
-  unverifiedSkills: z.array(z.string()).default([]),
-  experienceAlignment: z.string().optional(),
-  resumeImprovements: z.string().optional(),
-  preparationRecommendations: z.string().optional(),
-});
-
-export type JobDescriptionAnalysis = z.infer<typeof jobDescriptionAnalysisSchema>;

@@ -4,7 +4,7 @@ import { db } from "@/lib/db/client";
 import { createTranscriptionProvider } from "@/lib/voice/transcription-service";
 import type { TranscriptionProvider } from "@/lib/voice/voice-provider";
 import { completeVoiceCapture, failVoiceCapture } from "@/lib/voice/voice-interview-orchestrator";
-import { recordVoiceUsage } from "@/lib/voice/consent-service";
+import { recordVoiceUsage, hasValidConsent } from "@/lib/voice/consent-service";
 import { AiServiceError } from "@/lib/ai/errors";
 
 const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25MB
@@ -56,6 +56,10 @@ export async function POST(req: Request) {
     if (!capture) return NextResponse.json({ error: "Capture not found" }, { status: 404 });
     if (capture.voiceSession.sessionId !== sessionId) {
       return NextResponse.json({ error: "Capture does not belong to this session" }, { status: 403 });
+    }
+
+    if (!(await hasValidConsent(record.id))) {
+      return NextResponse.json({ error: "Voice consent required before transcription" }, { status: 403 });
     }
 
     // Update capture status

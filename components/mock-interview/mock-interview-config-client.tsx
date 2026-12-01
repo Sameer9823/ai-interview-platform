@@ -1,31 +1,38 @@
 "use client";
-import React, { useState, useEffect } from "react";
-import { Button, Card, Badge, EmptyState, ProgressBar, Input, Textarea, Select } from "@/components/ui";
+import React, { useState } from "react";
+import { Button, Card, ProgressBar, Input, Textarea, Select } from "@/components/ui";
 
 const MODES = [
   { value: "HR_BEHAVIORAL", label: "HR & Behavioral", description: "Behavioral and situational questions" },
   { value: "TECHNICAL", label: "Technical", description: "Technical concepts and knowledge" },
   { value: "CODING", label: "Coding", description: "Algorithm and coding challenges" },
   { value: "SYSTEM_DESIGN", label: "System Design", description: "Architecture and scalability" },
-  { value: "COMPANY_SPECIFIC", label: "Company-Specific", description: "Tailored to a target company" },
-  { value: "RESUME_BASED", label: "Resume-Based", description: "Questions from your resume" },
-  { value: "JOB_DESCRIPTION_BASED", label: "JD-Based", description: "From a job description" },
   { value: "MIXED", label: "Mixed", description: "Balanced mix of types" },
   { value: "CUSTOM", label: "Custom", description: "Fully customizable" },
 ];
 
-const DIFFICULTIES = ["EASY", "MEDIUM", "HARD", "ADAPTIVE"] as const;
-const FEEDBACK_MODES = ["AFTER_EACH", "AT_END"] as const;
-const STYLES = ["SUPPORTIVE", "STANDARD", "CHALLENGING"] as const;
-const CAREER_LEVELS = ["BEGINNER", "INTERMEDIATE", "ADVANCED"] as const;
+const LANGUAGES = [
+  { value: "en-US", label: "English (US)" },
+  { value: "en-GB", label: "English (UK)" },
+  { value: "hi-IN", label: "Hindi" },
+  { value: "es-ES", label: "Spanish" },
+  { value: "fr-FR", label: "French" },
+  { value: "de-DE", label: "German" },
+];
+
+const VOICE_PROVIDERS = [
+  { value: "BROWSER_NATIVE", label: "Browser (no key needed)" },
+  { value: "OPENAI", label: "OpenAI" },
+  { value: "ELEVENLABS", label: "ElevenLabs" },
+  { value: "AZURE", label: "Azure" },
+  { value: "GOOGLE_CLOUD", label: "Google Cloud" },
+];
 
 interface MockInterviewConfigClientProps {
-  companies: { id: string; name: string }[];
-  resumes: { id: string; versionNumber: number; targetRole: string | null; fileName: string }[];
   careerStage?: string | null;
 }
 
-export function MockInterviewConfigClient({ companies, resumes, careerStage }: MockInterviewConfigClientProps) {
+export function MockInterviewConfigClient({ careerStage }: MockInterviewConfigClientProps) {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,8 +41,6 @@ export function MockInterviewConfigClient({ companies, resumes, careerStage }: M
     mode: "MIXED",
     targetRole: "",
     careerLevel: "",
-    companyId: "",
-    resumeVersionId: "",
     jobDescription: "",
     durationMinutes: 30,
     questionCount: 10,
@@ -45,21 +50,9 @@ export function MockInterviewConfigClient({ companies, resumes, careerStage }: M
     feedbackMode: "AT_END" as "AFTER_EACH" | "AT_END",
     interviewStyle: "STANDARD" as "SUPPORTIVE" | "STANDARD" | "CHALLENGING",
     difficulty: "MEDIUM" as "EASY" | "MEDIUM" | "HARD" | "ADAPTIVE",
-    voiceMode: "TEXT_ONLY" as "TEXT_ONLY" | "VOICE_ONLY" | "HYBRID",
+    language: "en-US",
+    voiceProvider: "BROWSER_NATIVE",
   });
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value, type } = e.target;
-    if (type === "checkbox") {
-      const checkbox = e.target as HTMLInputElement;
-       setForm(f => ({
-         ...f,
-         [name]: checkbox.checked ? [...(f[name as keyof typeof f] as string[]), value] : (f[name as keyof typeof f] as string[]).filter(v => v !== value)
-       }));
-    } else {
-      setForm(f => ({ ...f, [name]: value }));
-    }
-  };
 
   const handleNumberChange = (name: string, value: string) => {
     setForm(f => ({ ...f, [name]: parseInt(value) || 0 }));
@@ -88,9 +81,6 @@ export function MockInterviewConfigClient({ companies, resumes, careerStage }: M
     }
   };
 
-  const nextStep = () => setStep(s => Math.min(s + 1, 3));
-  const prevStep = () => setStep(s => Math.max(s - 1, 1));
-
   if (step === 1) {
     return (
       <div style={{ maxWidth: "640px", margin: "0 auto" }}>
@@ -104,7 +94,7 @@ export function MockInterviewConfigClient({ companies, resumes, careerStage }: M
         </div>
         <Card style={{ padding: 24 }}>
           <h2 style={{ marginBottom: 8 }}>Choose Interview Mode</h2>
-          <p className="mut" style={{ marginBottom: 24 }}>Select the type of interview you want to practice. Each mode focuses on different skills.</p>
+          <p className="mut" style={{ marginBottom: 24 }}>Every interview is a voice interview. Select the type of interview you want to practice.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 12 }}>
             {MODES.map(mode => (
               <label key={mode.value} style={{ display: "flex", flexDirection: "column", padding: "16px", border: `2px solid ${form.mode === mode.value ? "var(--brand)" : "var(--color-border)"}`, borderRadius: "8px", cursor: "pointer", background: form.mode === mode.value ? "var(--color-brand-bg)" : "transparent", transition: "all 0.15s" }}>
@@ -116,17 +106,11 @@ export function MockInterviewConfigClient({ companies, resumes, careerStage }: M
           </div>
           <div style={{ marginTop: 24 }}>
             <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Target Role *</label>
-            <Input value={form.targetRole} onChange={handleChange} name="targetRole" placeholder="e.g., Senior Software Engineer" required />
+            <Input value={form.targetRole} onChange={e => setForm(f => ({ ...f, targetRole: e.target.value }))} name="targetRole" placeholder="e.g., Senior Software Engineer" required />
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 16 }}>
-            <div>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Career Level</label>
-              <Select options={[{ value: "", label: "Select level" }, { value: "BEGINNER", label: "Beginner (0-2 yrs)" }, { value: "INTERMEDIATE", label: "Intermediate (2-5 yrs)" }, { value: "ADVANCED", label: "Advanced (5+ yrs)" }]} value={form.careerLevel} onChange={e => setForm(f => ({ ...f, careerLevel: e.target.value }))} />
-            </div>
-            <div>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Target Company (optional)</label>
-              <Select options={[{ value: "", label: "Any/General" }, ...companies.map(c => ({ value: c.id, label: c.name }))]} value={form.companyId} onChange={e => setForm(f => ({ ...f, companyId: e.target.value }))} />
-            </div>
+          <div style={{ marginTop: 16 }}>
+            <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Career Level</label>
+            <Select options={[{ value: "", label: "Select level" }, { value: "BEGINNER", label: "Beginner (0-2 yrs)" }, { value: "INTERMEDIATE", label: "Intermediate (2-5 yrs)" }, { value: "ADVANCED", label: "Advanced (5+ yrs)" }]} value={form.careerLevel} onChange={e => setForm(f => ({ ...f, careerLevel: e.target.value }))} />
           </div>
           <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 24 }}>
             <Button variant="solid" onClick={() => setStep(2)} disabled={!form.targetRole}>Continue</Button>
@@ -149,7 +133,7 @@ export function MockInterviewConfigClient({ companies, resumes, careerStage }: M
         </div>
         <Card style={{ padding: 24 }}>
           <h2 style={{ marginBottom: 8 }}>Interview Settings</h2>
-          <p className="mut" style={{ marginBottom: 24 }}>Configure the details of your interview session.</p>
+          <p className="mut" style={{ marginBottom: 24 }}>Configure the details of your voice interview session.</p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
             <div>
               <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Duration (minutes) *</label>
@@ -172,16 +156,16 @@ export function MockInterviewConfigClient({ companies, resumes, careerStage }: M
               <Select options={[{ value: "AFTER_EACH", label: "After Each Answer" }, { value: "AT_END", label: "At the End" }]} value={form.feedbackMode} onChange={e => setForm(f => ({ ...f, feedbackMode: e.target.value as "AFTER_EACH" | "AT_END" }))} />
             </div>
             <div>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Voice Mode *</label>
-              <Select options={[{ value: "TEXT_ONLY", label: "Text Only" }, { value: "VOICE_ONLY", label: "Voice Only" }, { value: "HYBRID", label: "Hybrid (Text + Voice)" }]} value={form.voiceMode} onChange={e => setForm(f => ({ ...f, voiceMode: e.target.value as "TEXT_ONLY" | "VOICE_ONLY" | "HYBRID" }))} />
+              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Language *</label>
+              <Select options={LANGUAGES} value={form.language} onChange={e => setForm(f => ({ ...f, language: e.target.value }))} />
+            </div>
+            <div>
+              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Voice Provider *</label>
+              <Select options={VOICE_PROVIDERS} value={form.voiceProvider} onChange={e => setForm(f => ({ ...f, voiceProvider: e.target.value }))} />
             </div>
             <div>
               <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Coding Language (for coding interviews)</label>
               <Select options={[{ value: "", label: "Auto-detect" }, { value: "javascript", label: "JavaScript" }, { value: "typescript", label: "TypeScript" }, { value: "python", label: "Python" }, { value: "java", label: "Java" }, { value: "cpp", label: "C++" }, { value: "go", label: "Go" }, { value: "rust", label: "Rust" }]} value={form.codingLanguage} onChange={e => setForm(f => ({ ...f, codingLanguage: e.target.value }))} />
-            </div>
-            <div style={{ gridColumn: "1 / -1" }}>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Resume Version (optional)</label>
-              <Select options={[{ value: "", label: "None" }, ...resumes.map(r => ({ value: r.id, label: `v${r.versionNumber} - ${r.targetRole || r.fileName}` }))]} value={form.resumeVersionId} onChange={e => setForm(f => ({ ...f, resumeVersionId: e.target.value }))} />
             </div>
             <div style={{ gridColumn: "1 / -1" }}>
               <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Focus Topics</label>
@@ -206,8 +190,8 @@ export function MockInterviewConfigClient({ companies, resumes, careerStage }: M
               </div>
             </div>
             <div style={{ gridColumn: "1 / -1" }}>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Job Description (for JD-based interviews)</label>
-              <Textarea value={form.jobDescription} onChange={e => setForm(f => ({ ...f, jobDescription: e.target.value }))} name="jobDescription" placeholder="Paste the job description here..." rows={4} />
+              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Job Description (optional)</label>
+              <Textarea value={form.jobDescription} onChange={e => setForm(f => ({ ...f, jobDescription: e.target.value }))} name="jobDescription" placeholder="Paste a job description to tailor the interview..." rows={4} />
             </div>
             <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 8 }}>
               <Button variant="outline" onClick={() => setStep(1)}>Back</Button>
@@ -215,9 +199,9 @@ export function MockInterviewConfigClient({ companies, resumes, careerStage }: M
             </div>
           </div>
         </Card>
-        </div>
-      );
-    }
+      </div>
+    );
+  }
 
   return (
     <div style={{ maxWidth: "640px", margin: "0 auto" }}>
@@ -231,7 +215,7 @@ export function MockInterviewConfigClient({ companies, resumes, careerStage }: M
       </div>
       <Card style={{ padding: 24 }}>
         <h2 style={{ marginBottom: 8 }}>Review Configuration</h2>
-        <p className="mut" style={{ marginBottom: 24 }}>Please review your interview settings before starting.</p>
+        <p className="mut" style={{ marginBottom: 24 }}>Please review your voice interview settings before starting.</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 24 }}>
           <div>
             <div className="mut" style={{ marginBottom: 4 }}>Mode</div>
@@ -262,8 +246,12 @@ export function MockInterviewConfigClient({ companies, resumes, careerStage }: M
             <strong>{form.feedbackMode === "AFTER_EACH" ? "After Each" : "At End"}</strong>
           </div>
           <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Voice Mode</div>
-            <strong>{form.voiceMode === "TEXT_ONLY" ? "Text Only" : form.voiceMode === "VOICE_ONLY" ? "Voice Only" : "Hybrid"}</strong>
+            <div className="mut" style={{ marginBottom: 4 }}>Language</div>
+            <strong>{LANGUAGES.find(l => l.value === form.language)?.label || form.language}</strong>
+          </div>
+          <div>
+            <div className="mut" style={{ marginBottom: 4 }}>Voice Provider</div>
+            <strong>{VOICE_PROVIDERS.find(v => v.value === form.voiceProvider)?.label || form.voiceProvider}</strong>
           </div>
           <div>
             <div className="mut" style={{ marginBottom: 4 }}>Coding Language</div>

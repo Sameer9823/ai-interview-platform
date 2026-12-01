@@ -18,7 +18,7 @@ export default async function NewMockInterviewPage() {
           <p className="mut" style={{ marginTop: 8 }}>Configure and start a personalized voice interview.</p>
         </div>
       </div>
-      <MockInterviewConfigClient companies={[]} resumes={[]} careerStage={record.careerStage} />
+      <MockInterviewConfigClient careerStage={record.careerStage} />
     </div>
   );
 }
