@@ -4,7 +4,8 @@ import { db } from "@/lib/db/client";
 import { createTranscriptionProvider } from "@/lib/voice/transcription-service";
 import type { TranscriptionProvider } from "@/lib/voice/voice-provider";
 import { completeVoiceCapture, failVoiceCapture } from "@/lib/voice/voice-interview-orchestrator";
-import { recordVoiceUsage } from "@/lib/voice/consent-service";
+import { recordVoiceUsage, hasValidConsent } from "@/lib/voice/consent-service";
+import { checkUsageLimit } from "@/lib/ai/services/usage-manager";
 import { AiServiceError } from "@/lib/ai/errors";
 
 const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25MB
@@ -47,6 +48,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: `Unsupported audio format: ${mimeType}` }, { status: 400 });
     }
 
+    // Verify session ownership (a captureId alone must never grant access)
+    const ownedSession = await db.mockInterviewSession.findFirst({
+      where: { id: sessionId, userId: record.id },
+    });
+    if (!ownedSession) {
+      return NextResponse.json({ error: "Session not found" }, { status: 404 });
+    }
+
     // Verify ownership
     const capture = await db.voiceCapture.findUnique({
       where: { id: captureId },
@@ -56,6 +65,15 @@ export async function POST(req: Request) {
     if (!capture) return NextResponse.json({ error: "Capture not found" }, { status: 404 });
     if (capture.voiceSession.sessionId !== sessionId) {
       return NextResponse.json({ error: "Capture does not belong to this session" }, { status: 403 });
+    }
+
+    if (!(await hasValidConsent(record.id))) {
+      return NextResponse.json({ error: "Voice consent required before transcription" }, { status: 403 });
+    }
+
+    const limit = await checkUsageLimit("answer_evaluation");
+    if (!limit.allowed) {
+      return NextResponse.json({ error: limit.reason || "Daily limit reached" }, { status: 429 });
     }
 
     // Update capture status

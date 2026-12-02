@@ -1,5 +1,21 @@
-import { emptyProfile, type Profile } from "./dev-store";
 import type { ExperienceLevel, EducationLevel } from "@prisma/client";
+
+export interface Profile {
+  careerDomain?: string;
+  targetRole?: string;
+  preferredLanguage: "en";
+  experienceLevel?: string;
+  educationLevel?: string;
+  degree?: string;
+  graduationYear?: number;
+  primaryProgrammingLanguage?: string;
+  currentRole?: string;
+  yearsOfExperience?: number;
+  skills?: string[];
+  skillsToImprove: string[];
+}
+
+export const emptyProfile = (): Profile => ({ preferredLanguage: "en", skillsToImprove: [] });
 
 type Raw = Record<string, unknown>;
 const text = (v: unknown) => (typeof v === "string" && v !== "" ? v : undefined);

@@ -1,7 +1,6 @@
 import "server-only";
-import { PrismaClient, MockInterviewStatus } from "@prisma/client";
-
-const prisma = new PrismaClient();
+import { db as prisma } from "@/lib/db/client";
+import { MockInterviewStatus } from "@prisma/client";
 
 export interface CreateVoiceConsentLogInput {
   userId: string;

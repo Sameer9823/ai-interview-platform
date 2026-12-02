@@ -23,8 +23,4 @@ export interface CurrentUser {
     skills: string[];
     skillsToImprove: string[];
   };
-  goals: string[];
-  prefs: { theme: "LIGHT" | "DARK" | "SYSTEM"; emailNotifications: boolean; productUpdates: boolean };
-  activity: { id: string; title: string; at: string }[];
-  notifications: { id: string; title: string; at: string; read: boolean }[];
 }

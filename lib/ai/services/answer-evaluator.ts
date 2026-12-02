@@ -5,8 +5,20 @@ import { evaluationSchema } from "@/lib/ai/schemas";
 import { checkUsageLimit, recordUsage, validateLengths } from "@/lib/ai/services/usage-manager";
 import { AiServiceError } from "@/lib/ai/errors";
 import { wrapUntrusted } from "@/lib/ai/prompts-base";
-import type { QuestionType, Difficulty } from "@/lib/content/types";
 import { getCurrent } from "@/lib/auth/session";
+
+type QuestionType =
+  | "MULTIPLE_CHOICE"
+  | "SINGLE_ANSWER"
+  | "SHORT_ANSWER"
+  | "LONG_ANSWER"
+  | "CODING"
+  | "SQL"
+  | "SCENARIO"
+  | "BEHAVIORAL"
+  | "SYSTEM_DESIGN"
+  | "COMMUNICATION";
+type Difficulty = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
 
 // Question-type-specific rubric criteria
 const RUBRICS: Record<QuestionType, string[]> = {
@@ -77,7 +89,7 @@ function buildEvaluationPrompt(input: {
   };
 }): string {
   const { question, questionType, difficulty, answer, answerOutline, exampleAnswer, rubric, userContext } = input;
-  
+
   const criteria = rubric || RUBRICS[questionType] || ["Accuracy", "Completeness", "Clarity"];
 
   let prompt = `Evaluate this practice answer with explicit criteria.

@@ -4,6 +4,7 @@ import { getAiClient, generateStructured } from "../samai-service";
 import { mockInterviewReportSchema, type MockInterviewReport, type MockInterviewPlan } from "../schemas";
 import { AiServiceError } from "../errors";
 import { checkUsageLimit, recordUsage } from "./usage-manager";
+import { fill } from "@/lib/ai/prompts-base";
 
 const REPORT_GENERATION_SYSTEM = `You are an expert interview coach creating a comprehensive performance report. Create a detailed, honest, and actionable report based on the actual interview data.`;
 
@@ -66,22 +67,21 @@ export async function generateMockInterviewReport(
     `${skill}: ${data.averageScore?.toFixed(1) || "N/A"}% (${data.count} evals) - ${data.evidence?.join("; ") || "No evidence"}`
   ).join("\n");
 
-  const prompt = REPORT_GENERATION_PROMPT
-    .replace("${mode}", mode)
-    .replace("${targetRole}", targetRole)
-    .replace("${difficulty}", difficulty)
-    .replace("${durationMinutes}", String(durationMinutes))
-    .replace("${actualDurationMinutes}", String(actualDurationMinutes))
-    .replace("${questionsTotal}", String(questionsTotal))
-    .replace("${questionsAnswered}", String(questionsAnswered))
-    .replace("${questionsSkipped}", String(questionsSkipped))
-    .replace("${followUpsUsed}", String(followUpsUsed))
-    .replace("${questionsDetail}", questionsDetailText)
-    .replace("${targetRole}", targetRoleFinal)
-    .replace("${careerLevel}", careerLevel || "Not specified")
-    .replace("${mode}", mode)
-    .replace("${interviewStyle}", interviewStyleFinal)
-    .replace("${skillBreakdown}", skillBreakdownText);
+  const prompt = fill(REPORT_GENERATION_PROMPT, {
+    "${mode}": mode,
+    "${targetRole}": targetRoleFinal,
+    "${difficulty}": difficulty,
+    "${durationMinutes}": String(durationMinutes),
+    "${actualDurationMinutes}": String(actualDurationMinutes),
+    "${questionsTotal}": String(questionsTotal),
+    "${questionsAnswered}": String(questionsAnswered),
+    "${questionsSkipped}": String(questionsSkipped),
+    "${followUpsUsed}": String(followUpsUsed),
+    "${questionsDetail}": questionsDetailText,
+    "${careerLevel}": careerLevel || "Not specified",
+    "${interviewStyle}": interviewStyleFinal,
+    "${skillBreakdown}": skillBreakdownText,
+  });
 
   try {
     const result = await generateStructured(mockInterviewReportSchema, {

@@ -1,8 +1,8 @@
 import { getCurrent } from "@/lib/auth/session";
 import { redirect } from "next/navigation";
-import { MockInterviewRoomClient } from "@/components/mock-interview/mock-interview-room-client";
+import { VoiceInterviewRoomClient } from "@/components/mock-interview/voice-interview-room-client";
 
-export default async function MockInterviewRoomPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ started?: string }> }) {
+export default async function MockInterviewRoomPage({ params }: { params: Promise<{ id: string }> }) {
   const { session, record } = await getCurrent();
   if (!session || !record) redirect("/sign-in");
 
@@ -10,7 +10,7 @@ export default async function MockInterviewRoomPage({ params, searchParams }: { 
 
   return (
     <div style={{ maxWidth: "72rem", margin: "0 auto", padding: "0" }}>
-      <MockInterviewRoomClient sessionId={id} userId={record.id} />
+      <VoiceInterviewRoomClient sessionId={id} userId={record.id} />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { getAiClient, generateStructured } from "../samai-service";
 import { mockInterviewQuestionSchema, type MockInterviewPlan } from "../schemas";
 import { AiServiceError } from "../errors";
 import { checkUsageLimit, recordUsage } from "./usage-manager";
+import { fill } from "@/lib/ai/prompts-base";
 
 const QUESTION_GENERATION_SYSTEM = `You are an expert interviewer creating realistic, high-quality interview questions. Generate questions that are:
 - Relevant to the role, mode, and candidate level
@@ -63,19 +64,20 @@ export async function generateMockInterviewQuestion(
     `${i + 1}. [${h.turnType}] ${h.questionText}\nAnswer: ${h.answerText || "[No answer yet]"}`
   ).join("\n\n");
 
-  const prompt = QUESTION_GENERATION_PROMPT
-    .replace("${plan}", JSON.stringify(plan, null, 2))
-    .replace("${history}", historyText || "No previous questions")
-    .replace("${currentTopic}", currentTopic)
-    .replace("${questionsAsked}", String(questionsAsked))
-    .replace("${totalQuestions}", String(totalQuestions))
-    .replace("${followUpsUsed}", String(followUpsUsed))
-    .replace("${maxFollowUps}", String(maxFollowUps))
-    .replace("${targetRole}", targetRole)
-    .replace("${mode}", "Interview mode from plan")
-    .replace("${difficulty}", "From plan")
-    .replace("${interviewStyle}", "From plan")
-    .replace("${targetLanguage}", targetLanguage || "Not specified");
+  const prompt = fill(QUESTION_GENERATION_PROMPT, {
+    "${plan}": JSON.stringify(plan, null, 2),
+    "${history}": historyText || "No previous questions",
+    "${currentTopic}": currentTopic,
+    "${questionsAsked}": String(questionsAsked),
+    "${totalQuestions}": String(totalQuestions),
+    "${followUpsUsed}": String(followUpsUsed),
+    "${maxFollowUps}": String(maxFollowUps),
+    "${targetRole}": targetRole,
+    "${mode}": "Interview mode from plan",
+    "${difficulty}": "From plan",
+    "${interviewStyle}": "From plan",
+    "${targetLanguage}": targetLanguage || "Not specified",
+  });
 
   try {
     const result = await generateStructured(mockInterviewQuestionSchema, {

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getCurrent } from "@/lib/auth/session";
 import { db } from "@/lib/db/client";
 import { createVoiceCapture, completeVoiceCapture } from "@/lib/voice/voice-interview-orchestrator";
+import { hasValidConsent } from "@/lib/voice/consent-service";
 import { Prisma } from "@prisma/client";
 
 const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25MB
@@ -50,6 +51,10 @@ export async function POST(req: Request) {
     if (!mockSession) return NextResponse.json({ error: "Session not found" }, { status: 404 });
     if (!mockSession.voiceSession) {
       return NextResponse.json({ error: "Voice session not enabled for this interview" }, { status: 400 });
+    }
+
+    if (!(await hasValidConsent(session.id))) {
+      return NextResponse.json({ error: "Voice consent required before recording" }, { status: 403 });
     }
 
     // Verify question belongs to session

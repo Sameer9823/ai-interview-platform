@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrent } from "@/lib/auth/session";
 import { completeMockInterview } from "@/lib/ai/services/mock-interview-orchestrator";
-import { awardXP, checkAchievements } from "@/lib/gamification";
 
 const bodySchema = z.object({
   sessionId: z.string().min(1),
@@ -19,18 +18,13 @@ export async function POST(req: Request) {
 
   try {
     const result = await completeMockInterview(sessionId, session.id);
-    try {
-      await awardXP(session.id, "MOCK_INTERVIEW_COMPLETED", sessionId, "interview_session");
-      await checkAchievements(session.id);
-    } catch (gamificationError) {
-      console.error("Gamification update failed:", gamificationError);
-    }
     return NextResponse.json({ session: result.session, report: result.report });
   } catch (e) {
+    console.error("Complete mock interview error:", e);
     const error = e instanceof Error ? e.message : "Failed to complete interview";
     let status = 500;
     if (error === "Session not found") status = 404;
     else if (error.includes("not in progress")) status = 409;
-    return NextResponse.json({ error }, { status });
+    return NextResponse.json({ error: status === 500 ? "Failed to complete interview" : error }, { status });
   }
 }

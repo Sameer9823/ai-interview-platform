@@ -12,7 +12,7 @@ export async function completeOnboardingAction(values: Record<string, string | s
   const parsed = onboardingSchema.safeParse(values);
   if (!parsed.success) return { errors: fieldErrors(parsed.error) };
 
-  const { careerStage, goals, ...profile } = parsed.data;
+  const { careerStage, ...profile } = parsed.data;
 
   await db.$transaction(async (tx) => {
     await tx.user.update({
@@ -27,21 +27,6 @@ export async function completeOnboardingAction(values: Record<string, string | s
           },
         },
       },
-    });
-
-    if (goals && goals.length > 0) {
-      await tx.preparationGoal.deleteMany({ where: { userId: user.id } });
-      await tx.preparationGoal.createMany({
-        data: goals.map((category) => ({ userId: user.id, category })),
-      });
-    }
-
-    await tx.activityLog.create({
-      data: { userId: user.id, type: "ONBOARDING_COMPLETED", metadata: { careerStage, goals } },
-    });
-
-    await tx.notification.create({
-      data: { userId: user.id, type: "SYSTEM", title: "Welcome!", body: "Your onboarding is complete. Let's start preparing!" },
     });
   });
 

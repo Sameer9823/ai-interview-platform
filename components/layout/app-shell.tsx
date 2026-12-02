@@ -3,50 +3,29 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { ThemeToggle } from "./theme-toggle";
-import { NotificationMenu, type NotificationItem } from "@/features/notifications/notification-menu";
 import { signOutAction } from "@/features/auth/actions";
 import { Logo } from "@/components/ui/misc";
 import { CAREER_STAGE_LABELS } from "@/lib/utils/labels";
 
 interface Props {
   stage: "STUDENT" | "FRESHER" | "PROFESSIONAL";
-  notifications: NotificationItem[];
-  isAdmin?: boolean;
   children: ReactNode;
 }
 
 // Simple 24px outline icons, drawn for this project. Each shape sets its own fill and stroke.
 const S = { fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
-export function AppShell({ stage, notifications, isAdmin, children }: Props) {
+export function AppShell({ stage, children }: Props) {
   const [collapsed, setCollapsed] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const path = usePathname();
   const dash = stage === "PROFESSIONAL" ? "/professional/dashboard" : "/student/dashboard";
   const items = [
     { href: dash, label: "Overview", icon: "i-home" },
+    { href: "/mock-interviews", label: "AI Voice Interviews", icon: "i-mic" },
     { href: "/profile", label: "My Profile", icon: "i-user" },
-    { href: "/goals", label: "Preparation Goals", icon: "i-target" },
-    { href: "/library", label: "Preparation Library", icon: "i-book" },
-    { href: "/saved", label: "Saved Questions", icon: "i-check" },
-    { href: "/plan", label: "Preparation Plan", icon: "i-cal" },
-    { href: "/practice", label: "Practice", icon: "i-pen" },
-    { href: "/assessments", label: "Assessments", icon: "i-check" },
-    { href: "/mock-interviews", label: "AI Mock Interviews", icon: "i-mic" },
-    { href: "/resume", label: "Resume Analysis", icon: "i-file" },
-    { href: "/applications", label: "Applications", icon: "i-folder" },
-    { href: "/opportunities", label: "Opportunities", icon: "i-briefcase" },
-    { href: "/community", label: "Community", icon: "i-users" },
-    { href: "/study-groups", label: "Study Groups", icon: "i-group" },
-    { href: "/settings/account", label: "Settings", icon: "i-cog" },
-    ...(isAdmin ? [{ href: "/admin", label: "Administration", icon: "i-cog" }] : []),
   ];
-  const current = (href: string) =>
-    href.startsWith("/settings")
-      ? path.startsWith("/settings")
-      : href === "/library"
-        ? path === "/library"
-        : path === href || path.startsWith(href + "/") || (href === "/admin" && path.startsWith("/admin"));
+  const current = (href: string) => path === href || path.startsWith(href + "/");
 
   return (
     <div className={`shell${collapsed ? " c" : ""}${navOpen ? " nav-open" : ""}`}>
@@ -159,7 +138,6 @@ export function AppShell({ stage, notifications, isAdmin, children }: Props) {
           </button>
           <div className="tools">
             <span className="sm mut stage">{CAREER_STAGE_LABELS[stage]}</span>
-            <NotificationMenu items={notifications} />
             <ThemeToggle />
           </div>
         </header>

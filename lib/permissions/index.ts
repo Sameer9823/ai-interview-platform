@@ -17,9 +17,9 @@ export interface SessionUser {
 
 const PUBLIC_EXACT = new Set(["/", "/privacy", "/terms"]);
 const AUTH_PAGES = new Set(["/sign-in", "/sign-up", "/forgot-password", "/reset-password"]);
-const SHARED_PRIVATE = ["/profile", "/goals", "/library", "/saved", "/assessments", "/mock-interviews", "/resume", "/settings", "/plan", "/practice", "/community", "/study-groups", "/applications", "/opportunities"];
+const SHARED_PRIVATE = ["/profile", "/mock-interviews"];
 /** Published content is public. Unpublished content is filtered out by the data layer, not by the route. */
-const PUBLIC_PREFIXES = ["/companies", "/questions", "/interview-experiences", "/topics"];
+const PUBLIC_PREFIXES: string[] = [];
 
 export type RouteDecision = { allowed: true } | { allowed: false; redirectTo: string };
 const allow: RouteDecision = { allowed: true };
@@ -40,8 +40,6 @@ export function authorizeRoute(pathname: string, user: SessionUser | null): Rout
   const group = groupOf(stage);
   if (under(pathname, "/student")) return group === "student" ? allow : deny(dashboardFor(stage));
   if (under(pathname, "/professional")) return group === "professional" ? allow : deny(dashboardFor(stage));
-  // Administration is a separate permission. A career stage never grants it.
-  if (under(pathname, "/admin")) return user.platformRole === "ADMIN" ? allow : deny(dashboardFor(stage));
   if (SHARED_PRIVATE.some((p) => under(pathname, p))) return allow;
 
   // Unknown private paths are denied by default.

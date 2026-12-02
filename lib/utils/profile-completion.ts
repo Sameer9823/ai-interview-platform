@@ -1,8 +1,24 @@
-import type { DevUser } from "@/lib/data/dev-store";
-import { groupOf } from "@/lib/permissions";
+import { groupOf, type CareerStage } from "@/lib/permissions";
+
+type CompletionUser = {
+  careerStage: CareerStage | null;
+  profile: {
+    careerDomain?: string;
+    targetRole?: string;
+    experienceLevel?: string;
+    currentRole?: string;
+    yearsOfExperience?: number;
+    skillsToImprove: string[];
+    educationLevel?: string;
+    degree?: string;
+    graduationYear?: number;
+    primaryProgrammingLanguage?: string;
+  };
+  goals: string[];
+};
 
 /** Each check is a real field. The label becomes an explainable "next step" when it is missing. */
-export function profileChecks(u: Pick<DevUser, "careerStage" | "profile" | "goals">): { label: string; done: boolean }[] {
+export function profileChecks(u: CompletionUser): { label: string; done: boolean }[] {
   const p = u.profile;
   const common = [
     { label: "Add your preferred career domain", done: !!p.careerDomain },
@@ -25,7 +41,7 @@ export function profileChecks(u: Pick<DevUser, "careerStage" | "profile" | "goal
   return [...common, ...stage, { label: "Choose at least one preparation goal", done: u.goals.length > 0 }];
 }
 
-export function profileCompletion(u: Pick<DevUser, "careerStage" | "profile" | "goals">) {
+export function profileCompletion(u: CompletionUser) {
   const checks = profileChecks(u);
   const done = checks.filter((c) => c.done).length;
   return {

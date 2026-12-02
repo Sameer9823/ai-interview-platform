@@ -15,3 +15,16 @@ export function wrapUntrusted(label: string, text: string, maxChars = 20_000): s
   const safeLabel = label.replace(/[^a-z0-9 _-]/gi, "").slice(0, 40);
   return `<untrusted_document label="${safeLabel}">\n${safe}\n</untrusted_document>`;
 }
+
+/**
+ * Fills `${key}` placeholders in a template. Uses a function replacer so `$&`, `$'`, `$$`
+ * and other dollar sequences in user text are inserted verbatim instead of being
+ * interpreted as replacement patterns.
+ */
+export function fill(template: string, vars: Record<string, string>): string {
+  let out = template;
+  for (const [key, value] of Object.entries(vars)) {
+    out = out.replaceAll(key, () => value);
+  }
+  return out;
+}

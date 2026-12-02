@@ -20,8 +20,9 @@ export async function POST(req: Request) {
     const started = await startMockInterview(sessionId, session.id);
     return NextResponse.json({ session: started });
   } catch (e) {
+    console.error("Start mock interview error:", e);
     const error = e instanceof Error ? e.message : "Failed to start interview";
     const status = error === "Session not found" ? 404 : error.includes("status") ? 409 : 500;
-    return NextResponse.json({ error }, { status });
+    return NextResponse.json({ error: status === 500 ? "Failed to start interview" : error }, { status });
   }
 }
