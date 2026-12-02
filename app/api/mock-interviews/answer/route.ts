@@ -22,7 +22,7 @@ export async function POST(req: Request) {
 
   const { sessionId, questionId, answerText, answerCode, programmingLanguage, idempotencyKey } = parsed.data;
 
-  const limit = await checkUsageLimit("answer_evaluation");
+  const limit = await checkUsageLimit("mock_interview_answer");
   if (!limit.allowed) return NextResponse.json({ error: limit.reason || "Daily limit reached" }, { status: 429 });
 
   try {
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
       idempotencyKey
     );
 
-    await recordUsage({ operation: "answer_evaluation", model: "unknown", inputTokens: 0, outputTokens: 0 });
+    await recordUsage({ operation: "mock_interview_answer", model: "browser", inputTokens: 0, outputTokens: 0 });
 
     return NextResponse.json({ answer });
   } catch (e) {

@@ -1,4 +1,4 @@
-﻿-- Voice-only schema reset. The old database has unrelated tables and columns.
+-- Voice-only schema reset. The old database has unrelated tables and columns.
 DROP SCHEMA "public" CASCADE;
 CREATE SCHEMA "public";
 

@@ -215,6 +215,7 @@ model MockInterviewSession {
   report          MockInterviewReport?
   generationJobs  MockInterviewGenerationJob[]
   voiceSession    VoiceSession?
+  realtimeTurns   RealtimeTurn[]
 
   @@index([userId, status])
   @@index([userId, createdAt(sort: Desc)])
@@ -516,6 +517,20 @@ model VoiceConsentLog {
   createdAt        DateTime    @default(now())
 
   @@index([userId, createdAt])
+}
+
+model RealtimeTurn {
+  id          String   @id @default(cuid())
+  sessionId   String
+  session     MockInterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  seq         Int
+  role        String
+  text        String
+  interrupted Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@unique([sessionId, seq])
+  @@index([sessionId])
 }
 
 model VoiceUsageRecord {
