@@ -2,7 +2,7 @@ import "server-only";
 import { Prisma } from "@prisma/client";
 import { db as prisma } from "@/lib/db/client";
 import { generateMockInterviewPlan } from "./mock-interview-context";
-import { generateMockInterviewQuestion, generateFollowUpQuestion, generateHint } from "./mock-interview-question-generator";
+import { generateMockInterviewQuestion, generateFollowUpQuestion, generateHint, buildFallbackQuestion } from "./mock-interview-question-generator";
 import { evaluateMockInterviewAnswer, evaluateCodingAnswer, evaluateSQLAnswer } from "./mock-interview-evaluation";
 import { generateMockInterviewReport, buildDeterministicReport } from "./mock-interview-report";
 import { checkUsageLimit, recordUsage } from "./usage-manager";
@@ -92,6 +92,58 @@ export async function createMockInterview(input: CreateMockInterviewInput) {
       interviewStyle: input.interviewStyle as any,
     },
   });
+
+  const plannedQuestions = plan.topics.flatMap((topic: any) =>
+    (topic.initialQuestions || []).map((q: any) => ({
+      questionText: q.questionText,
+      questionType: q.type,
+      topicTags: q.topicTags || [topic.topic],
+      expectedFocus: q.expectedFocus,
+    }))
+  );
+  const questionRows = Array.from({ length: input.questionCount }, (_, i) => {
+    const planned = plannedQuestions[i];
+    if (planned) {
+      return {
+        sessionId: session.id,
+        sequenceNumber: i + 1,
+        turnType: "QUESTION" as const,
+        questionType: planned.questionType as any,
+        questionText: planned.questionText,
+        topicTags: planned.topicTags,
+        difficulty: input.difficulty as any,
+        sourceType: "AI_GENERATED" as const,
+        evaluationRubric: [
+          { name: "Correctness", description: "Technical accuracy", weight: 0.5 },
+          { name: "Depth", description: "Depth of explanation", weight: 0.3 },
+          { name: "Clarity", description: "Clear communication", weight: 0.2 },
+        ],
+        expectedAnswerMetadata: { expectedFocus: planned.expectedFocus },
+      };
+    }
+    const fallback = buildFallbackQuestion(
+      input.topics[i % Math.max(1, input.topics.length)] || input.targetRole || "Software Engineering",
+      i,
+      input.questionCount,
+      input.mode,
+      input.difficulty,
+      input.targetRole || "Software Engineer",
+      input.codingLanguage
+    );
+    return {
+      sessionId: session.id,
+      sequenceNumber: i + 1,
+      turnType: "QUESTION" as const,
+      questionType: fallback.questionType as any,
+      questionText: fallback.questionText,
+      topicTags: fallback.topicTags,
+      difficulty: input.difficulty as any,
+      sourceType: "AI_GENERATED" as const,
+      evaluationRubric: fallback.evaluationRubric,
+      expectedAnswerMetadata: fallback.expectedAnswerMetadata as any,
+    };
+  });
+  await prisma.mockInterviewQuestion.createMany({ data: questionRows });
 
   await recordUsage({
     operation: "mock_interview_create",

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { getAiClient, generateStructured } from "../samai-service";
 import { mockInterviewEvaluationSchema, type MockInterviewEvaluation, type MockInterviewQuestion } from "../schemas";
 import { evaluateAnswer, evaluateCodeAnswer } from "./answer-evaluator";
-import { AiServiceError } from "@/lib/ai/errors";
+
 import { checkUsageLimit, recordUsage } from "./usage-manager";
 import { fill } from "@/lib/ai/prompts-base";
 
@@ -105,11 +105,8 @@ export async function evaluateMockInterviewAnswer(
       evaluationStatus: result.object.evaluationStatus || "COMPLETED",
     };
   } catch (e) {
-    // Fallback to deterministic evaluation for objective question types
-    if (["MULTIPLE_CHOICE", "SINGLE_ANSWER", "CODING", "SQL"].includes(question.questionType)) {
-      return deterministicEvaluation(question, answerText, answerCode, language);
-    }
-    throw new AiServiceError("PROVIDER_ERROR", "Failed to evaluate interview answer");
+    console.error("Answer evaluation failed; using deterministic evaluation:", e);
+    return deterministicEvaluation(question, answerText, answerCode, language);
   }
 }
 

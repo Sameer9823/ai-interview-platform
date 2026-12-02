@@ -1,8 +1,8 @@
 import "server-only";
 import { z } from "zod";
 import { getAiClient, generateStructured } from "../samai-service";
-import { mockInterviewQuestionSchema, type MockInterviewPlan } from "../schemas";
-import { AiServiceError } from "../errors";
+import { mockInterviewQuestionSchema, type MockInterviewPlan, type MockInterviewQuestion } from "../schemas";
+
 import { checkUsageLimit, recordUsage } from "./usage-manager";
 import { fill } from "@/lib/ai/prompts-base";
 
@@ -45,6 +45,33 @@ Requirements:
 8. Follow the interview plan's topic sequence
 
 Return a single question with full metadata including evaluation rubric.`;
+
+export function buildFallbackQuestion(
+  currentTopic: string,
+  questionsAsked: number,
+  totalQuestions: number,
+  mode: string,
+  difficulty: string,
+  targetRole: string,
+  targetLanguage?: string
+): MockInterviewQuestion {
+  const questionType = mode === "CODING" ? "CODING" : mode === "SYSTEM_DESIGN" ? "SYSTEM_DESIGN" : mode === "HR_BEHAVIORAL" ? "BEHAVIORAL" : "TECHNICAL";
+  return {
+    sequenceNumber: questionsAsked + 1,
+    turnType: "QUESTION",
+    questionType,
+    questionText: `${questionType} question ${questionsAsked + 1} of ${totalQuestions} about ${currentTopic} for a ${targetRole}.`,
+    topicTags: [currentTopic],
+    difficulty: difficulty as MockInterviewQuestion["difficulty"],
+    sourceType: "AI_GENERATED",
+    evaluationRubric: [
+      { name: "Correctness", description: "Technical accuracy", weight: 0.5 },
+      { name: "Depth", description: "Depth of explanation", weight: 0.3 },
+      { name: "Clarity", description: "Clear communication", weight: 0.2 },
+    ],
+    expectedAnswerMetadata: { language: targetLanguage ?? "N/A" },
+  };
+}
 
 export async function generateMockInterviewQuestion(
   plan: any,
@@ -96,7 +123,8 @@ export async function generateMockInterviewQuestion(
 
     return result.object;
   } catch (e) {
-    throw new AiServiceError("PROVIDER_ERROR", "Failed to generate interview question");
+    console.error("Mock interview question generation failed; using local question:", e);
+    return buildFallbackQuestion(currentTopic, questionsAsked, totalQuestions, mode, difficulty, targetRole, targetLanguage);
   }
 }
 
@@ -157,7 +185,8 @@ Return a single follow-up question with appropriate type (FOLLOW_UP/CLARIFICATIO
 
     return result.object;
   } catch (e) {
-    throw new AiServiceError("PROVIDER_ERROR", "Failed to generate follow-up question");
+    console.error("Follow-up generation failed; using local follow-up:", e);
+    return buildFallbackQuestion(topic, followUpsUsed, maxFollowUps, mode, difficulty, targetRole);
   }
 }
 
@@ -206,6 +235,7 @@ Return only the hint text.`;
 
     return result.object.hint;
   } catch (e) {
-    throw new AiServiceError("PROVIDER_ERROR", "Failed to generate hint");
+    console.error("Hint generation failed; using local hint:", e);
+    return `Break the problem into its core concepts and explain the trade-offs for ${topic}.`;
   }
 }

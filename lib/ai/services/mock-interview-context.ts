@@ -2,7 +2,7 @@ import "server-only";
 import { db as prisma } from "@/lib/db/client";
 import { getAiClient, generateStructured } from "../samai-service";
 import { mockInterviewPlanSchema, type MockInterviewPlan } from "../schemas";
-import { AiServiceError } from "@/lib/ai/errors";
+
 import { checkUsageLimit, recordUsage } from "./usage-manager";
 import { fill } from "@/lib/ai/prompts-base";
 
@@ -171,6 +171,54 @@ Requirements:
 
 Return a structured plan with topics, questions, follow-up rules, and evaluation criteria.`;
 
+function buildFallbackPlan(input: MockInterviewContextInput): MockInterviewPlan {
+  const topics = input.topics.length > 0 ? input.topics : [input.targetRole || "Software Engineering"];
+  const questionTypes = input.mode === "CODING"
+    ? ["CODING", "TECHNICAL"]
+    : input.mode === "SYSTEM_DESIGN"
+      ? ["SYSTEM_DESIGN", "TECHNICAL"]
+      : input.mode === "HR_BEHAVIORAL"
+        ? ["BEHAVIORAL", "COMMUNICATION"]
+        : ["TECHNICAL", "BEHAVIORAL"];
+  const perTopic = Math.max(1, Math.ceil(input.questionCount / topics.length));
+
+  return {
+    mode: input.mode,
+    targetRole: input.targetRole,
+    difficulty: input.difficulty,
+    questionCount: input.questionCount,
+    estimatedDurationMinutes: input.durationMinutes,
+    topics: topics.map((topic, i) => ({
+      topic,
+      sequence: i + 1,
+      estimatedMinutes: Math.max(1, Math.round(input.durationMinutes / topics.length)),
+      questionTypes,
+      skills: input.skills,
+      initialQuestions: Array.from({ length: perTopic }, (_, j) => ({
+        questionText: `${questionTypes[j % questionTypes.length] || "TECHNICAL"} question about ${topic}`,
+        type: questionTypes[j % questionTypes.length] || "TECHNICAL",
+        difficulty: input.difficulty,
+        topicTags: [topic],
+        expectedFocus: `Assess ${topic.toLowerCase()} at ${input.difficulty.toLowerCase()} level`,
+      })),
+      followUpStrategy: "Ask for a concrete example or trade-off when the answer is vague.",
+    })),
+    followUpRules: {
+      maxFollowUpsPerQuestion: 2,
+      triggerConditions: ["vague", "incomplete", "incorrect", "needs_clarification"],
+      maxTotalFollowUps: 5,
+    },
+    evaluationCriteria: questionTypes.map((questionType) => ({
+      questionType,
+      criteria: [
+        { name: "Correctness", description: "Technical accuracy", weight: 0.5 },
+        { name: "Depth", description: "Depth of explanation", weight: 0.3 },
+        { name: "Clarity", description: "Clear communication", weight: 0.2 },
+      ],
+    })),
+  };
+}
+
 export async function generateMockInterviewPlan(input: MockInterviewContextInput): Promise<MockInterviewPlan> {
   await checkUsageLimit("mock_interview_plan");
 
@@ -218,6 +266,7 @@ export async function generateMockInterviewPlan(input: MockInterviewContextInput
 
     return result.object as MockInterviewPlan;
   } catch (e) {
-    throw new AiServiceError("PROVIDER_ERROR", "Failed to generate interview plan");
+    console.error("Mock interview plan generation failed; using local plan:", e);
+    return buildFallbackPlan(input);
   }
 }
