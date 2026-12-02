@@ -9,7 +9,7 @@ export default function Page() {
       <p>You must provide accurate account details and keep your password private. You are responsible for activity on your account.</p>
       <h2>What the service is</h2>
       <p>
-        A preparation tool. Feedback, plans and practice material are guidance. They do not predict or guarantee any hiring outcome, and
+        A preparation tool. Feedback and practice material are guidance. They do not predict or guarantee any hiring outcome, and
         nothing here is a hiring decision.
       </p>
       <h2>Acceptable use</h2>

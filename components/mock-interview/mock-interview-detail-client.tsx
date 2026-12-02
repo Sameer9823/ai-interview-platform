@@ -47,8 +47,7 @@ const getModeLabel = (mode: string) => {
     TECHNICAL: "Technical",
     CODING: "Coding",
     SYSTEM_DESIGN: "System Design",
-    COMPANY_SPECIFIC: "Company-Specific",
-    RESUME_BASED: "Resume-Based",
+
     JOB_DESCRIPTION_BASED: "JD-Based",
     MIXED: "Mixed",
     CUSTOM: "Custom",
@@ -172,8 +171,7 @@ export function MockInterviewDetailClient({ sessionId, userId }: { sessionId: st
       TECHNICAL: "Technical",
       CODING: "Coding",
       SYSTEM_DESIGN: "System Design",
-      COMPANY_SPECIFIC: "Company-Specific",
-      RESUME_BASED: "Resume-Based",
+
       JOB_DESCRIPTION_BASED: "JD-Based",
       MIXED: "Mixed",
       CUSTOM: "Custom",

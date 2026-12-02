@@ -10,12 +10,13 @@ PostgreSQL, samai-sdk 0.3.7.
 ## Run it
 
     npm install
-    cp .env.example .env        # set AUTH_SECRET
+    cp .env.example .env        # set DATABASE_URL and AUTH_SECRET
+    npx prisma migrate deploy
     npm run dev                 # http://localhost:3000
 
-The app runs with no database and no AI key. Voice works out of the box with the
+Sign-up and interviews require PostgreSQL. Voice works out of the box with the
 `BROWSER_NATIVE` provider (browser speech recognition and speech synthesis), so
-no API keys are required.
+no AI or voice API keys are required.
 
 ## Environment
 

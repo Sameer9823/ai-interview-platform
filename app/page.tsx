@@ -162,7 +162,7 @@ export default async function Home() {
           <div className="lp-page">
             <h2 className="rv">For students and freshers</h2>
             <p className="lead rv">
-              Placement season is easier with a plan. Prepare for campus rounds and first roles with practice built around your degree and
+              Practice for campus rounds and first roles with voice interviews built around your degree and
               target role.
             </p>
             <div className="lp-grid g2">

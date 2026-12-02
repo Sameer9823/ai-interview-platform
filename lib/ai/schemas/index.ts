@@ -22,8 +22,6 @@ export const mockInterviewModeSchema = z.enum([
   "TECHNICAL",
   "CODING",
   "SYSTEM_DESIGN",
-  "COMPANY_SPECIFIC",
-  "RESUME_BASED",
   "JOB_DESCRIPTION_BASED",
   "MIXED",
   "CUSTOM",
