@@ -22,12 +22,13 @@ export function SignInForm({ next }: { next?: string }) {
           <TextField id="email" label="Email" type="email" autoComplete="email" defaultValue={state.values?.email} error={e.email} />
           <TextField id="password" label="Password" type="password" autoComplete="current-password" error={e.password} />
           {state.formError && (
-            <div className="err" role="alert">
+            <div className="alert" role="alert">
+              <strong>Sign in failed</strong>
               {state.formError}
             </div>
           )}
           <div className="row">
-            <Button type="submit" disabled={pending}>
+            <Button type="submit" disabled={pending} className="primary">
               {pending ? "Signing in" : "Sign in"}
             </Button>
             <Link className="btn o" href="/sign-up">

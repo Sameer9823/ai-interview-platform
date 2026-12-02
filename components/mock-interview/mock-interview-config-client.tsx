@@ -1,6 +1,8 @@
 "use client";
 import React, { useState } from "react";
-import { Button, Card, ProgressBar, Input, Textarea, Select } from "@/components/ui";
+import { Button, Card, ProgressBar, Badge } from "@/components/ui";
+import { TextField, SelectField, TextAreaField } from "@/components/ui/field";
+import { ChoiceGroup } from "@/components/ui/choice-group";
 
 const MODES = [
   { value: "HR_BEHAVIORAL", label: "HR & Behavioral", description: "Behavioral and situational questions" },
@@ -28,14 +30,17 @@ const VOICE_PROVIDERS = [
   { value: "GOOGLE_CLOUD", label: "Google Cloud" },
 ];
 
+const TOPICS = ["Data Structures", "Algorithms", "System Design", "Databases", "API Design", "Testing", "Security", "Performance", "Frontend", "Backend", "DevOps", "ML/AI"];
+const SKILLS = ["JavaScript", "TypeScript", "React", "Node.js", "Python", "SQL", "AWS", "Docker", "Kubernetes", "GraphQL", "REST API", "Microservices"];
+
 interface MockInterviewConfigClientProps {
   careerStage?: string | null;
 }
 
 export function MockInterviewConfigClient({ careerStage }: MockInterviewConfigClientProps) {
-  const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
   const [form, setForm] = useState({
     mode: "MIXED",
@@ -85,195 +90,183 @@ export function MockInterviewConfigClient({ careerStage }: MockInterviewConfigCl
     }
   };
 
-  if (step === 1) {
-    return (
-      <div style={{ maxWidth: "640px", margin: "0 auto" }}>
-        <div style={{ marginBottom: 24 }}>
-          <ProgressBar percent={33} />
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8, fontSize: "0.85rem", color: "var(--color-text-muted)" }}>
-            <span>1. Mode & Role</span>
-            <span>2. Settings</span>
-            <span>3. Review</span>
-          </div>
-        </div>
-        <Card style={{ padding: 24 }}>
-          <h2 style={{ marginBottom: 8 }}>Choose Interview Mode</h2>
-          <p className="mut" style={{ marginBottom: 24 }}>Every interview is a voice interview. Select the type of interview you want to practice.</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 12 }}>
-            {MODES.map(mode => (
-              <label key={mode.value} style={{ display: "flex", flexDirection: "column", padding: "16px", border: `2px solid ${form.mode === mode.value ? "var(--brand)" : "var(--color-border)"}`, borderRadius: "8px", cursor: "pointer", background: form.mode === mode.value ? "var(--color-brand-bg)" : "transparent", transition: "all 0.15s" }}>
-                <input type="radio" name="mode" value={mode.value} checked={form.mode === mode.value} onChange={e => setForm(f => ({ ...f, mode: e.target.value }))} style={{ display: "none" }} />
-                <strong style={{ marginBottom: 4 }}>{mode.label}</strong>
-                <span className="mut" style={{ fontSize: "0.85rem" }}>{mode.description}</span>
-              </label>
-            ))}
-          </div>
-          <div style={{ marginTop: 24 }}>
-            <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Target Role *</label>
-            <Input value={form.targetRole} onChange={e => setForm(f => ({ ...f, targetRole: e.target.value }))} name="targetRole" placeholder="e.g., Senior Software Engineer" required />
-          </div>
-          <div style={{ marginTop: 16 }}>
-            <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Career Level</label>
-            <Select options={[{ value: "", label: "Select level" }, { value: "BEGINNER", label: "Beginner (0-2 yrs)" }, { value: "INTERMEDIATE", label: "Intermediate (2-5 yrs)" }, { value: "ADVANCED", label: "Advanced (5+ yrs)" }]} value={form.careerLevel} onChange={e => setForm(f => ({ ...f, careerLevel: e.target.value }))} />
-          </div>
-          <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 24 }}>
-            <Button variant="solid" onClick={() => setStep(2)} disabled={!form.targetRole}>Continue</Button>
-          </div>
-        </Card>
-      </div>
-    );
-  }
-
-  if (step === 2) {
-    return (
-      <div style={{ maxWidth: "640px", margin: "0 auto" }}>
-        <div style={{ marginBottom: 24 }}>
-          <ProgressBar percent={66} />
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8, fontSize: "0.85rem", color: "var(--color-text-muted)" }}>
-            <span>1. Mode & Role</span>
-            <span>2. Settings</span>
-            <span>3. Review</span>
-          </div>
-        </div>
-        <Card style={{ padding: 24 }}>
-          <h2 style={{ marginBottom: 8 }}>Interview Settings</h2>
-          <p className="mut" style={{ marginBottom: 24 }}>Configure the details of your voice interview session.</p>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
-            <div>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Duration (minutes) *</label>
-              <Input type="number" value={form.durationMinutes} onChange={e => handleNumberChange("durationMinutes", e.target.value)} min={15} max={90} />
-            </div>
-            <div>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Question Count *</label>
-              <Input type="number" value={form.questionCount} onChange={e => handleNumberChange("questionCount", e.target.value)} min={3} max={20} />
-            </div>
-            <div>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Difficulty *</label>
-              <Select options={[{ value: "EASY", label: "Easy" }, { value: "MEDIUM", label: "Medium" }, { value: "HARD", label: "Hard" }, { value: "ADAPTIVE", label: "Adaptive" }]} value={form.difficulty} onChange={e => setForm(f => ({ ...f, difficulty: e.target.value as "EASY" | "MEDIUM" | "HARD" | "ADAPTIVE" }))} />
-            </div>
-            <div>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Interview Style *</label>
-              <Select options={[{ value: "SUPPORTIVE", label: "Supportive" }, { value: "STANDARD", label: "Standard" }, { value: "CHALLENGING", label: "Challenging" }]} value={form.interviewStyle} onChange={e => setForm(f => ({ ...f, interviewStyle: e.target.value as "SUPPORTIVE" | "STANDARD" | "CHALLENGING" }))} />
-            </div>
-            <div>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Feedback Timing *</label>
-              <Select options={[{ value: "AFTER_EACH", label: "After Each Answer" }, { value: "AT_END", label: "At the End" }]} value={form.feedbackMode} onChange={e => setForm(f => ({ ...f, feedbackMode: e.target.value as "AFTER_EACH" | "AT_END" }))} />
-            </div>
-            <div>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Language *</label>
-              <Select options={LANGUAGES} value={form.language} onChange={e => setForm(f => ({ ...f, language: e.target.value }))} />
-            </div>
-            <div>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Voice Provider *</label>
-              <Select options={VOICE_PROVIDERS} value={form.voiceProvider} onChange={e => setForm(f => ({ ...f, voiceProvider: e.target.value }))} />
-            </div>
-            <div>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Coding Language (for coding interviews)</label>
-              <Select options={[{ value: "", label: "Auto-detect" }, { value: "javascript", label: "JavaScript" }, { value: "typescript", label: "TypeScript" }, { value: "python", label: "Python" }, { value: "java", label: "Java" }, { value: "cpp", label: "C++" }, { value: "go", label: "Go" }, { value: "rust", label: "Rust" }]} value={form.codingLanguage} onChange={e => setForm(f => ({ ...f, codingLanguage: e.target.value }))} />
-            </div>
-            <div style={{ gridColumn: "1 / -1" }}>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Focus Topics</label>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                {["Data Structures", "Algorithms", "System Design", "Databases", "API Design", "Testing", "Security", "Performance", "Frontend", "Backend", "DevOps", "ML/AI"].map(t => (
-                  <label key={t} style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 12px", border: "1px solid var(--color-border)", borderRadius: "6px", cursor: "pointer", background: form.topics.includes(t) ? "var(--color-brand-bg)" : "transparent" }}>
-                    <input type="checkbox" checked={form.topics.includes(t)} onChange={e => setForm(f => ({ ...f, topics: e.target.checked ? [...f.topics, t] : f.topics.filter(v => v !== t) }))} />
-                    {t}
-                  </label>
-                ))}
-              </div>
-            </div>
-            <div style={{ gridColumn: "1 / -1" }}>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Focus Skills</label>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                {["JavaScript", "TypeScript", "React", "Node.js", "Python", "SQL", "AWS", "Docker", "Kubernetes", "GraphQL", "REST API", "Microservices"].map(s => (
-                  <label key={s} style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 10px", border: "1px solid var(--color-border)", borderRadius: "4px", cursor: "pointer", background: form.skills.includes(s) ? "var(--color-brand-bg)" : "transparent", fontSize: "0.85rem" }}>
-                    <input type="checkbox" checked={form.skills.includes(s)} onChange={e => setForm(f => ({ ...f, skills: e.target.checked ? [...f.skills, s] : f.skills.filter(v => v !== s) }))} />
-                    {s}
-                  </label>
-                ))}
-              </div>
-            </div>
-            <div style={{ gridColumn: "1 / -1" }}>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 500 }}>Job Description (optional)</label>
-              <Textarea value={form.jobDescription} onChange={e => setForm(f => ({ ...f, jobDescription: e.target.value }))} name="jobDescription" placeholder="Paste a job description to tailor the interview..." rows={4} />
-            </div>
-            <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 8 }}>
-              <Button variant="outline" onClick={() => setStep(1)}>Back</Button>
-              <Button variant="solid" onClick={() => setStep(3)}>Continue</Button>
-            </div>
-          </div>
-        </Card>
-      </div>
-    );
-  }
-
   return (
-    <div style={{ maxWidth: "640px", margin: "0 auto" }}>
-      <div style={{ marginBottom: 24 }}>
-        <ProgressBar percent={100} />
-        <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8, fontSize: "0.85rem", color: "var(--color-text-muted)" }}>
-          <span>1. Mode & Role</span>
-          <span>2. Settings</span>
-          <span>3. Review</span>
+    <div style={{ maxWidth: "720px", margin: "0 auto" }}>
+      <form onSubmit={handleSubmit}>
+        {/* Required fields section */}
+        <Card style={{ marginBottom: "var(--space-6)" }}>
+          <h2 style={{ marginBottom: "var(--space-2)" }}>Interview Setup</h2>
+          <p className="mut" style={{ marginBottom: "var(--space-6)" }}>Configure your voice interview. All fields are required unless marked optional.</p>
+
+          {/* Mode selection */}
+          <div className="field">
+            <label>Interview Mode</label>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "var(--space-3)" }}>
+              {MODES.map(mode => (
+                <label key={mode.value} style={{ display: "flex", flexDirection: "column", padding: "var(--space-4)", border: `2px solid ${form.mode === mode.value ? "var(--accent)" : "var(--line)"}`, borderRadius: "var(--radius-lg)", cursor: "pointer", background: form.mode === mode.value ? "var(--accent-muted)" : "transparent", transition: "border-color var(--duration-ui) ease, background var(--duration-ui) ease" }}>
+                  <input type="radio" name="mode" value={mode.value} checked={form.mode === mode.value} onChange={e => setForm(f => ({ ...f, mode: e.target.value }))} style={{ display: "none" }} />
+                  <strong style={{ marginBottom: "var(--space-1)" }}>{mode.label}</strong>
+                  <span className="mut" style={{ fontSize: "var(--text-sm)" }}>{mode.description}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Target role */}
+          <TextField
+            id="targetRole"
+            label="Target Role *"
+            value={form.targetRole}
+            onChange={e => setForm(f => ({ ...f, targetRole: e.target.value }))}
+            name="targetRole"
+            placeholder="e.g., Senior Software Engineer"
+            required
+          />
+
+          {/* Career level */}
+          <SelectField
+            id="careerLevel"
+            label="Career Level"
+            options={{ "": "Select level", BEGINNER: "Beginner (0-2 yrs)", INTERMEDIATE: "Intermediate (2-5 yrs)", ADVANCED: "Advanced (5+ yrs)" }}
+            value={form.careerLevel}
+            onChange={e => setForm(f => ({ ...f, careerLevel: e.target.value }))}
+          />
+
+          {/* Duration & Question count */}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-4)", marginTop: "var(--space-4)" }}>
+            <div className="field">
+              <label htmlFor="durationMinutes">Duration (minutes) *</label>
+              <input
+                id="durationMinutes"
+                type="number"
+                min={15}
+                max={90}
+                value={form.durationMinutes}
+                onChange={e => handleNumberChange("durationMinutes", e.target.value)}
+                style={{ width: "100%", padding: "var(--space-2) var(--space-3)", border: "1px solid var(--field)", borderRadius: "var(--radius-md)", background: "transparent", color: "var(--fg)", font: "inherit", minHeight: "var(--touch-target)" }}
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="questionCount">Question Count *</label>
+              <input
+                id="questionCount"
+                type="number"
+                min={3}
+                max={20}
+                value={form.questionCount}
+                onChange={e => handleNumberChange("questionCount", e.target.value)}
+                style={{ width: "100%", padding: "var(--space-2) var(--space-3)", border: "1px solid var(--field)", borderRadius: "var(--radius-md)", background: "transparent", color: "var(--fg)", font: "inherit", minHeight: "var(--touch-target)" }}
+              />
+            </div>
+          </div>
+
+          {/* Difficulty, Style, Feedback */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "var(--space-4)", marginTop: "var(--space-4)" }}>
+            <SelectField
+              id="difficulty"
+              label="Difficulty *"
+              options={{ EASY: "Easy", MEDIUM: "Medium", HARD: "Hard", ADAPTIVE: "Adaptive" }}
+              value={form.difficulty}
+              onChange={e => setForm(f => ({ ...f, difficulty: e.target.value as "EASY" | "MEDIUM" | "HARD" | "ADAPTIVE" }))}
+            />
+            <SelectField
+              id="interviewStyle"
+              label="Interview Style *"
+              options={{ SUPPORTIVE: "Supportive", STANDARD: "Standard", CHALLENGING: "Challenging" }}
+              value={form.interviewStyle}
+              onChange={e => setForm(f => ({ ...f, interviewStyle: e.target.value as "SUPPORTIVE" | "STANDARD" | "CHALLENGING" }))}
+            />
+            <SelectField
+              id="feedbackMode"
+              label="Feedback Timing *"
+              options={{ AFTER_EACH: "After Each Answer", AT_END: "At the End" }}
+              value={form.feedbackMode}
+              onChange={e => setForm(f => ({ ...f, feedbackMode: e.target.value as "AFTER_EACH" | "AT_END" }))}
+            />
+          </div>
+
+          {/* Language & Voice Provider */}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-4)", marginTop: "var(--space-4)" }}>
+            <SelectField
+              id="language"
+              label="Language *"
+              options={LANGUAGES.reduce((acc, l) => ({ ...acc, [l.value]: l.label }), {} as Record<string, string>)}
+              value={form.language}
+              onChange={e => setForm(f => ({ ...f, language: e.target.value }))}
+            />
+            <SelectField
+              id="voiceProvider"
+              label="Voice Provider *"
+              options={VOICE_PROVIDERS.reduce((acc, v) => ({ ...acc, [v.value]: v.label }), {} as Record<string, string>)}
+              value={form.voiceProvider}
+              onChange={e => setForm(f => ({ ...f, voiceProvider: e.target.value }))}
+            />
+          </div>
+
+          {/* Advanced options disclosure */}
+          <details className="disclosure" style={{ marginTop: "var(--space-6)" }}>
+            <summary>Advanced options</summary>
+            <div className="disclosure-content">
+              <SelectField
+                id="codingLanguage"
+                label="Coding Language (for coding interviews)"
+                options={{ "": "Auto-detect", javascript: "JavaScript", typescript: "TypeScript", python: "Python", java: "Java", cpp: "C++", go: "Go", rust: "Rust" }}
+                value={form.codingLanguage}
+                onChange={e => setForm(f => ({ ...f, codingLanguage: e.target.value }))}
+              />
+
+              <div className="field">
+                <label>Focus Topics</label>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)" }}>
+                  {TOPICS.map(t => (
+                    <label key={t} style={{ display: "flex", alignItems: "center", gap: "var(--space-1)", padding: "var(--space-1) var(--space-2)", border: "1px solid var(--line)", borderRadius: "var(--radius-md)", cursor: "pointer", background: form.topics.includes(t) ? "var(--accent-muted)" : "transparent", borderColor: form.topics.includes(t) ? "var(--accent)" : "var(--line)" }}>
+                      <input type="checkbox" checked={form.topics.includes(t)} onChange={e => setForm(f => ({ ...f, topics: e.target.checked ? [...f.topics, t] : f.topics.filter(v => v !== t) }))} />
+                      {t}
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="field">
+                <label>Focus Skills</label>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)" }}>
+                  {SKILLS.map(s => (
+                    <label key={s} style={{ display: "flex", alignItems: "center", gap: "var(--space-1)", padding: "var(--space-1) var(--space-2)", border: "1px solid var(--line)", borderRadius: "var(--radius-md)", cursor: "pointer", background: form.skills.includes(s) ? "var(--accent-muted)" : "transparent", borderColor: form.skills.includes(s) ? "var(--accent)" : "var(--line)", fontSize: "var(--text-sm)" }}>
+                      <input type="checkbox" checked={form.skills.includes(s)} onChange={e => setForm(f => ({ ...f, skills: e.target.checked ? [...f.skills, s] : f.skills.filter(v => v !== s) }))} />
+                      {s}
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <TextAreaField
+                id="jobDescription"
+                label="Job Description (optional)"
+                value={form.jobDescription}
+                onChange={e => setForm(f => ({ ...f, jobDescription: e.target.value }))}
+                name="jobDescription"
+                placeholder="Paste a job description to tailor the interview..."
+                rows={4}
+              />
+            </div>
+          </details>
+        </Card>
+
+        {/* Error display */}
+        {error && (
+          <div className="alert" role="alert" style={{ marginBottom: "var(--space-4)" }}>
+            <strong>Error</strong>
+            {error}
+          </div>
+        )}
+
+        {/* Submit */}
+        <div className="row" style={{ justifyContent: "flex-end" }}>
+          <Button type="submit" className="primary" disabled={loading} style={{ minWidth: "180px" }}>
+            {loading ? "Creating…" : "Start Interview"}
+          </Button>
         </div>
-      </div>
-      <Card style={{ padding: 24 }}>
-        <h2 style={{ marginBottom: 8 }}>Review Configuration</h2>
-        <p className="mut" style={{ marginBottom: 24 }}>Please review your voice interview settings before starting.</p>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 24 }}>
-          <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Mode</div>
-            <strong>{MODES.find(m => m.value === form.mode)?.label}</strong>
-          </div>
-          <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Target Role</div>
-            <strong>{form.targetRole || "Not specified"}</strong>
-          </div>
-          <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Duration</div>
-            <strong>{form.durationMinutes} minutes</strong>
-          </div>
-          <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Questions</div>
-            <strong>{form.questionCount}</strong>
-          </div>
-          <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Difficulty</div>
-            <strong>{form.difficulty}</strong>
-          </div>
-          <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Style</div>
-            <strong>{form.interviewStyle}</strong>
-          </div>
-          <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Feedback</div>
-            <strong>{form.feedbackMode === "AFTER_EACH" ? "After Each" : "At End"}</strong>
-          </div>
-          <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Language</div>
-            <strong>{LANGUAGES.find(l => l.value === form.language)?.label || form.language}</strong>
-          </div>
-          <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Voice Provider</div>
-            <strong>{VOICE_PROVIDERS.find(v => v.value === form.voiceProvider)?.label || form.voiceProvider}</strong>
-          </div>
-          <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Coding Language</div>
-            <strong>{form.codingLanguage || "Auto-detect"}</strong>
-          </div>
-          <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Topics</div>
-            <strong>{form.topics.length > 0 ? form.topics.join(", ") : "Auto-selected"}</strong>
-          </div>
-          <div>
-            <div className="mut" style={{ marginBottom: 4 }}>Skills</div>
-            <strong>{form.skills.length > 0 ? form.skills.join(", ") : "Auto-selected"}</strong>
-          </div>
-          <Button variant="outline" onClick={() => setStep(2)}>Back</Button>
-          <Button variant="solid" onClick={handleSubmit} disabled={loading}>{loading ? "Creating..." : "Start Interview"}</Button>
-        </div>
-        {error && <div className="err" style={{ marginTop: 16 }}>{error}</div>}
-      </Card>
+      </form>
     </div>
   );
 }

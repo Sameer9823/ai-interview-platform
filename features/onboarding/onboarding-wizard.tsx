@@ -85,7 +85,7 @@ export function OnboardingWizard() {
 
         {step === 1 && (
           <fieldset className="field" style={{ border: 0, padding: 0, margin: "16px 0 0" }}>
-            <legend className="sm mut" style={{ padding: 0, marginBottom: 8 }}>
+            <legend className="sm mut" style={{ padding: 0, marginBottom: "8px" }}>
               This sets up the dashboard that fits you.
             </legend>
             <div className="opts" style={{ gridTemplateColumns: "1fr" }}>
@@ -159,7 +159,7 @@ export function OnboardingWizard() {
             )}
             <div className="field">
               <label htmlFor="lang">Preparation language</label>
-              <select id="lang" disabled defaultValue="en">
+              <select id="lang" disabled defaultValue="en" style={{ width: "100%", padding: "var(--space-2) var(--space-3)", border: "1px solid var(--field)", borderRadius: "var(--radius-md)", background: "transparent", color: "var(--fg)", font: "inherit", minHeight: "var(--touch-target)" }}>
                 <option value="en">English</option>
               </select>
               <div className="hint">More languages may come later.</div>
@@ -186,9 +186,11 @@ export function OnboardingWizard() {
             </Button>
           )}
           {step < 3 ? (
-            <Button onClick={next}>Continue</Button>
+            <Button onClick={next} className="primary">
+              Continue
+            </Button>
           ) : (
-            <Button disabled={pending} onClick={() => finish(false)}>
+            <Button disabled={pending} onClick={() => finish(false)} className="primary">
               {pending ? "Saving" : "Finish"}
             </Button>
           )}

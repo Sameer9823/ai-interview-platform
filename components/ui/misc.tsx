@@ -6,7 +6,7 @@ export const Card = ({ children, className = "", style, onClick }: { children?: 
   </div>
 );
 export const Badge = ({ children, className = "", style }: { children?: ReactNode; className?: string; style?: React.CSSProperties }) => <span className={`badge ${className}`} style={style}>{children}</span>;
-export const EmptyState = ({ children }: { children?: ReactNode }) => <div className="empty">{children}</div>;
+export const EmptyState = ({ children, className = "", style }: { children?: ReactNode; className?: string; style?: React.CSSProperties }) => <div className={`empty ${className}`} style={style}>{children}</div>;
 export const Logo = () => (
   <div className="logo">
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
