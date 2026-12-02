@@ -38,8 +38,7 @@ const getModeLabel = (mode: string) => {
     TECHNICAL: "Technical",
     CODING: "Coding",
     SYSTEM_DESIGN: "System Design",
-    COMPANY_SPECIFIC: "Company-Specific",
-    RESUME_BASED: "Resume-Based",
+
     JOB_DESCRIPTION_BASED: "JD-Based",
     MIXED: "Mixed",
     CUSTOM: "Custom",
@@ -113,8 +112,7 @@ export function MockInterviewHistoryClient({ userId }: MockInterviewHistoryProps
       TECHNICAL: "Technical",
       CODING: "Coding",
       SYSTEM_DESIGN: "System Design",
-      COMPANY_SPECIFIC: "Company-Specific",
-      RESUME_BASED: "Resume-Based",
+
       JOB_DESCRIPTION_BASED: "JD-Based",
       MIXED: "Mixed",
       CUSTOM: "Custom",

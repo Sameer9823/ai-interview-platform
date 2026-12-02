@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
-    "next": "^16.4.2",
+    "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "samai-sdk": "^0.3.7",

@@ -843,3 +843,291 @@ details.ans {
 details.ans summary {
   font-weight: 600;
 }
+
+/* ---- Voice interview room: broadcast desk ---- */
+.vr-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(120rem 40rem at 50% -20rem, rgba(255, 125, 12, 0.08), transparent 60%),
+    var(--bg);
+}
+.vr-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+}
+.vr-header-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.vr-header-left,
+.vr-stats,
+.vr-stat,
+.vr-mic-row,
+.vr-actions,
+.vr-badges,
+.vr-transcript-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.vr-back {
+  color: var(--mut);
+  text-decoration: none;
+  font-weight: 500;
+}
+.vr-back:hover {
+  color: var(--fg);
+}
+.vr-count strong {
+  font-size: 1.1rem;
+}
+.vr-stats {
+  gap: 24px;
+}
+.vr-stat strong {
+  font-variant-numeric: tabular-nums;
+}
+.vr-progress {
+  width: 200px;
+}
+.vr-progress .bar {
+  margin: 0;
+}
+.vr-time {
+  font: 600 1.25rem/1.5rem ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  transition: color 200ms ease;
+}
+.vr-time.is-warning {
+  color: var(--err);
+}
+.vr-live {
+  background: var(--brand);
+  color: #000;
+  border-color: var(--brand);
+  font-weight: 600;
+}
+.vr-main {
+  flex: 1;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  width: 100%;
+}
+.vr-card {
+  animation: vr-in 320ms var(--ease) both;
+}
+.vr-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.vr-turn {
+  background: var(--brand);
+  color: #000;
+  border-color: var(--brand);
+  font-weight: 600;
+}
+.vr-difficulty {
+  border-color: var(--lineh);
+  color: var(--fg);
+}
+.vr-warning {
+  color: var(--err);
+  font-size: 0.875rem;
+}
+.vr-question {
+  margin-bottom: 16px;
+  line-height: 1.5;
+  font-size: 1.25rem;
+}
+.vr-consent {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+  background: var(--fill);
+  animation: vr-in 280ms var(--ease) both;
+}
+.vr-consent p {
+  margin: 8px 0 12px;
+}
+.vr-console {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+.vr-mic-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.vr-meter {
+  flex: 1;
+  min-width: 100px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.vr-meter-fill {
+  height: 100%;
+  background: var(--err);
+  transition: width 100ms linear;
+}
+.vr-recording {
+  background: var(--err);
+  color: #000;
+  border-color: var(--err);
+  animation: vr-pulse 1s ease-in-out infinite;
+}
+.vr-idle {
+  color: var(--mut);
+}
+.vr-actions {
+  gap: 8px;
+}
+.vr-answer {
+  margin-bottom: 16px;
+}
+.vr-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+}
+.vr-hint,
+.vr-transcript {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+.vr-hint {
+  border-color: var(--brand);
+}
+.vr-transcript-head {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.vr-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.vr-feedback {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--card);
+}
+.vr-feedback h4 {
+  margin-bottom: 8px;
+}
+.vr-feedback > div + div {
+  margin-top: 8px;
+}
+.vr-feedback-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.vr-list {
+  margin-top: 4px;
+  padding-left: 20px;
+}
+.vr-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+.vr-rail .btn {
+  aspect-ratio: 1;
+}
+.vr-rail .is-answered {
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+.vr-loading {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+.vr-error {
+  max-width: 32rem;
+  margin: 48px auto;
+  text-align: center;
+  border-color: var(--err);
+  background: var(--card);
+}
+.vr-error .btn {
+  display: inline-flex;
+}
+@keyframes vr-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes vr-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (max-width: 767px) {
+  .vr-stats {
+    gap: 12px;
+  }
+  .vr-progress {
+    display: none;
+  }
+  .vr-header-inner {
+    align-items: flex-start;
+  }
+  .vr-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .vr-nav {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .vr-nav > .btn {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vr-card,
+  .vr-consent,
+  .vr-recording {
+    animation: none;
+  }
+  .vr-meter-fill,
+  .vr-time {
+    transition: none;
+  }
+}

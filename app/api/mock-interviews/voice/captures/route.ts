@@ -28,17 +28,16 @@ export async function POST(req: Request) {
     const sessionId = formData.get("sessionId") as string | null;
     const questionId = formData.get("questionId") as string | null;
 
-    if (!file) return NextResponse.json({ error: "No audio file provided" }, { status: 400 });
     if (!sessionId) return NextResponse.json({ error: "Session ID required" }, { status: 400 });
     if (!questionId) return NextResponse.json({ error: "Question ID required" }, { status: 400 });
 
-    // Validate file
-    if (file.size > MAX_FILE_SIZE) {
+    // Audio is uploaded separately to /voice/transcribe; the capture record can be created first.
+    if (file && file.size > MAX_FILE_SIZE) {
       return NextResponse.json({ error: `File too large. Max size: ${MAX_FILE_SIZE / 1024 / 1024}MB` }, { status: 400 });
     }
 
-    const mimeType = file.type || "audio/webm";
-    if (!ALLOWED_MIME_TYPES.some(t => mimeType.startsWith(t))) {
+    const mimeType = file?.type || "audio/webm";
+    if (file && !ALLOWED_MIME_TYPES.some(t => mimeType.startsWith(t))) {
       return NextResponse.json({ error: `Unsupported audio format: ${mimeType}` }, { status: 400 });
     }
 
@@ -72,7 +71,7 @@ export async function POST(req: Request) {
         voiceSessionId: mockSession.voiceSession.id,
         questionId,
         captureStatus: "RECORDING",
-        mimeType: file.type || "audio/webm",
+        mimeType,
       },
     });
 
@@ -86,7 +85,7 @@ export async function POST(req: Request) {
         voiceSessionId: mockSession.voiceSession.id,
         questionId,
         status: "RECORDING",
-        mimeType: file.type || "audio/webm",
+        mimeType,
         createdAt: capture.createdAt,
       },
       // In production, you'd return a presigned upload URL:

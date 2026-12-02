@@ -1,5 +1,0 @@
--- Voice-only refactor.
--- The initial migration (20261105124746_y) already creates the schema this app needs.
--- This migration is intentionally a no-op: it records the voice-only schema change
--- without altering data. Regenerate the real delta with `prisma migrate dev` against a
--- database when one is available (offline here, so no SQL is emitted).

@@ -24,7 +24,7 @@ export async function POST(req: Request) {
       const limit = await checkUsageLimit("mock_interview_hint");
       if (!limit.allowed) return NextResponse.json({ error: limit.reason || "Daily limit reached" }, { status: 429 });
       const result = await requestHint(sessionId, session.id, questionId);
-      await recordUsage({ operation: "mock_interview_hint", model: "unknown", inputTokens: 0, outputTokens: 0 });
+      await recordUsage({ operation: "mock_interview_hint", model: "browser", inputTokens: 0, outputTokens: 0 });
       return NextResponse.json({ hint: result.hint });
     } else if (action === "skip") {
       const answer = await skipQuestion(sessionId, session.id, questionId);

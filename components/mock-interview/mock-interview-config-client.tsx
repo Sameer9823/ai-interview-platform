@@ -66,7 +66,11 @@ export function MockInterviewConfigClient({ careerStage }: MockInterviewConfigCl
       const res = await fetch("/api/mock-interviews/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          careerLevel: form.careerLevel || undefined,
+          codingLanguage: form.codingLanguage || undefined,
+        }),
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({ error: "Failed to create" }));

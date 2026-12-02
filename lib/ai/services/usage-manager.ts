@@ -37,6 +37,7 @@ export type OperationType =
   | "mock_interview_evaluation"
   | "mock_interview_report"
   | "mock_interview_create"
+  | "mock_interview_answer"
   | "mock_interview_complete";
 
 export interface UsageCheckResult {
@@ -74,6 +75,7 @@ function getLimitForOperation(op: OperationType): { requestsPerDay: number } {
     case "mock_interview_evaluation":
     case "mock_interview_report":
     case "mock_interview_create":
+    case "mock_interview_answer":
     case "mock_interview_complete":
       return { requestsPerDay: 50 };
     default:

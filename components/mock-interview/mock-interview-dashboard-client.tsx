@@ -26,8 +26,7 @@ const getModeLabel = (mode: string) => {
     TECHNICAL: "Technical",
     CODING: "Coding",
     SYSTEM_DESIGN: "System Design",
-    COMPANY_SPECIFIC: "Company-Specific",
-    RESUME_BASED: "Resume-Based",
+
     JOB_DESCRIPTION_BASED: "JD-Based",
     MIXED: "Mixed",
     CUSTOM: "Custom",
@@ -113,8 +112,7 @@ export function MockInterviewDashboardClient({ initialData }: { initialData: { u
       TECHNICAL: "Technical",
       CODING: "Coding",
       SYSTEM_DESIGN: "System Design",
-      COMPANY_SPECIFIC: "Company-Specific",
-      RESUME_BASED: "Resume-Based",
+
       JOB_DESCRIPTION_BASED: "JD-Based",
       MIXED: "Mixed",
       CUSTOM: "Custom",
@@ -215,8 +213,7 @@ export function MockInterviewDashboardClient({ initialData }: { initialData: { u
               React.createElement("option", { value: "TECHNICAL" }, "Technical"),
               React.createElement("option", { value: "CODING" }, "Coding"),
               React.createElement("option", { value: "SYSTEM_DESIGN" }, "System Design"),
-              React.createElement("option", { value: "COMPANY_SPECIFIC" }, "Company-Specific"),
-              React.createElement("option", { value: "RESUME_BASED" }, "Resume-Based"),
+
               React.createElement("option", { value: "JOB_DESCRIPTION_BASED" }, "JD-Based"),
               React.createElement("option", { value: "MIXED" }, "Mixed"),
               React.createElement("option", { value: "CUSTOM" }, "Custom"),
