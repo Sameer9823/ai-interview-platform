@@ -27,6 +27,7 @@ interface Session {
     id: string;
     voiceMode: "TEXT_ONLY" | "VOICE_ONLY" | "HYBRID";
     language: string;
+    voiceProvider?: string;
     voiceId?: string;
     deliveryAnalyticsEnabled: boolean;
     processingStatus: string;
@@ -340,6 +341,19 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
   const playInterviewerAudio = async (text: string) => {
     if (!session?.voiceSession) return;
 
+    if (session.voiceSession.voiceProvider === "BROWSER_NATIVE") {
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = session.voiceSession.language || "en-US";
+      utterance.rate = 1;
+      setPlayingAudio(true);
+      utterance.onend = () => setPlayingAudio(false);
+      utterance.onerror = () => setPlayingAudio(false);
+      window.speechSynthesis.speak(utterance);
+      return;
+    }
+
     setSynthesizing(true);
     try {
       const res = await fetch("/api/mock-interviews/voice/synthesize", {
@@ -380,6 +394,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
     return () => {
       if (recorderRef.current) recorderRef.current.cancel();
       if (playerRef.current) playerRef.current.pause();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
       if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
       if (audioContextRef.current) audioContextRef.current.close();
     };

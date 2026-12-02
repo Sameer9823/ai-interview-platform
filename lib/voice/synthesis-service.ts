@@ -405,6 +405,7 @@ export function createSynthesisProvider(type: string, apiKey?: string, region?: 
       return new AzureTTSProvider(apiKey, region);
     case "browser":
     case "browser-native":
+    case "browser_native":
       return new BrowserNativeSynthesisProvider();
     default:
       throw new Error(`Unknown synthesis provider: ${type}`);

@@ -8,6 +8,33 @@ import { generateMockInterviewReport, buildDeterministicReport } from "./mock-in
 import { checkUsageLimit, recordUsage } from "./usage-manager";
 import { AiServiceError } from "@/lib/ai/errors";
 
+const QUESTION_TYPE_MAP: Record<string, string> = {
+  CONCEPTUAL: "SHORT_ANSWER",
+  TECHNICAL: "SHORT_ANSWER",
+  CODING: "CODING",
+  BEHAVIORAL: "BEHAVIORAL",
+  DESIGN: "SYSTEM_DESIGN",
+  SYSTEM_DESIGN: "SYSTEM_DESIGN",
+  SQL: "SQL",
+  SCENARIO: "SCENARIO",
+  COMMUNICATION: "COMMUNICATION",
+  MULTIPLE_CHOICE: "MULTIPLE_CHOICE",
+  SINGLE_ANSWER: "SINGLE_ANSWER",
+  SHORT_ANSWER: "SHORT_ANSWER",
+  LONG_ANSWER: "LONG_ANSWER",
+};
+const DIFFICULTY_MAP: Record<string, string> = {
+  EASY: "BEGINNER",
+  MEDIUM: "INTERMEDIATE",
+  HARD: "ADVANCED",
+  ADAPTIVE: "INTERMEDIATE",
+  BEGINNER: "BEGINNER",
+  INTERMEDIATE: "INTERMEDIATE",
+  ADVANCED: "ADVANCED",
+};
+const normalizeQuestionType = (value: string) => QUESTION_TYPE_MAP[value] || "SHORT_ANSWER";
+const normalizeDifficulty = (value: string) => DIFFICULTY_MAP[value] || "INTERMEDIATE";
+
 export interface CreateMockInterviewInput {
   userId: string;
   mode: string;
@@ -108,10 +135,10 @@ export async function createMockInterview(input: CreateMockInterviewInput) {
         sessionId: session.id,
         sequenceNumber: i + 1,
         turnType: "QUESTION" as const,
-        questionType: planned.questionType as any,
+        questionType: normalizeQuestionType(planned.questionType) as any,
         questionText: planned.questionText,
         topicTags: planned.topicTags,
-        difficulty: input.difficulty as any,
+        difficulty: normalizeDifficulty(input.difficulty) as any,
         sourceType: "AI_GENERATED" as const,
         evaluationRubric: [
           { name: "Correctness", description: "Technical accuracy", weight: 0.5 },
@@ -134,10 +161,10 @@ export async function createMockInterview(input: CreateMockInterviewInput) {
       sessionId: session.id,
       sequenceNumber: i + 1,
       turnType: "QUESTION" as const,
-      questionType: fallback.questionType as any,
+      questionType: normalizeQuestionType(fallback.questionType) as any,
       questionText: fallback.questionText,
       topicTags: fallback.topicTags,
-      difficulty: input.difficulty as any,
+      difficulty: normalizeDifficulty(input.difficulty) as any,
       sourceType: "AI_GENERATED" as const,
       evaluationRubric: fallback.evaluationRubric,
       expectedAnswerMetadata: fallback.expectedAnswerMetadata as any,
