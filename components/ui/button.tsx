@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "solid" | "outline" | "danger";
+type Variant = "solid" | "outline" | "danger" | "primary";
 const cls = (v: Variant, small?: boolean, extra?: string) =>
-  ["btn", v === "outline" && "o", v === "danger" && "d", small && "s", extra].filter(Boolean).join(" ");
+  ["btn", v === "outline" && "o", v === "danger" && "d", v === "primary" && "primary", small && "s", extra].filter(Boolean).join(" ");
 
 export function Button({
   variant = "solid",

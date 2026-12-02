@@ -119,6 +119,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
   const [consentLoading, setConsentLoading] = useState(false);
   const [deadline, setDeadline] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(0);
+  const [showEndConfirm, setShowEndConfirm] = useState(false);
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const recorderRef = useRef<any>(null);
@@ -169,7 +170,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
       if (!res.ok) throw new Error("Failed to record consent");
       setConsentGiven(true);
     } catch (e) {
-      alert(e instanceof Error ? e.message : "Failed to record consent");
+      setError(e instanceof Error ? e.message : "Failed to record consent");
     } finally {
       setConsentLoading(false);
     }
@@ -258,14 +259,14 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
       setShowTranscriptEditor(true);
     } catch (e) {
       console.error("Transcription failed:", e);
-      alert("Transcription failed. You can type your answer instead.");
+      setError("Transcription failed. You can type your answer instead.");
     }
   };
 
   const startRecording = async () => {
     if (!session) return;
     if (!consentGiven) {
-      alert("Please give voice consent before recording.");
+      setError("Please give voice consent before recording.");
       return;
     }
     const currentQuestion = session.questions[currentIndex];
@@ -274,7 +275,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
     try {
       const support = checkAudioSupport();
       if (!support.recording) {
-        alert("Voice recording not supported in this browser");
+        setError("Voice recording not supported in this browser");
         return;
       }
 
@@ -313,12 +314,13 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
           console.error("Recording error:", e);
           recordingRef.current = false;
           setRecording(false);
+          setError("Recording failed. Please try again.");
         },
         onTimeUpdate: () => {},
       });
     } catch (e) {
       console.error("Failed to start recording:", e);
-      alert("Failed to start recording");
+      setError("Failed to start recording");
     }
   };
 
@@ -464,6 +466,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
       setShowHint(true);
     } catch (e) {
       console.error("Failed to get hint:", e);
+      setError("Failed to get hint");
     }
   };
 
@@ -479,7 +482,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
       if (!res.ok) throw new Error("Failed to skip");
       navigateTo(currentIndex + 1);
     } catch (e) {
-      alert(e instanceof Error ? e.message : "Failed to skip");
+      setError(e instanceof Error ? e.message : "Failed to skip");
     }
   };
 
@@ -496,7 +499,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
       setAnswerText(editedTranscript);
       setTranscript(editedTranscript);
     } catch {
-      alert("Failed to save transcript");
+      setError("Failed to save transcript");
     }
   };
 
@@ -508,12 +511,12 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
     );
   }
 
-  if (error) {
+  if (error && !session) {
     return (
       <Card className="vr-error">
         <h2>Error loading interview</h2>
         <p className="err">{error}</p>
-        <Link href="/mock-interviews" className="btn o" style={{ marginTop: 16 }}>
+        <Link href="/mock-interviews" className="btn o" style={{ marginTop: "var(--space-4)" }}>
           Back to dashboard
         </Link>
       </Card>
@@ -537,7 +540,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
             </Link>
             <div className="vr-count">
               <span className="mut">Question</span>
-              <strong>
+              <strong className="tabular">
                 {currentIndex + 1} / {session.questions.length}
               </strong>
             </div>
@@ -545,7 +548,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
           <div className="vr-stats">
             <div className="vr-stat">
               <span className="mut">Answered</span>
-              <strong>{answeredCount}</strong>
+              <strong className="tabular">{answeredCount}</strong>
               <span className="mut">/ {session.questions.length}</span>
             </div>
             <div className="vr-stat">
@@ -555,7 +558,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
             <div className="vr-progress">
               <ProgressBar percent={(answeredCount / session.questions.length) * 100} />
             </div>
-            <div className={`vr-time${secondsLeft <= 300 ? " is-warning" : ""}`}>
+            <div className={`vr-time tabular${secondsLeft <= 300 ? " is-warning" : ""}`}>
               {formatTime(secondsLeft)}
             </div>
           </div>
@@ -585,7 +588,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
                   This interview records your voice and transcribes your answers so the AI can evaluate them. You can type
                   your answers instead if you prefer not to record.
                 </p>
-                <Button variant="solid" onClick={giveConsent} disabled={consentLoading}>
+                <Button className="primary" onClick={giveConsent} disabled={consentLoading}>
                   {consentLoading ? "Recording consent…" : "I agree to record my voice"}
                 </Button>
               </div>
@@ -610,7 +613,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
                       Stop recording
                     </Button>
                   ) : (
-                    <Button variant="solid" onClick={startRecording}>
+                    <Button className="primary" onClick={startRecording}>
                       Start recording
                     </Button>
                   )}
@@ -691,7 +694,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
                     >
                       Cancel
                     </Button>
-                    <Button variant="solid" small onClick={handleConfirmTranscript} disabled={!editedTranscript.trim()}>
+                    <Button className="primary" small onClick={handleConfirmTranscript} disabled={!editedTranscript.trim()}>
                       Save
                     </Button>
                   </div>
@@ -720,7 +723,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
                 )}
               </div>
               {isLast && (
-                <Button variant="solid" onClick={() => completeSession(true)} disabled={submitting}>
+                <Button className="primary" onClick={() => completeSession(true)} disabled={submitting}>
                   {submitting ? "Submitting…" : "Complete interview"}
                 </Button>
               )}
@@ -776,16 +779,26 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
           {session.questions.map((q, i) => (
             <Button
               key={q.id}
-              variant={i === currentIndex ? "solid" : "outline"}
+              variant={i === currentIndex ? "primary" : "outline"}
               small
               onClick={() => navigateTo(i)}
               className={isQuestionAnswered(q.id) ? "is-answered" : ""}
+              aria-current={i === currentIndex ? "step" : undefined}
+              aria-label={`Question ${i + 1}${isQuestionAnswered(q.id) ? ", answered" : ""}`}
             >
               {i + 1}
             </Button>
           ))}
         </div>
       </main>
+
+      {error && (
+        <div className="alert" style={{ position: "fixed", bottom: "var(--space-6)", left: "50%", transform: "translateX(-50%)", zIndex: "var(--z-toast)", maxWidth: "calc(100vw - var(--space-8))" }}>
+          <strong>Error</strong>
+          {error}
+          <Button variant="outline" small onClick={() => setError(null)}>Dismiss</Button>
+        </div>
+      )}
     </div>
   );
 }

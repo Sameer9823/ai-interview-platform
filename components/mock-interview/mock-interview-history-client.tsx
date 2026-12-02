@@ -32,40 +32,44 @@ interface Session {
   _count: { questions: number; answers: number; evaluations: number };
 }
 
-const getModeLabel = (mode: string) => {
-  const labels: Record<string, string> = {
-    HR_BEHAVIORAL: "HR & Behavioral",
-    TECHNICAL: "Technical",
-    CODING: "Coding",
-    SYSTEM_DESIGN: "System Design",
-
-    JOB_DESCRIPTION_BASED: "JD-Based",
-    MIXED: "Mixed",
-    CUSTOM: "Custom",
-  };
-  return labels[mode] || mode;
+const MODE_LABELS: Record<string, string> = {
+  HR_BEHAVIORAL: "HR & Behavioral",
+  TECHNICAL: "Technical",
+  CODING: "Coding",
+  SYSTEM_DESIGN: "System Design",
+  JOB_DESCRIPTION_BASED: "JD-Based",
+  MIXED: "Mixed",
+  CUSTOM: "Custom",
 };
 
-const getStatusLabel = (status: string, result?: { passed: boolean | null } | null) => {
-  switch (status) {
-    case "COMPLETED": return result?.passed === true ? "Passed" : result?.passed === false ? "Failed" : "Completed";
-    case "EVALUATING": return "Evaluating";
-    case "EXPIRED": return "Expired";
-    case "IN_PROGRESS": return "In Progress";
-    case "READY": return "Ready";
-    case "DRAFT": return "Draft";
-    case "CANCELLED": return "Cancelled";
-    default: return status;
-  }
+const STATUS_LABELS: Record<string, string> = {
+  COMPLETED: "Completed",
+  EVALUATING: "Evaluating",
+  EXPIRED: "Expired",
+  IN_PROGRESS: "In Progress",
+  READY: "Ready",
+  DRAFT: "Draft",
+  CANCELLED: "Cancelled",
 };
 
-const getStatusColor = (status: string, result?: { passed: boolean | null } | null) => {
-  switch (status) {
-    case "COMPLETED": return result?.passed === true ? "var(--color-success)" : result?.passed === false ? "var(--color-error)" : "var(--color-primary)";
-    case "EVALUATING": return "var(--color-info)";
-    case "EXPIRED": return "var(--color-warning)";
-    default: return "var(--color-text-muted)";
-  }
+const STATUS_COLORS: Record<string, string> = {
+  COMPLETED: "var(--fg)",
+  EVALUATING: "var(--fg)",
+  EXPIRED: "var(--mut)",
+  IN_PROGRESS: "var(--accent)",
+  READY: "var(--fg)",
+  DRAFT: "var(--mut)",
+  CANCELLED: "var(--mut)",
+};
+
+const DIFFICULTY_COLORS: Record<string, string> = {
+  EASY: "var(--accent)",
+  BEGINNER: "var(--accent)",
+  MEDIUM: "var(--hover)",
+  INTERMEDIATE: "var(--hover)",
+  HARD: "var(--err)",
+  ADVANCED: "var(--err)",
+  ADAPTIVE: "var(--fg)",
 };
 
 const formatTime = (ms: number | null) => {
@@ -106,72 +110,22 @@ export function MockInterviewHistoryClient({ userId }: MockInterviewHistoryProps
 
   useEffect(() => { fetchSessions(); }, [fetchSessions]);
 
-  const getModeLabel = (mode: string) => {
-    const labels: Record<string, string> = {
-      HR_BEHAVIORAL: "HR & Behavioral",
-      TECHNICAL: "Technical",
-      CODING: "Coding",
-      SYSTEM_DESIGN: "System Design",
-
-      JOB_DESCRIPTION_BASED: "JD-Based",
-      MIXED: "Mixed",
-      CUSTOM: "Custom",
-    };
-    return labels[mode] || mode;
-  };
-
-  const getStatusBadge = (session: Session) => {
-    const color = getStatusColor(session.status, session.report ? { passed: session.report.overallScore !== null && session.report.overallScore >= 70 } : null);
-    return React.createElement("span", { className: "badge", style: { background: color } }, getStatusLabel(session.status, session.report ? { passed: session.report.overallScore !== null && session.report.overallScore >= 70 } : null));
-  };
-
-  const formatDate = (dateStr: string) => new Date(dateStr).toLocaleDateString();
-  const formatTime = (ms: number | null) => {
-    if (!ms) return "N/A";
-    const s = Math.floor(ms / 1000);
-    const h = Math.floor(s / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    return h > 0 ? `${h}h ${m}m` : `${m}m`;
-  };
-
   if (loading && sessions.length === 0) {
-    return React.createElement("div", { style: { display: "flex", justifyContent: "center", padding: "48px" } },
-      React.createElement("div", { className: "bar", role: "progressbar", "aria-valuenow": 50, "aria-valuemin": 0, "aria-valuemax": 100 },
-        React.createElement("i", { style: { width: "50%" } })
-      )
+    return (
+      <div style={{ display: "flex", justifyContent: "center", padding: "var(--space-12)" }}>
+        <ProgressBar percent={50} />
+      </div>
     );
   }
 
-  const getStatusColor = (status: string, result?: { passed: boolean | null } | null) => {
-    switch (status) {
-      case "COMPLETED": return result?.passed === true ? "var(--color-success)" : result?.passed === false ? "var(--color-error)" : "var(--color-primary)";
-      case "EVALUATING": return "var(--color-info)";
-      case "EXPIRED": return "var(--color-warning)";
-      default: return "var(--color-text-muted)";
-    }
-  };
-
-  const getStatusLabel = (status: string, result?: { passed: boolean | null } | null) => {
-    switch (status) {
-      case "COMPLETED": return result?.passed === true ? "Passed" : result?.passed === false ? "Failed" : "Completed";
-      case "EVALUATING": return "Evaluating";
-      case "EXPIRED": return "Expired";
-      case "IN_PROGRESS": return "In Progress";
-      case "READY": return "Ready";
-      case "DRAFT": return "Draft";
-      case "CANCELLED": return "Cancelled";
-      default: return status;
-    }
-  };
-
   return (
     <div>
-      <Card style={{ marginBottom: 24, padding: 16 }}>
-        <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+      <Card style={{ marginBottom: "var(--space-6)", padding: "var(--space-4)" }}>
+        <div style={{ display: "flex", gap: "var(--space-4)", alignItems: "center", flexWrap: "wrap" }}>
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            style={{ minWidth: 180, padding: "6px 10px", borderRadius: "6px", border: "1px solid var(--color-border)", background: "var(--color-background)" }}
+            style={{ minWidth: "180px", padding: "var(--space-1) var(--space-2)", borderRadius: "var(--radius-md)", border: "1px solid var(--line)", background: "var(--bg)", color: "var(--fg)", font: "inherit", minHeight: "var(--touch-target)" }}
           >
             <option value="">All Statuses</option>
             <option value="COMPLETED">Completed</option>
@@ -187,76 +141,85 @@ export function MockInterviewHistoryClient({ userId }: MockInterviewHistoryProps
       </Card>
 
       {error && (
-        <Card style={{ marginBottom: 16, padding: 16, background: "var(--color-error-bg)", borderColor: "var(--color-error)" }}>
+        <Card style={{ marginBottom: "var(--space-4)", padding: "var(--space-4)", borderColor: "var(--err)", background: "rgba(248, 113, 113, 0.1)" }}>
           <div className="err">{error}</div>
         </Card>
       )}
 
       {sessions.length === 0 ? (
-        <EmptyState>
+        <EmptyState style={{ padding: "48px 24px", textAlign: "center" }}>
           <h3>No interview sessions yet</h3>
-          <p>Start your first mock interview from the <Link href="/mock-interviews/new">interview dashboard</Link>.</p>
+          <p className="mut" style={{ marginTop: "8px" }}>Start your first mock interview from the <Link href="/mock-interviews/new">interview dashboard</Link>.</p>
         </EmptyState>
       ) : (
         <>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
             {sessions.map((attempt) => {
               const timeSpent = attempt.completedAt && attempt.startedAt
                 ? new Date(attempt.completedAt).getTime() - new Date(attempt.startedAt).getTime()
                 : null;
+              const hasScore = attempt.report?.overallScore !== null && attempt.report?.overallScore !== undefined;
+              const passed = hasScore && (attempt.report?.overallScore ?? 0) >= 70;
+              const statusColor = attempt.status === "COMPLETED" 
+                ? (passed ? "var(--accent)" : "var(--err)") 
+                : attempt.status === "IN_PROGRESS" 
+                  ? "var(--accent)" 
+                  : STATUS_COLORS[attempt.status] || "var(--mut)";
+              const statusLabel = attempt.status === "COMPLETED" && hasScore
+                ? (passed ? "Passed" : "Failed")
+                : STATUS_LABELS[attempt.status] || attempt.status;
+
               return (
                 <Card key={attempt.id} style={{ display: "flex", flexDirection: "column" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12, flexWrap: "wrap", gap: 12 }}>
-                    <div style={{ flex: 1 }}>
-                      <Link href={`/mock-interviews/${attempt.id}`} style={{ textDecoration: "none", color: "var(--color-primary)" }}>
-                        <h3 style={{ marginBottom: 4 }}>{getModeLabel(attempt.mode)}</h3>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "var(--space-3)", flexWrap: "wrap", gap: "var(--space-3)" }}>
+                    <div style={{ flex: 1, minWidth: "200px" }}>
+                      <Link href={`/mock-interviews/${attempt.id}`} style={{ textDecoration: "none", color: "var(--accent)" }}>
+                        <h3 style={{ marginBottom: "var(--space-1)" }}>{MODE_LABELS[attempt.mode] || attempt.mode}</h3>
                       </Link>
-                      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-                        <Badge>{getModeLabel(attempt.mode)}</Badge>
-                        <Badge style={{ background: attempt.difficulty === "EASY" ? "var(--color-success)" : attempt.difficulty === "INTERMEDIATE" ? "var(--color-warning)" : "var(--color-error)" }}>{attempt.difficulty}</Badge>
-                        {attempt.report && (
-                          <span style={{ fontWeight: 600, color: attempt.report.overallScore !== null && attempt.report.overallScore >= 70 ? "var(--color-success)" : "var(--color-error)" }}>
-                            {attempt.report.overallScore !== null ? `${attempt.report.overallScore}%` : "—"}
+                      <div style={{ display: "flex", gap: "var(--space-2)", flexWrap: "wrap", alignItems: "center" }}>
+                        <Badge>{MODE_LABELS[attempt.mode] || attempt.mode}</Badge>
+                        <Badge style={{ background: DIFFICULTY_COLORS[attempt.difficulty] || "var(--fg)", color: DIFFICULTY_COLORS[attempt.difficulty] === "var(--fg)" ? "var(--bg)" : "var(--accent-fg)" }}>{attempt.difficulty}</Badge>
+                        {hasScore && (
+                          <span style={{ fontWeight: 600, color: passed ? "var(--accent)" : "var(--err)", fontFamily: "var(--font-mono)" }}>
+                            {attempt.report!.overallScore}%
                           </span>
                         )}
                       </div>
                     </div>
                     <div style={{ textAlign: "right", whiteSpace: "nowrap" }}>
-                      <div className="mut" style={{ marginBottom: 4 }}>
+                      <div className="mut" style={{ marginBottom: "var(--space-1)" }}>
                         {attempt.startedAt && new Date(attempt.startedAt).toLocaleDateString()} at {attempt.startedAt && new Date(attempt.startedAt).toLocaleTimeString()}
                       </div>
                       {timeSpent && <div className="mut">Duration: {formatTime(timeSpent)}</div>}
                     </div>
                   </div>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 16, paddingTop: 12, borderTop: "1px solid var(--color-border)" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "var(--space-4)", paddingTop: "var(--space-3)", borderTop: "1px solid var(--line)" }}>
                     <div>
-                      <div className="mut" style={{ marginBottom: 4 }}>Score</div>
-                      <div style={{ fontWeight: 600 }}>
-                        {(attempt.report?.overallScore ?? null) !== null
-                          ? `${attempt.report!.overallScore}%`
-                          : "—"}
+                      <div className="mut" style={{ marginBottom: "var(--space-1)" }}>Score</div>
+                      <div style={{ fontWeight: 600, fontFamily: "var(--font-mono)", color: hasScore ? (passed ? "var(--accent)" : "var(--err)") : "var(--mut)" }}>
+                        {hasScore ? `${attempt.report!.overallScore}%` : "—"}
                       </div>
                     </div>
                     <div>
-                      <div className="mut" style={{ marginBottom: 4 }}>Duration</div>
+                      <div className="mut" style={{ marginBottom: "var(--space-1)" }}>Duration</div>
                       <div>{timeSpent ? formatTime(timeSpent) : "—"}</div>
                     </div>
                     <div>
-                      <div className="mut" style={{ marginBottom: 4 }}>Questions</div>
-                      <div>{attempt._count?.answers || 0} / {attempt._count?.questions || 0}</div>
+                      <div className="mut" style={{ marginBottom: "var(--space-1)" }}>Questions</div>
+                      <div className="tabular">{attempt._count?.answers || 0} / {attempt._count?.questions || 0}</div>
                     </div>
                   </div>
-                  <div style={{ display: "flex", gap: 8, marginTop: 12, paddingTop: 12, borderTop: "1px solid var(--color-border)" }}>
+                  <div style={{ display: "flex", gap: "var(--space-2)", marginTop: "var(--space-3)", paddingTop: "var(--space-3)", borderTop: "1px solid var(--line)" }}>
                     <Link href={`/mock-interviews/${attempt.id}`}>
-                      <Button variant="outline" size="small">View Details</Button>
+                      <Button variant="outline" small>View Details</Button>
                     </Link>
                     {attempt.status === "IN_PROGRESS" && (
                       <Link href={`/mock-interviews/${attempt.id}`}>
-                        <Button variant="solid" size="small">Continue</Button>
+                        <Button className="primary" small>Continue</Button>
                       </Link>
                     )}
                     {attempt.status === "EVALUATING" && (
-                      <Button variant="outline" size="small" onClick={() => window.location.reload()}>Refresh</Button>
+                      <Button variant="outline" small onClick={() => window.location.reload()}>Refresh</Button>
                     )}
                   </div>
                 </Card>
@@ -265,9 +228,9 @@ export function MockInterviewHistoryClient({ userId }: MockInterviewHistoryProps
           </div>
 
           {pagination.totalPages > 1 && (
-            <div style={{ display: "flex", justifyContent: "center", gap: 8, marginTop: 24 }}>
+            <div style={{ display: "flex", justifyContent: "center", gap: "var(--space-2)", marginTop: "var(--space-6)" }}>
               <Button variant="outline" disabled={pagination.page === 1} onClick={() => setPagination(p => ({ ...p, page: p.page - 1 }))}>Previous</Button>
-              <span style={{ display: "flex", alignItems: "center", padding: "0 16px" }}>Page {pagination.page} of {pagination.totalPages}</span>
+              <span style={{ display: "flex", alignItems: "center", padding: "0 var(--space-4)" }}>Page {pagination.page} of {pagination.totalPages}</span>
               <Button variant="outline" disabled={pagination.page === pagination.totalPages} onClick={() => setPagination(p => ({ ...p, page: p.page + 1 }))}>Next</Button>
             </div>
           )}

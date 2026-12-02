@@ -18,7 +18,7 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
         </div>
       </header>
       <main id="main" className="lp-legal">
-        <h1 style={{ fontSize: "2.25rem", lineHeight: "2.5rem" }}>{title}</h1>
+        <h1>{title}</h1>
         <p className="lp-draft">
           <strong>Draft.</strong> This text is an editable starting point, not legal advice. Have it reviewed before launch.
         </p>
