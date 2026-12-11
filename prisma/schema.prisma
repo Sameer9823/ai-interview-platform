@@ -1,0 +1,550 @@
+// InterviewPilot — AI voice interview only.
+// Auth: Credentials with signed JWT sessions (no Account/Session adapter tables).
+// `tokenVersion` lets the server invalidate all existing sessions.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CareerStage {
+  STUDENT
+  FRESHER
+  PROFESSIONAL
+}
+
+enum PlatformRole {
+  NONE
+  ADMIN
+}
+
+enum ExperienceLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum EducationLevel {
+  HIGH_SCHOOL
+  DIPLOMA
+  BACHELORS
+  MASTERS
+  DOCTORATE
+  OTHER
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  SINGLE_ANSWER
+  SHORT_ANSWER
+  LONG_ANSWER
+  CODING
+  SQL
+  SCENARIO
+  BEHAVIORAL
+  SYSTEM_DESIGN
+  COMMUNICATION
+}
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum ContentOrigin {
+  OFFICIAL
+  CANDIDATE_REPORTED
+  COMMUNITY_REPORTED
+  ADMIN_CURATED
+  PLATFORM_ORIGINAL
+  AI_GENERATED
+}
+
+model User {
+  id                    String       @id @default(cuid())
+  email                 String       @unique
+  emailVerified         DateTime?
+  passwordHash          String?
+  name                  String
+  // Null until onboarding step 1 is completed.
+  careerStage           CareerStage?
+  platformRole          PlatformRole @default(NONE)
+  onboardingCompletedAt DateTime?
+  tokenVersion          Int          @default(0)
+  deletionRequestedAt   DateTime?
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  profile               UserProfile?
+  mockInterviewSessions MockInterviewSession[]
+  mockInterviewAnswers  MockInterviewAnswer[]
+  mockInterviewReports  MockInterviewReport[]
+  voiceConsentLogs      VoiceConsentLog[]
+  voiceUsageRecords     VoiceUsageRecord[]
+  aiUsage               AIUsageRecord[]
+
+  @@index([careerStage])
+  @@index([deletionRequestedAt])
+}
+
+// Career profile data, kept separate from authentication data on User.
+model UserProfile {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Common
+  careerDomain      String?
+  targetRole        String?
+  preferredLanguage String           @default("en")
+  experienceLevel   ExperienceLevel?
+
+  // Student and fresher
+  educationLevel             EducationLevel?
+  degree                     String?
+  graduationYear             Int?
+  primaryProgrammingLanguage String?
+
+  // Working professional
+  currentRole       String?
+  yearsOfExperience Int?
+  skillsToImprove   String[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AIUsageRecord {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  operation String
+  model     String   @default("")
+  inputTokens Int    @default(0)
+  outputTokens Int   @default(0)
+  totalTokens Int    @default(0)
+  estimatedCostUsd Float?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+// ============================================================================
+// AI Mock Interview Engine
+// ============================================================================
+
+enum MockInterviewMode {
+  HR_BEHAVIORAL
+  TECHNICAL
+  CODING
+  SYSTEM_DESIGN
+  JOB_DESCRIPTION_BASED
+  MIXED
+  CUSTOM
+}
+
+enum MockInterviewStatus {
+  DRAFT
+  READY
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  EXPIRED
+}
+
+enum MockInterviewDifficulty {
+  EASY
+  MEDIUM
+  HARD
+  ADAPTIVE
+}
+
+enum MockInterviewFeedbackMode {
+  AFTER_EACH
+  AT_END
+}
+
+enum MockInterviewStyle {
+  SUPPORTIVE
+  STANDARD
+  CHALLENGING
+}
+
+enum MockInterviewTurnType {
+  QUESTION
+  FOLLOW_UP
+  HINT
+  CLARIFICATION
+  END
+}
+
+model MockInterviewSession {
+  id              String               @id @default(cuid())
+  userId          String
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode            MockInterviewMode
+  targetRole      String?
+  careerLevel     ExperienceLevel?
+  jobDescriptionSnapshot Json?
+  contextSnapshot Json?
+  configuration   Json
+  interviewPlan   Json?
+  status          MockInterviewStatus  @default(DRAFT)
+  difficulty      MockInterviewDifficulty @default(MEDIUM)
+  questionCount   Int                  @default(10)
+  durationMinutes Int                  @default(30)
+  topics          String[]
+  skills          String[]
+  codingLanguage  String?
+  feedbackMode    MockInterviewFeedbackMode @default(AT_END)
+  interviewStyle  MockInterviewStyle   @default(STANDARD)
+  startedAt       DateTime?
+  completedAt     DateTime?
+  expiresAt       DateTime?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  questions       MockInterviewQuestion[]
+  answers         MockInterviewAnswer[]
+  evaluations     MockInterviewEvaluation[]
+  report          MockInterviewReport?
+  generationJobs  MockInterviewGenerationJob[]
+  voiceSession    VoiceSession?
+  realtimeTurns   RealtimeTurn[]
+
+  @@index([userId, status])
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model MockInterviewQuestion {
+  id              String               @id @default(cuid())
+  sessionId       String
+  session         MockInterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sequenceNumber  Int
+  turnType        MockInterviewTurnType @default(QUESTION)
+  questionType    QuestionType
+  questionText    String
+  topicTags       String[]
+  difficulty      Difficulty
+  sourceType      ContentOrigin
+  sourceReference String?
+  evaluationRubric Json
+  expectedAnswerMetadata Json?
+  createdAt       DateTime             @default(now())
+
+  answers         MockInterviewAnswer[]
+  evaluations   MockInterviewEvaluation[]
+
+  @@unique([sessionId, sequenceNumber])
+  @@index([sessionId])
+}
+
+model MockInterviewAnswer {
+  id              String               @id @default(cuid())
+  sessionId       String
+  session         MockInterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  questionId      String
+  question        MockInterviewQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answerText      String?
+  answerCode      String?
+  programmingLanguage String?
+  status          String               @default("SUBMITTED") // SUBMITTED | SKIPPED | HINT_REQUESTED
+  idempotencyKey  String               @unique
+  submittedAt     DateTime             @default(now())
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  evaluation      MockInterviewEvaluation?
+
+  @@unique([sessionId, questionId])
+  @@index([sessionId, questionId])
+  @@index([userId])
+}
+
+model MockInterviewEvaluation {
+  id              String               @id @default(cuid())
+  sessionId       String
+  session         MockInterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  questionId      String
+  question        MockInterviewQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answerId        String
+  answer          MockInterviewAnswer  @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  rubricVersion   String
+  dimensionScores Json
+  overallScore    Int?
+  strengths       String[]
+  improvements    String[]
+  missingConcepts String[]
+  evidence        Json
+  confidenceStatus String?
+  evaluationStatus String             @default("COMPLETED") // COMPLETED | PENDING_REVIEW | FAILED
+  createdAt       DateTime             @default(now())
+
+  @@unique([answerId])
+  @@index([sessionId])
+}
+
+model MockInterviewReport {
+  id              String               @id @default(cuid())
+  sessionId       String               @unique
+  session         MockInterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reportVersion   Int                  @default(1)
+  overallScore    Int?
+  skillBreakdown  Json
+  summary         String
+  recommendations Json
+  evaluationCoverage Json
+  limitations     String?
+  generatedAt     DateTime             @default(now())
+
+  @@index([userId])
+}
+
+model MockInterviewGenerationJob {
+  id          String   @id @default(cuid())
+  sessionId   String
+  session     MockInterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  type        String   // PLAN_GENERATION | QUESTION_GENERATION | FOLLOW_UP | EVALUATION | REPORT_GENERATION
+  status      String   @default("PENDING") // PENDING | IN_PROGRESS | COMPLETED | FAILED
+  inputJson   Json?
+  outputJson  Json?
+  errorMessage String?
+  attempts    Int      @default(0)
+  maxRetries  Int      @default(3)
+  startedAt   DateTime?
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([sessionId, type])
+  @@index([status, createdAt])
+}
+
+// ============================================================================
+// Voice-Based Mock Interviews & Speech Analysis
+// ============================================================================
+
+enum VoiceProvider {
+  OPENAI
+  ELEVENLABS
+  DEEPGRAM
+  ASSEMBLYAI
+  BROWSER_NATIVE
+  AZURE
+  GOOGLE_CLOUD
+}
+
+enum TranscriptionProvider {
+  OPENAI_WHISPER
+  DEEPGRAM
+  ASSEMBLYAI
+  BROWSER_NATIVE
+  GOOGLE_CLOUD
+  AZURE
+}
+
+enum VoiceMode {
+  TEXT_ONLY
+  VOICE_ONLY
+  HYBRID
+}
+
+enum VoiceSessionStatus {
+  IDLE
+  PERMISSION_PENDING
+  READY
+  LISTENING
+  TRANSCRIBING
+  REVIEWING
+  SUBMITTING
+  WAITING_FOR_INTERVIEWER
+  PLAYING_INTERVIEWER_AUDIO
+  PAUSED
+  ERROR
+  CANCELLED
+  COMPLETED
+}
+
+enum VoiceCaptureStatus {
+  PENDING
+  RECORDING
+  UPLOADING
+  PROCESSING
+  TRANSCRIBING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+model VoiceSession {
+  id                    String            @id @default(cuid())
+  sessionId             String            @unique
+  session               MockInterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  voiceMode             VoiceMode         @default(TEXT_ONLY)
+  voiceProvider         VoiceProvider?    @default(BROWSER_NATIVE)
+  transcriptionProvider TranscriptionProvider? @default(BROWSER_NATIVE)
+  language              String            @default("en-US")
+  voiceId               String?
+  consentVersion        String?
+  consentAt             DateTime?
+  deliveryAnalyticsEnabled Boolean         @default(false)
+  processingStatus      String            @default("IDLE")
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  captures              VoiceCapture[]
+  processingJobs        VoiceProcessingJob[]
+
+  @@index([sessionId])
+}
+
+model VoiceCapture {
+  id               String            @id @default(cuid())
+  voiceSessionId   String
+  voiceSession     VoiceSession      @relation(fields: [voiceSessionId], references: [id], onDelete: Cascade)
+  questionId       String
+  attemptId        String?
+  captureStatus    VoiceCaptureStatus @default(PENDING)
+  audioDuration    Int?              // in seconds
+  mimeType         String?
+  storageKey       String?
+  deletionAt       DateTime?
+  errorMessage     String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  transcript       VoiceTranscript?
+  analysis         VoiceAnalysis?
+  processingJobs   VoiceProcessingJob[]
+
+  @@index([voiceSessionId, questionId])
+  @@index([voiceSessionId, createdAt])
+}
+
+model VoiceTranscript {
+  id              String         @id @default(cuid())
+  captureId       String         @unique
+  capture         VoiceCapture   @relation(fields: [captureId], references: [id], onDelete: Cascade)
+  fullText        String
+  language        String         @default("en-US")
+  confidence      Float?
+  isFinal         Boolean        @default(false)
+  provider        String
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  segments        TranscriptSegment[]
+}
+
+model TranscriptSegment {
+  id              String            @id @default(cuid())
+  transcriptId    String
+  transcript      VoiceTranscript   @relation(fields: [transcriptId], references: [id], onDelete: Cascade)
+  index           Int
+  text            String
+  startMs         Int?
+  endMs           Int?
+  confidence      Float?
+  isFinal         Boolean           @default(false)
+  createdAt       DateTime          @default(now())
+
+  @@unique([transcriptId, index])
+  @@index([transcriptId])
+}
+
+model VoiceAnalysis {
+  id                       String         @id @default(cuid())
+  captureId                String         @unique
+  capture                  VoiceCapture   @relation(fields: [captureId], references: [id], onDelete: Cascade)
+  version                  String         @default("1.0")
+  speakingDurationMs       Int?
+  wordsPerMinute           Float?
+  pauseCount               Int?
+  avgPauseDurationMs       Float?
+  fillerWordCount          Int?
+  fillerWords              Json?
+  transcriptClarityScore   Float?
+  metricsJson              Json?
+  reliability              String         @default("MEDIUM")
+  createdAt                DateTime       @default(now())
+  updatedAt                DateTime       @updatedAt
+
+  @@index([captureId])
+}
+
+model VoiceProcessingJob {
+  id               String         @id @default(cuid())
+  sessionId        String
+  session          VoiceSession   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  captureId        String?
+  capture          VoiceCapture?      @relation(fields: [captureId], references: [id])
+  type             String
+  status           String         @default("PENDING")
+  provider         String?
+  inputJson        Json?
+  outputJson       Json?
+  errorMessage     String?
+  attempts         Int            @default(0)
+  maxRetries       Int            @default(3)
+  startedAt        DateTime?
+  completedAt      DateTime?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([sessionId, type])
+  @@index([status, createdAt])
+  @@index([captureId])
+}
+
+model VoiceConsentLog {
+  id               String      @id @default(cuid())
+  userId           String
+  user             User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId        String?
+  version          String
+  accepted         Boolean
+  ipHash           String?
+  userAgent        String?
+  createdAt        DateTime    @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model RealtimeTurn {
+  id          String   @id @default(cuid())
+  sessionId   String
+  session     MockInterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  seq         Int
+  role        String
+  text        String
+  interrupted Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@unique([sessionId, seq])
+  @@index([sessionId])
+}
+
+model VoiceUsageRecord {
+  id                String      @id @default(cuid())
+  userId           String
+  user             User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId        String?
+  operation        String
+  provider         String
+  model            String?
+  audioDurationMs  Int?
+  characters       Int?
+  estimatedCostUsd Float?
+  createdAt        DateTime    @default(now())
+
+  @@index([userId, createdAt(sort: Desc)])
+}
