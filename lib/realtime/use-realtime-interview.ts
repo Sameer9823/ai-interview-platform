@@ -39,6 +39,8 @@ function classifyError(err: unknown) {
     [/rate_limited|429|too many requests/, "rate_limited", "OpenAI rate limiting. Try again shortly.", true],
     [/model_unavailable|\bmodel\b/, "model_unavailable", "Realtime model not available.", false],
     [/connection_failed|network|failed to fetch|\bice\b|websocket/, "connection_failed", "Lost connection to voice service.", true],
+    [/expired/, "session_expired", "This interview session has expired. Start a new interview.", false],
+    [/invalid_state/, "invalid_state", "This interview can no longer be joined. Start a new interview.", false],
     [/session/, "session_failed", "Could not start realtime session.", true],
   ];
   for (const [pattern, kind, message, retryable] of rules) {
@@ -251,7 +253,10 @@ export function useRealtimeInterview(options: { sessionId: string; userId: strin
     let sessionInfo: any;
     try {
       const res = await fetch(`/api/realtime/interview/session`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId }) });
-      if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.message ?? `Status ${res.status}`);
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data?.error ? `${data.error}: ${data.message ?? ""}` : `Status ${res.status}`);
+      }
       sessionInfo = await res.json();
     } catch (err) { releaseAudio(); setError(classifyError(err)); setState("error"); return; }
 

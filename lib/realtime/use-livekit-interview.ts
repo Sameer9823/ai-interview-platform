@@ -32,6 +32,8 @@ function classifyError(err: unknown) {
     [/notfound|devicesnotfound|no microphone/, "microphone_unavailable", "No microphone found.", false],
     [/notreadable|track (start|ended)|audio_capture_failed/, "audio_capture_failed", "Microphone stopped responding.", true],
     [/webrtc is not available|not support|unsupported/, "unsupported_browser", "Browser does not support required audio features.", false],
+    [/expired/, "session_expired", "This interview session has expired. Start a new interview.", false],
+    [/invalid_state/, "invalid_state", "This interview can no longer be joined. Start a new interview.", false],
     [/auth_failed|401|403|unauthor|api key/, "auth_failed", "Server not authenticated with LiveKit.", false],
     [/rate_limited|429|too many requests/, "rate_limited", "Rate limited. Try again shortly.", true],
     [/connection_failed|network|failed to fetch|\bice\b|websocket/, "connection_failed", "Lost connection to LiveKit.", true],
@@ -267,7 +269,10 @@ export function useLivekitInterview(options: { sessionId: string; userId?: strin
 
     try {
       const res = await fetch(`/api/realtime/interview/livekit-token`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId }) });
-      if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.error ?? `Status ${res.status}`);
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data?.error ? `${data.error}: ${data.message ?? ""}` : `Status ${res.status}`);
+      }
       const { url, token } = await res.json();
 
       const room = new Room({ adaptiveStream: true, dynacast: true });

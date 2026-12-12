@@ -4,6 +4,8 @@ import { getCurrent } from "@/lib/auth/session";
 import { z } from "zod";
 import { checkUsageLimit } from "@/lib/ai/services/usage-manager";
 import { validateRealtimeSessionAccess } from "@/lib/realtime/interview-guards";
+import { startMockInterview } from "@/lib/ai/services/mock-interview-orchestrator";
+import { MockInterviewStatus } from "@prisma/client";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -22,7 +24,11 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: "bad_request" }, { status: 400 });
 
   const { session: mockSession, error } = await validateRealtimeSessionAccess(parsed.data.sessionId, record.id);
-  if (error) return NextResponse.json({ error: error.code }, { status: error.status });
+  if (error) return NextResponse.json({ error: error.code, message: error.message }, { status: error.status });
+
+  if (mockSession.status === MockInterviewStatus.READY) {
+    await startMockInterview(parsed.data.sessionId, record.id);
+  }
 
   const limit = await checkUsageLimit("mock_interview_answer");
   if (!limit.allowed) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
