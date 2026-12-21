@@ -398,13 +398,21 @@ export class BrowserNativeTranscriptionProvider {
   }
 }
 
+function normalizeTranscriptionProvider(type: string): string {
+  return type.toLowerCase().replace(/_/g, "-");
+}
+
 export function isBrowserNativeTranscriptionProvider(type: string): boolean {
-  const normalized = type.toLowerCase();
+  const normalized = normalizeTranscriptionProvider(type);
   return normalized === "browser" || normalized === "browser-native";
 }
 
+export function resolveTranscriptionApiKey(providerType: string, apiKey?: string): string | undefined {
+  return isBrowserNativeTranscriptionProvider(providerType) ? undefined : apiKey;
+}
+
 export function createTranscriptionProvider(type: string, apiKey?: string) {
-  switch (type.toLowerCase()) {
+  switch (normalizeTranscriptionProvider(type)) {
     case "openai":
     case "whisper":
       if (!apiKey) throw new Error("OpenAI API key required for Whisper provider");

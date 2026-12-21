@@ -3,7 +3,7 @@ import { db as prisma } from "@/lib/db/client";
 import { TranscriptionProvider, SynthesisProvider } from "./voice-provider";
 import { getAiClient, generateStructured, generateText } from "@/lib/ai/samai-service";
 import { AiServiceError } from "@/lib/ai/errors";
-import { createTranscriptionProvider, isBrowserNativeTranscriptionProvider } from "./transcription-service";
+import { createTranscriptionProvider, resolveTranscriptionApiKey } from "./transcription-service";
 import { countFillerWords } from "./filler-words";
 import { createSynthesisProvider } from "./synthesis-service";
 
@@ -198,9 +198,10 @@ export async function processTranscriptionJob(jobId: string) {
     const providerType = voiceSession.transcriptionProvider || "BROWSER_NATIVE";
     const provider = createTranscriptionProvider(
       providerType,
-      isBrowserNativeTranscriptionProvider(providerType)
-        ? undefined
-        : process.env.OPENAI_API_KEY || process.env.DEEPGRAM_API_KEY || process.env.ASSEMBLYAI_API_KEY,
+      resolveTranscriptionApiKey(
+        providerType,
+        process.env.OPENAI_API_KEY || process.env.DEEPGRAM_API_KEY || process.env.ASSEMBLYAI_API_KEY,
+      ),
     ) as TranscriptionProvider;
 
     // Transcribe

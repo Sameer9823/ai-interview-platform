@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrent } from "@/lib/auth/session";
 import { db } from "@/lib/db/client";
-import { createTranscriptionProvider } from "@/lib/voice/transcription-service";
+import { createTranscriptionProvider, resolveTranscriptionApiKey } from "@/lib/voice/transcription-service";
 import type { TranscriptionProvider } from "@/lib/voice/voice-provider";
 import { completeVoiceCapture, failVoiceCapture } from "@/lib/voice/voice-interview-orchestrator";
 import { recordVoiceUsage, hasValidConsent } from "@/lib/voice/consent-service";
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     const captureId = formData.get("captureId") as string | null;
     const questionId = formData.get("questionId") as string | null;
     const sessionId = formData.get("sessionId") as string | null;
-    const language = formData.get("language") as string || "en-US";
+    const language = (formData.get("language") as string) || "en-US";
 
     if (!file) return NextResponse.json({ error: "No audio file provided" }, { status: 400 });
     if (!captureId) return NextResponse.json({ error: "Capture ID required" }, { status: 400 });
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
     }
 
     const mimeType = file.type || "audio/webm";
-    if (!ALLOWED_MIME_TYPES.some(t => mimeType.startsWith(t))) {
+    if (!ALLOWED_MIME_TYPES.some((t) => mimeType.startsWith(t))) {
       return NextResponse.json({ error: `Unsupported audio format: ${mimeType}` }, { status: 400 });
     }
 
@@ -97,9 +97,13 @@ export async function POST(req: Request) {
 
     try {
       // Get transcription provider
+      const providerType = voiceSession.transcriptionProvider || "BROWSER_NATIVE";
       const provider = createTranscriptionProvider(
-        voiceSession.transcriptionProvider || "BROWSER_NATIVE",
-        process.env.OPENAI_API_KEY || process.env.DEEPGRAM_API_KEY || process.env.ASSEMBLYAI_API_KEY
+        providerType,
+        resolveTranscriptionApiKey(
+          providerType,
+          process.env.OPENAI_API_KEY || process.env.DEEPGRAM_API_KEY || process.env.ASSEMBLYAI_API_KEY,
+        ),
       ) as TranscriptionProvider;
 
       // Transcribe
@@ -116,16 +120,18 @@ export async function POST(req: Request) {
           confidence: result.confidence,
           isFinal: result.isFinal,
           provider: voiceSession.transcriptionProvider || "BROWSER_NATIVE",
-          segments: result.segments ? {
-            create: result.segments.map((s, i) => ({
-              index: i,
-              text: s.text,
-              startMs: s.startMs,
-              endMs: s.endMs,
-              confidence: s.confidence,
-              isFinal: true,
-            }))
-          } : undefined,
+          segments: result.segments
+            ? {
+                create: result.segments.map((s, i) => ({
+                  index: i,
+                  text: s.text,
+                  startMs: s.startMs,
+                  endMs: s.endMs,
+                  confidence: s.confidence,
+                  isFinal: true,
+                })),
+              }
+            : undefined,
         },
       });
 
