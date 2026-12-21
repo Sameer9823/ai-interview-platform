@@ -22,6 +22,7 @@ export interface VoiceInterviewConfig {
   feedbackMode: string;
   interviewStyle: string;
   difficulty: string;
+  timezone?: string;
   voiceMode: "TEXT_ONLY" | "VOICE_ONLY" | "HYBRID";
   voiceProvider?: string;
   transcriptionProvider?: string;
@@ -60,6 +61,7 @@ export async function createVoiceInterview(input: VoiceInterviewConfig & { userI
     feedbackMode: input.feedbackMode,
     interviewStyle: input.interviewStyle,
     difficulty: input.difficulty,
+    timezone: input.timezone,
   });
 
   // Create voice session linked to mock interview

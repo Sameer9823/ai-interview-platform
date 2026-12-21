@@ -2,11 +2,17 @@ import "server-only";
 import { Prisma, type MockInterviewMode, type MockInterviewStatus } from "@prisma/client";
 import { db as prisma } from "@/lib/db/client";
 import { generateMockInterviewPlan } from "./mock-interview-context";
-import { generateMockInterviewQuestion, generateFollowUpQuestion, generateHint, buildFallbackQuestion } from "./mock-interview-question-generator";
+import {
+  generateMockInterviewQuestion,
+  generateFollowUpQuestion,
+  generateHint,
+  buildFallbackQuestion,
+} from "./mock-interview-question-generator";
 import { evaluateMockInterviewAnswer, evaluateCodingAnswer, evaluateSQLAnswer } from "./mock-interview-evaluation";
 import { generateMockInterviewReport, buildDeterministicReport } from "./mock-interview-report";
 import { checkUsageLimit, recordUsage } from "./usage-manager";
 import { AiServiceError } from "@/lib/ai/errors";
+import { normalizeTimezone } from "./timezone";
 
 const QUESTION_TYPE_MAP: Record<string, string> = {
   CONCEPTUAL: "SHORT_ANSWER",
@@ -51,6 +57,7 @@ export interface CreateMockInterviewInput {
   feedbackMode: string;
   interviewStyle: string;
   difficulty: string;
+  timezone?: string;
 }
 
 export async function createMockInterview(input: CreateMockInterviewInput) {
@@ -113,6 +120,7 @@ export async function createMockInterview(input: CreateMockInterviewInput) {
       difficulty: input.difficulty as any,
       questionCount: input.questionCount,
       durationMinutes: input.durationMinutes,
+      timezone: normalizeTimezone(input.timezone),
       topics: input.topics,
       skills: input.skills,
       codingLanguage: input.codingLanguage,
@@ -127,7 +135,7 @@ export async function createMockInterview(input: CreateMockInterviewInput) {
       questionType: q.type,
       topicTags: q.topicTags || [topic.topic],
       expectedFocus: q.expectedFocus,
-    }))
+    })),
   );
   const questionRows = Array.from({ length: input.questionCount }, (_, i) => {
     const planned = plannedQuestions[i];
@@ -156,7 +164,7 @@ export async function createMockInterview(input: CreateMockInterviewInput) {
       input.mode,
       input.difficulty,
       input.targetRole || "Software Engineer",
-      input.codingLanguage
+      input.codingLanguage,
     );
     return {
       sessionId: session.id,
@@ -194,6 +202,7 @@ export async function startMockInterview(sessionId: string, userId: string) {
     throw new Error(`Cannot start session in status: ${session.status}`);
   }
 
+  // expiresAt is an absolute instant (stored UTC); the timezone only affects display.
   const expiresAt = new Date(Date.now() + (session.durationMinutes || 30) * 60 * 1000 + 5 * 60 * 1000);
 
   const updated = await prisma.mockInterviewSession.update({
@@ -202,6 +211,7 @@ export async function startMockInterview(sessionId: string, userId: string) {
       status: "IN_PROGRESS",
       startedAt: new Date(),
       expiresAt,
+      timezone: session.timezone ?? normalizeTimezone(undefined),
     },
   });
 
@@ -229,7 +239,7 @@ export async function submitMockInterviewAnswer(
   answerText: string,
   answerCode?: string,
   programmingLanguage?: string,
-  idempotencyKey?: string
+  idempotencyKey?: string,
 ) {
   const session = await prisma.mockInterviewSession.findFirst({
     where: { id: sessionId, userId },
@@ -326,7 +336,7 @@ export async function requestHint(sessionId: string, userId: string, questionId:
     question.questionType,
     "", // No answer yet
     question.topicTags.join(", "),
-    question.difficulty
+    question.difficulty,
   );
 
   return { hint };
@@ -403,9 +413,8 @@ export async function completeMockInterview(sessionId: string, userId: string) {
   let released = false;
   try {
     // Evaluate all unanswered answers
-    const unevaluatedAnswers = session.answers.filter(a =>
-      a.status === "SUBMITTED" &&
-      !session.evaluations.some(e => e.answerId === a.id)
+    const unevaluatedAnswers = session.answers.filter(
+      (a) => a.status === "SUBMITTED" && !session.evaluations.some((e) => e.answerId === a.id),
     );
 
     // Evaluations created during this run, keyed by answer id, so the report
@@ -413,7 +422,7 @@ export async function completeMockInterview(sessionId: string, userId: string) {
     const evaluationsByAnswer = new Map(session.evaluations.map((e) => [e.answerId, e]));
 
     for (const answer of unevaluatedAnswers) {
-      const question = session.questions.find(q => q.id === answer.questionId);
+      const question = session.questions.find((q) => q.id === answer.questionId);
       if (!question) continue;
 
       let evaluation: any;
@@ -423,7 +432,7 @@ export async function completeMockInterview(sessionId: string, userId: string) {
           answer.answerCode || answer.answerText || "",
           answer.programmingLanguage || "javascript",
           question.evaluationRubric as any,
-          question.evaluationRubric as any
+          question.evaluationRubric as any,
         );
       } else if (question.questionType === "SQL") {
         evaluation = await evaluateSQLAnswer(question as any, answer.answerText || "");
@@ -433,7 +442,12 @@ export async function completeMockInterview(sessionId: string, userId: string) {
           answer.answerText || "",
           answer.answerCode || undefined,
           answer.programmingLanguage || undefined,
-          { mode: session.mode, targetRole: session.targetRole || "", difficulty: question.difficulty, interviewStyle: session.interviewStyle }
+          {
+            mode: session.mode,
+            targetRole: session.targetRole || "",
+            difficulty: question.difficulty,
+            interviewStyle: session.interviewStyle,
+          },
         );
       }
 
@@ -465,13 +479,15 @@ export async function completeMockInterview(sessionId: string, userId: string) {
         answerText: answer?.answerText,
         answerCode: answer?.answerCode,
         programmingLanguage: answer?.programmingLanguage,
-        evaluation: evaluation ? {
-          overallScore: evaluation.overallScore,
-          dimensionScores: evaluation.dimensionScores,
-          strengths: evaluation.strengths,
-          improvements: evaluation.improvements,
-          missingConcepts: evaluation.missingConcepts,
-        } : null,
+        evaluation: evaluation
+          ? {
+              overallScore: evaluation.overallScore,
+              dimensionScores: evaluation.dimensionScores,
+              strengths: evaluation.strengths,
+              improvements: evaluation.improvements,
+              missingConcepts: evaluation.missingConcepts,
+            }
+          : null,
       };
     });
 
@@ -495,7 +511,7 @@ export async function completeMockInterview(sessionId: string, userId: string) {
         session.targetRole || "",
         session.careerLevel || undefined,
         session.interviewStyle,
-        {} // skillBreakdown - would need to compute from evaluations
+        {}, // skillBreakdown - would need to compute from evaluations
       );
     } catch (e) {
       console.error("Failed to generate AI report, using deterministic:", e);
@@ -583,7 +599,7 @@ export async function getUserMockInterviewHistory(userId: string, page = 1, page
   ]);
 
   return {
-    sessions: sessions.map(s => ({
+    sessions: sessions.map((s) => ({
       ...s,
       score: s.report?.overallScore ?? null,
       questionsAnswered: s._count.answers,

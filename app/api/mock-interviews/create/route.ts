@@ -27,6 +27,7 @@ export async function POST(req: Request) {
       feedbackMode: input.feedbackMode,
       interviewStyle: input.interviewStyle,
       difficulty: input.difficulty,
+      timezone: input.timezone,
       voiceMode: "VOICE_ONLY",
       voiceProvider: input.voiceProvider,
       language: input.language,

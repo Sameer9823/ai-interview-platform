@@ -1,0 +1,1 @@
+ALTER TABLE "MockInterviewSession" ADD COLUMN "timezone" TEXT;
