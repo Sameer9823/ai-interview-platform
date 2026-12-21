@@ -26,6 +26,8 @@ const allow: RouteDecision = { allowed: true };
 const deny = (redirectTo: string): RouteDecision => ({ allowed: false, redirectTo });
 const under = (pathname: string, prefix: string) => pathname === prefix || pathname.startsWith(prefix + "/");
 
+export const groupPath = (group: DashboardGroup, pathname: string) => under(pathname, `/${group}`);
+
 export function authorizeRoute(pathname: string, user: SessionUser | null): RouteDecision {
   const isAuthPage = AUTH_PAGES.has(pathname);
   if (PUBLIC_EXACT.has(pathname) || under(pathname, "/verify-email") || PUBLIC_PREFIXES.some((p) => under(pathname, p))) return allow;
@@ -39,9 +41,7 @@ export function authorizeRoute(pathname: string, user: SessionUser | null): Rout
 
   const group = groupOf(stage);
   if (under(pathname, "/admin")) return user.platformRole === "ADMIN" ? allow : deny(dashboardFor(stage));
-  if (under(pathname, "/student")) return group === "student" ? allow : deny(dashboardFor(stage));
-  if (under(pathname, "/professional")) return group === "professional" ? allow : deny(dashboardFor(stage));
-  if (SHARED_PRIVATE.some((p) => under(pathname, p))) return allow;
+  if (groupPath(group, pathname) || SHARED_PRIVATE.some((p) => under(pathname, p))) return allow;
 
   // Unknown private paths are denied by default.
   return deny(dashboardFor(stage));
