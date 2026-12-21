@@ -16,11 +16,11 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "db:seed": "tsx prisma/seed.ts",
+    "db:seed": "tsx -C react-server prisma/seed.ts",
     "db:seed:english": "tsx prisma/seed-english.ts"
   },
   "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "seed": "tsx -C react-server prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

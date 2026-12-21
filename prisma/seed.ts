@@ -1,3 +1,5 @@
+import "server-only";
+
 // Development seed only. Creates two users WITHOUT passwords, so nobody can sign in with them.
 // Use the real sign up flow to create accounts you can sign in with.
 import { PrismaClient } from "@prisma/client";
