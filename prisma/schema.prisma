@@ -321,7 +321,7 @@ model MockInterviewGenerationJob {
   outputJson  Json?
   errorMessage String?
   attempts    Int      @default(0)
-  maxRetries  Int      @default(3)
+  maxRetries  Int      @default(1)
   startedAt   DateTime?
   completedAt DateTime?
   createdAt   DateTime @default(now())
@@ -496,7 +496,7 @@ model VoiceProcessingJob {
   outputJson       Json?
   errorMessage     String?
   attempts         Int            @default(0)
-  maxRetries       Int            @default(3)
+  maxRetries       Int            @default(1)
   startedAt        DateTime?
   completedAt      DateTime?
   createdAt        DateTime       @default(now())

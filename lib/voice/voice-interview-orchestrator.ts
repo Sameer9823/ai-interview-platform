@@ -3,7 +3,8 @@ import { db as prisma } from "@/lib/db/client";
 import { TranscriptionProvider, SynthesisProvider } from "./voice-provider";
 import { getAiClient, generateStructured, generateText } from "@/lib/ai/samai-service";
 import { AiServiceError } from "@/lib/ai/errors";
-import { createTranscriptionProvider } from "./transcription-service";
+import { createTranscriptionProvider, isBrowserNativeTranscriptionProvider } from "./transcription-service";
+import { countFillerWords } from "./filler-words";
 import { createSynthesisProvider } from "./synthesis-service";
 
 export interface VoiceInterviewConfig {
@@ -98,21 +99,14 @@ export async function getVoiceSession(sessionId: string, userId: string) {
   };
 }
 
-export async function updateVoiceSessionProcessingStatus(
-  voiceSessionId: string,
-  status: string
-) {
+export async function updateVoiceSessionProcessingStatus(voiceSessionId: string, status: string) {
   await prisma.voiceSession.update({
     where: { id: voiceSessionId },
     data: { processingStatus: status },
   });
 }
 
-export async function createVoiceCapture(
-  voiceSessionId: string,
-  questionId: string,
-  mimeType: string
-) {
+export async function createVoiceCapture(voiceSessionId: string, questionId: string, mimeType: string) {
   const capture = await prisma.voiceCapture.create({
     data: {
       voiceSessionId,
@@ -130,7 +124,7 @@ export async function completeVoiceCapture(
     audioDuration?: number;
     storageKey?: string;
     mimeType?: string;
-  }
+  },
 ) {
   return prisma.voiceCapture.update({
     where: { id: captureId },
@@ -158,7 +152,7 @@ export async function createVoiceProcessingJob(
   sessionId: string,
   type: "TRANSCRIBE" | "SYNTHESIZE" | "ANALYZE",
   inputJson?: any,
-  captureId?: string
+  captureId?: string,
 ) {
   return prisma.voiceProcessingJob.create({
     data: {
@@ -199,9 +193,12 @@ export async function processTranscriptionJob(jobId: string) {
 
     if (!voiceSession) throw new Error("Voice session not found");
 
+    const providerType = voiceSession.transcriptionProvider || "BROWSER_NATIVE";
     const provider = createTranscriptionProvider(
-      voiceSession.transcriptionProvider || "BROWSER_NATIVE",
-      process.env.OPENAI_API_KEY || process.env.DEEPGRAM_API_KEY || process.env.ASSEMBLYAI_API_KEY
+      providerType,
+      isBrowserNativeTranscriptionProvider(providerType)
+        ? undefined
+        : process.env.OPENAI_API_KEY || process.env.DEEPGRAM_API_KEY || process.env.ASSEMBLYAI_API_KEY,
     ) as TranscriptionProvider;
 
     // Transcribe
@@ -218,16 +215,18 @@ export async function processTranscriptionJob(jobId: string) {
         confidence: result.confidence,
         isFinal: result.isFinal,
         provider: voiceSession.transcriptionProvider || "BROWSER_NATIVE",
-        segments: result.segments ? {
-          create: result.segments.map((s, i) => ({
-            index: i,
-            text: s.text,
-            startMs: s.startMs,
-            endMs: s.endMs,
-            confidence: s.confidence,
-            isFinal: true,
-          }))
-        } : undefined,
+        segments: result.segments
+          ? {
+              create: result.segments.map((s, i) => ({
+                index: i,
+                text: s.text,
+                startMs: s.startMs,
+                endMs: s.endMs,
+                confidence: s.confidence,
+                isFinal: true,
+              })),
+            }
+          : undefined,
       },
     });
 
@@ -290,13 +289,8 @@ async function createVoiceAnalysisJob(captureId: string, transcriptResult: any) 
   const durationMinutes = capture.audioDuration || 0;
   const wordsPerMinute = durationMinutes > 0 ? words / (durationMinutes / 60) : 0;
 
-  // Simple filler word detection
-  const fillerWords = ["um", "uh", "er", "ah", "like", "you know", "so", "actually", "basically", "literally"];
-  const fillerWordCount = fillerWords.reduce((count, word) => {
-    const regex = new RegExp(`\\b${word}\\b`, "gi");
-    const matches = transcript.fullText.match(regex);
-    return count + (matches?.length || 0);
-  }, 0);
+  // Filler word detection
+  const { count: fillerWordCount, detected } = countFillerWords(transcript.fullText);
 
   await prisma.voiceAnalysis.create({
     data: {
@@ -305,17 +299,13 @@ async function createVoiceAnalysisJob(captureId: string, transcriptResult: any) 
       speakingDurationMs: capture.audioDuration ? capture.audioDuration * 1000 : undefined,
       wordsPerMinute: wordsPerMinute > 0 ? wordsPerMinute : undefined,
       fillerWordCount: fillerWordCount > 0 ? fillerWordCount : undefined,
-      fillerWords: fillerWordCount > 0 ? { detected: fillerWords.filter(w => new RegExp(`\\b${w}\\b`, "gi").test(transcript.fullText)) } : undefined,
+      fillerWords: fillerWordCount > 0 ? { detected } : undefined,
       reliability: "MEDIUM",
     },
   });
 }
 
-export async function synthesizeInterviewerResponse(
-  sessionId: string,
-  text: string,
-  voiceId?: string
-) {
+export async function synthesizeInterviewerResponse(sessionId: string, text: string, voiceId?: string) {
   const voiceSession = await prisma.voiceSession.findUnique({
     where: { sessionId },
   });
@@ -325,7 +315,7 @@ export async function synthesizeInterviewerResponse(
   const provider = createSynthesisProvider(
     voiceSession.voiceProvider || "BROWSER_NATIVE",
     process.env.OPENAI_API_KEY || process.env.ELEVENLABS_API_KEY,
-    process.env.AZURE_TTS_REGION
+    process.env.AZURE_TTS_REGION,
   ) as SynthesisProvider;
 
   const result = await provider.synthesize(text, {
@@ -392,10 +382,13 @@ export async function getVoiceUsageStats(userId: string) {
   const totalAudioMs = records.reduce((sum, r) => sum + (r.audioDurationMs || 0), 0);
   const totalChars = records.reduce((sum, r) => sum + (r.characters || 0), 0);
 
-  const byOperation = records.reduce((acc, r) => {
-    acc[r.operation] = (acc[r.operation] || 0) + 1;
-    return acc;
-  }, {} as Record<string, number>);
+  const byOperation = records.reduce(
+    (acc, r) => {
+      acc[r.operation] = (acc[r.operation] || 0) + 1;
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
 
   return {
     totalRequests: records.length,

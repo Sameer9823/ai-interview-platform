@@ -9,6 +9,7 @@ import { PrismaClient, type EnglishTaskType } from "@prisma/client";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { SAMPLE_TITLE } from "../lib/english/sample";
+import { assessmentQuestionKey, selectNewQuestions } from "../lib/english/bank-key";
 
 const db = new PrismaClient();
 
@@ -26,8 +27,7 @@ const SECTIONS: { taskType: EnglishTaskType; prepSeconds: number; responseSecond
   { taskType: "OPEN_OPINION", prepSeconds: 0, responseSeconds: 40, drawCount: 2 },
 ];
 
-const load = (taskType: string): Item[] =>
-  JSON.parse(readFileSync(path.join(__dirname, "english-bank", `${taskType}.json`), "utf8"));
+const load = (taskType: string): Item[] => JSON.parse(readFileSync(path.join(__dirname, "english-bank", `${taskType}.json`), "utf8"));
 
 async function main() {
   const assessment =
@@ -42,13 +42,17 @@ async function main() {
       update: {},
     });
     const existing = await db.assessmentQuestion.findMany({ where: { sectionId: section.id }, select: { prompt: true, stimulus: true } });
-    const key = (prompt: string, stimulus?: string | null) => `${stimulus ?? ""}\u0000${prompt}`;
-    const have = new Set(existing.map((q) => key(q.prompt, q.stimulus)));
-    const fresh = load(s.taskType).filter((q) => !have.has(key(q.prompt, q.stimulus)));
+    const have = new Set(existing.map((q) => assessmentQuestionKey(q.stimulus, q.prompt)));
+    const fresh = selectNewQuestions(load(s.taskType), have);
     // createMany keeps the file order in createdAt, which the app uses to keep questions that share a script together.
     for (let i = 0; i < fresh.length; i += 200) {
       await db.assessmentQuestion.createMany({
-        data: fresh.slice(i, i + 200).map((q) => ({ sectionId: section.id, prompt: q.prompt, stimulus: q.stimulus ?? null, referenceAnswer: q.referenceAnswer ?? null })),
+        data: fresh.slice(i, i + 200).map((q) => ({
+          sectionId: section.id,
+          prompt: q.prompt,
+          stimulus: q.stimulus ?? null,
+          referenceAnswer: q.referenceAnswer ?? null,
+        })),
       });
     }
     added += fresh.length;

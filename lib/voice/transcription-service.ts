@@ -1,10 +1,5 @@
 import "server-only";
-import {
-  TranscriptionProvider,
-  TranscriptionResult,
-  TranscriptionOptions,
-  TranscriptionSegment,
-} from "./voice-provider";
+import { TranscriptionProvider, TranscriptionResult, TranscriptionOptions, TranscriptionSegment } from "./voice-provider";
 import { AiServiceError } from "@/lib/ai/errors";
 
 export class OpenAIWhisperTranscriptionProvider {
@@ -16,14 +11,17 @@ export class OpenAIWhisperTranscriptionProvider {
     this.apiKey = apiKey;
   }
 
-  async transcribe(audioBuffer: Buffer, options?: {
-    language?: string;
-    model?: string;
-    prompt?: string;
-    temperature?: number;
-    responseFormat?: "json" | "text" | "srt" | "vtt";
-    timestampGranularities?: ("word" | "segment")[];
-  }): Promise<{
+  async transcribe(
+    audioBuffer: Buffer,
+    options?: {
+      language?: string;
+      model?: string;
+      prompt?: string;
+      temperature?: number;
+      responseFormat?: "json" | "text" | "srt" | "vtt";
+      timestampGranularities?: ("word" | "segment")[];
+    },
+  ): Promise<{
     text: string;
     confidence?: number;
     language?: string;
@@ -59,18 +57,17 @@ export class OpenAIWhisperTranscriptionProvider {
 
     const data = await response.json();
 
-    const segments: TranscriptionSegment[] = data.segments?.map((s: any) => ({
-      text: s.text,
-      startMs: Math.round(s.start * 1000),
-      endMs: Math.round(s.end * 1000),
-      confidence: s.avg_logprob ? Math.exp(s.avg_logprob) : undefined,
-    })) || [];
+    const segments: TranscriptionSegment[] =
+      data.segments?.map((s: any) => ({
+        text: s.text,
+        startMs: Math.round(s.start * 1000),
+        endMs: Math.round(s.end * 1000),
+        confidence: s.avg_logprob ? Math.exp(s.avg_logprob) : undefined,
+      })) || [];
 
     return {
       text: data.text,
-      confidence: segments.length > 0
-        ? segments.reduce((sum, s) => sum + (s.confidence || 0), 0) / segments.length
-        : undefined,
+      confidence: segments.length > 0 ? segments.reduce((sum, s) => sum + (s.confidence || 0), 0) / segments.length : undefined,
       language: data.language,
       segments,
       isFinal: true,
@@ -83,8 +80,30 @@ export class OpenAIWhisperTranscriptionProvider {
 
   getSupportedLanguages(): string[] {
     return [
-      "en", "es", "fr", "de", "it", "pt", "nl", "pl", "ru", "ja", "ko", "zh",
-      "ar", "hi", "tr", "sv", "da", "no", "fi", "cs", "hu", "ro", "sk", "uk"
+      "en",
+      "es",
+      "fr",
+      "de",
+      "it",
+      "pt",
+      "nl",
+      "pl",
+      "ru",
+      "ja",
+      "ko",
+      "zh",
+      "ar",
+      "hi",
+      "tr",
+      "sv",
+      "da",
+      "no",
+      "fi",
+      "cs",
+      "hu",
+      "ro",
+      "sk",
+      "uk",
     ];
   }
 
@@ -106,14 +125,17 @@ export class DeepgramTranscriptionProvider {
     this.apiKey = apiKey;
   }
 
-  async transcribe(audioBuffer: Buffer, options?: {
-    language?: string;
-    model?: string;
-    prompt?: string;
-    punctuate?: boolean;
-    diarize?: boolean;
-    smartFormat?: boolean;
-  }): Promise<{
+  async transcribe(
+    audioBuffer: Buffer,
+    options?: {
+      language?: string;
+      model?: string;
+      prompt?: string;
+      punctuate?: boolean;
+      diarize?: boolean;
+      smartFormat?: boolean;
+    },
+  ): Promise<{
     text: string;
     confidence?: number;
     language?: string;
@@ -129,7 +151,7 @@ export class DeepgramTranscriptionProvider {
         Authorization: `Token ${this.apiKey}`,
         "Content-Type": "audio/webm",
       },
-      body: audioBuffer as unknown as RequestInit['body'],
+      body: audioBuffer as unknown as RequestInit["body"],
     });
 
     if (!response.ok) {
@@ -141,12 +163,13 @@ export class DeepgramTranscriptionProvider {
     const channel = data.results?.channels?.[0];
     const alternatives = channel?.alternatives?.[0];
 
-    const segments: TranscriptionSegment[] = alternatives?.words?.map((w: any) => ({
-      text: w.word,
-      startMs: Math.round(w.start * 1000),
-      endMs: Math.round(w.end * 1000),
-      confidence: w.confidence,
-    })) || [];
+    const segments: TranscriptionSegment[] =
+      alternatives?.words?.map((w: any) => ({
+        text: w.word,
+        startMs: Math.round(w.start * 1000),
+        endMs: Math.round(w.end * 1000),
+        confidence: w.confidence,
+      })) || [];
 
     return {
       text: alternatives?.transcript || "",
@@ -183,12 +206,15 @@ export class AssemblyAITranscriptionProvider {
     this.apiKey = apiKey;
   }
 
-  async transcribe(audioBuffer: Buffer, options?: {
-    language?: string;
-    punctuate?: boolean;
-    formatText?: boolean;
-    speakerLabels?: boolean;
-  }): Promise<{
+  async transcribe(
+    audioBuffer: Buffer,
+    options?: {
+      language?: string;
+      punctuate?: boolean;
+      formatText?: boolean;
+      speakerLabels?: boolean;
+    },
+  ): Promise<{
     text: string;
     confidence?: number;
     language?: string;
@@ -202,7 +228,7 @@ export class AssemblyAITranscriptionProvider {
         Authorization: this.apiKey,
         "Content-Type": "application/octet-stream",
       },
-      body: audioBuffer as unknown as RequestInit['body'],
+      body: audioBuffer as unknown as RequestInit["body"],
     });
 
     if (!uploadResponse.ok) {
@@ -237,19 +263,20 @@ export class AssemblyAITranscriptionProvider {
     let completed = false;
     let attempts = 0;
     while (!completed && attempts < 60) {
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      await new Promise((resolve) => setTimeout(resolve, 2000));
       const statusResponse = await fetch(`${this.baseUrl}/transcript/${transcript.id}`, {
         headers: { Authorization: this.apiKey },
       });
       const statusData = await statusResponse.json();
       if (statusData.status === "completed") {
         completed = true;
-        const segments: TranscriptionSegment[] = statusData.words?.map((w: any) => ({
-          text: w.text,
-          startMs: w.start,
-          endMs: w.end,
-          confidence: w.confidence,
-        })) || [];
+        const segments: TranscriptionSegment[] =
+          statusData.words?.map((w: any) => ({
+            text: w.text,
+            startMs: w.start,
+            endMs: w.end,
+            confidence: w.confidence,
+          })) || [];
 
         return {
           text: statusData.text,
@@ -272,7 +299,32 @@ export class AssemblyAITranscriptionProvider {
   }
 
   getSupportedLanguages(): string[] {
-    return ["en", "es", "fr", "de", "it", "pt", "ja", "ko", "zh", "hi", "ar", "ru", "pl", "nl", "tr", "sv", "da", "no", "fi", "cs", "hu", "ro", "sk", "uk"];
+    return [
+      "en",
+      "es",
+      "fr",
+      "de",
+      "it",
+      "pt",
+      "ja",
+      "ko",
+      "zh",
+      "hi",
+      "ar",
+      "ru",
+      "pl",
+      "nl",
+      "tr",
+      "sv",
+      "da",
+      "no",
+      "fi",
+      "cs",
+      "hu",
+      "ro",
+      "sk",
+      "uk",
+    ];
   }
 
   getMaxFileSize(): number {
@@ -287,7 +339,10 @@ export class AssemblyAITranscriptionProvider {
 export class BrowserNativeTranscriptionProvider {
   name = "browser-native";
 
-  async transcribe(_audioBlob: Blob | Buffer, options?: { language?: string }): Promise<{
+  async transcribe(
+    _audioBlob: Blob | Buffer,
+    options?: { language?: string },
+  ): Promise<{
     text: string;
     isFinal: boolean;
   }> {
@@ -341,6 +396,11 @@ export class BrowserNativeTranscriptionProvider {
   getSupportedFormats(): string[] {
     return ["audio/webm", "audio/ogg", "audio/wav"];
   }
+}
+
+export function isBrowserNativeTranscriptionProvider(type: string): boolean {
+  const normalized = type.toLowerCase();
+  return normalized === "browser" || normalized === "browser-native";
 }
 
 export function createTranscriptionProvider(type: string, apiKey?: string) {

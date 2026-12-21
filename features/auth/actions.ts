@@ -21,7 +21,11 @@ async function clientIp(): Promise<string> {
 export async function signUpAction(_: FormState, fd: FormData): Promise<FormState> {
   const ip = await clientIp();
   const limit = rateLimit(`signup:${ip}`, 5, 15 * 60_000);
-  if (!limit.ok) return { formError: `Too many sign-up attempts from this address. Try again in ${Math.ceil(limit.retryAfterSec / 60)} minutes.`, values: {} };
+  if (!limit.ok)
+    return {
+      formError: `Too many sign-up attempts from this address. Try again in ${Math.ceil(limit.retryAfterSec / 60)} minutes.`,
+      values: {},
+    };
 
   const values = formValues(fd, ["name", "email"]);
   const parsed = signUpSchema.safeParse({
@@ -36,7 +40,6 @@ export async function signUpAction(_: FormState, fd: FormData): Promise<FormStat
   if (existing) return { errors: { email: "An account with this email already exists" }, values };
 
   const passwordHash = await hashPassword(parsed.data.password);
-  const devAdmin = process.env.ALLOW_DEV_ADMIN === "1" && !!process.env.DEV_ADMIN_EMAIL && process.env.DEV_ADMIN_EMAIL.trim().toLowerCase() === email;
 
   // Email verification requires an email provider (SMTP/SES/etc.); none is wired
   // up here, so accounts are marked verified and the shortcut is noted for launch.
@@ -46,7 +49,7 @@ export async function signUpAction(_: FormState, fd: FormData): Promise<FormStat
       name: parsed.data.name,
       passwordHash,
       emailVerified: new Date(),
-      platformRole: devAdmin ? "ADMIN" : "NONE",
+      platformRole: "NONE",
       profile: { create: { preferredLanguage: "en", skillsToImprove: [] } },
     },
   });
