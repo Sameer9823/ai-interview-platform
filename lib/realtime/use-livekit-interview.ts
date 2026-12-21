@@ -168,6 +168,10 @@ export function useLivekitInterview(options: { sessionId: string; userId?: strin
   const micMeterRef = useRef({ current: undefined as LevelMeter | undefined });
   const assistantMeterRef = useRef({ current: undefined as LevelMeter | undefined });
 
+  const nextSeqRef = useRef<number | null>(null);
+  const turnBufferRef = useRef<Array<{ seq: number; role: string; text: string; interrupted?: boolean }>>([]);
+  const pendingSavesRef = useRef<Array<Promise<void>>>([]);
+
   const applyMicGate = useCallback(() => {
     const track = micStreamRef.current?.getAudioTracks()[0];
     if (!track) return;
@@ -181,19 +185,60 @@ export function useLivekitInterview(options: { sessionId: string; userId?: strin
     roomRef.current?.localParticipant.setMicrophoneEnabled(!m);
   }, [applyMicGate]);
 
+  /** Save one final turn as soon as it arrives, in batches of at most 50. */
+  const saveTurns = useCallback(async (turns: Array<{ seq: number; role: string; text: string; interrupted?: boolean }>) => {
+    if (turns.length === 0) return;
+    for (let i = 0; i < turns.length; i += 50) {
+      const chunk = turns.slice(i, i + 50);
+      try {
+        const res = await fetch(`/api/realtime/interview/turns`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId, turns: chunk }),
+        });
+        if (!res.ok) throw new Error(`turns save failed with status ${res.status}`);
+      } catch (err) {
+        setError({ kind: "save_failed", message: "A turn could not be saved and may be lost.", retryable: true });
+        console.error("Failed to save turns:", err);
+      }
+    }
+  }, [sessionId]);
+
+  const recordFinalTurn = useCallback((role: string, text: string, interrupted?: boolean) => {
+    const seq = nextSeqRef.current != null ? nextSeqRef.current++ : turnBufferRef.current.length + 1;
+    turnBufferRef.current.push({ seq, role, text, interrupted: interrupted ?? false });
+    const batch = turnBufferRef.current.splice(0, turnBufferRef.current.length);
+    const p = saveTurns(batch);
+    pendingSavesRef.current.push(p);
+    const settle = () => { pendingSavesRef.current = pendingSavesRef.current.filter((x) => x !== p); };
+    p.then(settle, settle);
+  }, [saveTurns]);
+
   const finalizeAssistant = useCallback((interrupted: boolean) => {
     const id = streamingRef.current.assistant;
     streamingRef.current.assistant = undefined;
     if (!id) return;
-    setTranscript(p => p.map(e => e.id === id ? { ...e, status: interrupted ? "interrupted" : "final", interrupted: interrupted || undefined, text: e.text.trimEnd() } : e));
-  }, []);
+    let finalText = "";
+    setTranscript(p => {
+      const found = p.find(e => e.id === id);
+      finalText = found ? found.text.trimEnd() : "";
+      return p.map(e => e.id === id ? { ...e, status: interrupted ? "interrupted" : "final", interrupted: interrupted || undefined, text: finalText } : e);
+    });
+    if (finalText) recordFinalTurn("assistant", finalText, interrupted);
+  }, [recordFinalTurn]);
 
   const finalizeUser = useCallback(() => {
     const id = streamingRef.current.user;
     streamingRef.current.user = undefined;
     if (!id) return;
-    setTranscript(p => p.map(e => e.id === id ? { ...e, status: "final", text: e.text.trim() } : e));
-  }, []);
+    let finalText = "";
+    setTranscript(p => {
+      const found = p.find(e => e.id === id);
+      finalText = found ? found.text.trim() : "";
+      return p.map(e => e.id === id ? { ...e, status: "final", text: finalText, interrupted: e.interrupted } : e);
+    });
+    if (finalText) recordFinalTurn("user", finalText, false);
+  }, [recordFinalTurn]);
 
   const handleParticipantConnected = useCallback((participant: RemoteParticipant) => {
     if (participant.identity.startsWith("agent-") || participant.metadata) {
@@ -273,7 +318,10 @@ export function useLivekitInterview(options: { sessionId: string; userId?: strin
         const data = await res.json().catch(() => ({}));
         throw new Error(data?.error ? `${data.error}: ${data.message ?? ""}` : `Status ${res.status}`);
       }
-      const { url, token } = await res.json();
+      const payload = await res.json();
+      const url = payload.url;
+      const token = payload.token;
+      nextSeqRef.current = typeof payload.nextSeq === "number" ? payload.nextSeq : 1;
 
       const room = new Room({ adaptiveStream: true, dynacast: true });
       roomRef.current = room;
@@ -327,17 +375,19 @@ export function useLivekitInterview(options: { sessionId: string; userId?: strin
   const stop = useCallback(async () => {
     activeRef.current = false; setIsActive(false);
     cancelReconnect(); await releaseRoom(roomRef, handleParticipantConnected, handleTrackSubscribed, handleActiveSpeakersChanged, handleDataReceived, joinTimeoutRef); releaseAudio(micMeterRef, assistantMeterRef, micStreamRef, meterContextRef);
-    const finalTurns = transcript.filter((t) => t.status === "final" && t.text?.trim()).map((t, i) => ({ seq: i + 1, role: t.role, text: t.text.trim(), interrupted: t.interrupted ?? false }));
+    // Finish every pending turn save before submitting the interview.
+    await Promise.all(pendingSavesRef.current);
+    const finalTurns = transcript.filter((t) => t.status === "final" && t.text?.trim()).map((t, i) => ({ seq: (nextSeqRef.current ?? 1) + i, role: t.role, text: t.text.trim(), interrupted: t.interrupted ?? false }));
     if (finalTurns.length > 0) {
-      try { await fetch(`/api/realtime/interview/turns`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId, turns: finalTurns }) }); } catch {}
-      let retries = 3;
-      while (retries > 0) {
-        try { await fetch(`/api/realtime/interview/complete`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId }) }); break; } catch { retries--; await new Promise(r => setTimeout(r, 500)); }
-      }
+      await saveTurns(finalTurns);
+    }
+    let retries = 3;
+    while (retries > 0) {
+      try { await fetch(`/api/realtime/interview/complete`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId }) }); break; } catch { retries--; await new Promise(r => setTimeout(r, 500)); }
     }
     window.location.href = `/mock-interviews/${sessionId}/results`;
     setTranscript([]); streamingRef.current = {}; setError(null); setState("idle"); setAvatarTrack(null);
-  }, [sessionId, transcript, cancelReconnect, handleParticipantConnected, handleTrackSubscribed, handleActiveSpeakersChanged, handleDataReceived]);
+  }, [sessionId, transcript, cancelReconnect, handleParticipantConnected, handleTrackSubscribed, handleActiveSpeakersChanged, handleDataReceived, saveTurns]);
 
   useEffect(() => () => { activeRef.current = false; cancelReconnect(); const room = roomRef.current; roomRef.current = null; if (room) void room.disconnect().catch(() => {}); micMeterRef.current?.current?.dispose(); assistantMeterRef.current?.current?.dispose(); stopMediaStream(micStreamRef.current); micStreamRef.current = null; const context = meterContextRef.current; meterContextRef.current = null; if (context && context.state !== "closed" && context.close) void context.close().catch(() => {}); if (joinTimeoutRef.current) { clearTimeout(joinTimeoutRef.current); joinTimeoutRef.current = null; } }, [cancelReconnect]);
 

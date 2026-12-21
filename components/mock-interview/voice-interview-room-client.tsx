@@ -120,6 +120,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
   const [consentLoading, setConsentLoading] = useState(false);
   const [deadline, setDeadline] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(0);
+  const [dictating, setDictating] = useState(false);
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const recorderRef = useRef<any>(null);
@@ -129,6 +130,7 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
   const animationFrameRef = useRef<number | null>(null);
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const recordingRef = useRef(false);
+  const pendingSaveRef = useRef<Promise<void> | null>(null);
 
   const fetchSession = useCallback(async () => {
     try {
@@ -181,6 +183,8 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
       if (!force && !window.confirm("Submit this interview? You cannot change answers after submitting.")) return;
       setSubmitting(true);
       try {
+        // Finish any in-flight autosave before submitting so no edit is lost.
+        if (pendingSaveRef.current) await pendingSaveRef.current;
         const res = await fetch("/api/mock-interviews/complete", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -422,8 +426,9 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
 
     if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
     saveTimeoutRef.current = setTimeout(async () => {
+      let savePromise: Promise<void> | null = null;
       try {
-        await fetch("/api/mock-interviews/answer", {
+        savePromise = fetch("/api/mock-interviews/answer", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -433,9 +438,13 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
             answerCode: code,
             programmingLanguage: currentQuestion.questionType === "CODING" ? "javascript" : undefined,
           }),
-        });
+        }).then(() => {});
+        pendingSaveRef.current = savePromise;
+        await savePromise;
       } catch (e) {
         console.error("Failed to save answer:", e);
+      } finally {
+        if (pendingSaveRef.current === savePromise) pendingSaveRef.current = null;
       }
     }, 500);
   };
@@ -444,6 +453,37 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
     setAnswerText(text);
     saveAnswer(text);
   };
+
+  const startDictation = useCallback(() => {
+    if (!session?.questions[currentIndex]) return;
+    if (typeof window === "undefined" || (!("SpeechRecognition" in window) && !("webkitSpeechRecognition" in window))) {
+      setError("Speech recognition is not supported in this browser. Type your answer instead.");
+      return;
+    }
+    const SpeechRecognitionCtor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const recognition = new SpeechRecognitionCtor();
+    recognition.lang = session.voiceSession?.language || "en-US";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    setDictating(true);
+    recognition.onresult = (event: any) => {
+      let text = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (event.results[i].isFinal) text += event.results[i][0].transcript;
+      }
+      if (text.trim()) {
+        setAnswerText(text.trim());
+        saveAnswer(text.trim());
+      }
+      setDictating(false);
+    };
+    recognition.onerror = () => {
+      setDictating(false);
+      setError("Speech recognition failed. Type your answer instead.");
+    };
+    recognition.onend = () => setDictating(false);
+    recognition.start();
+  }, [session, currentIndex, saveAnswer]);
 
   const handleCodeChange = (code: string) => {
     setAnswerCode(code);
@@ -641,6 +681,11 @@ export function VoiceInterviewRoomClient({ sessionId }: VoiceInterviewRoomProps)
                   <Button variant="outline" small onClick={handleHint}>
                     Hint
                   </Button>
+                  {!voiceSupported && (
+                    <Button variant="outline" small onClick={startDictation} disabled={dictating}>
+                      {dictating ? "Listening…" : "Speak instead"}
+                    </Button>
+                  )}
                   <Button variant="outline" small onClick={handleSkip}>
                     Skip
                   </Button>

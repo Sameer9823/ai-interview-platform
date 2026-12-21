@@ -101,11 +101,8 @@ export async function checkUsageLimit(operation: OperationType): Promise<UsageCh
   }
 
   const { config } = readAiConfig();
-  if (!config.provider) {
-    // AI not configured - allow but track separately
-    return { allowed: true, remaining: 999, limit: 999, resetAt: getDayEnd() };
-  }
-
+  // Limits apply whether or not an AI provider is configured; the provider only
+  // gates whether AI calls are attempted, not whether usage is metered.
   const limit = getLimitForOperation(operation);
   const dayStart = getDayStart();
   const dayEnd = getDayEnd();

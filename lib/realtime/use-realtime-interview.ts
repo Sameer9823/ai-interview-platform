@@ -79,6 +79,10 @@ export function useRealtimeInterview(options: { sessionId: string; userId: strin
   const micMeterRef = useRef<{ current: LevelMeter | null | undefined }>({ current: undefined });
   const assistantMeterRef = useRef<{ current: LevelMeter | null | undefined }>({ current: undefined });
 
+  const nextSeqRef = useRef<number | null>(null);
+  const turnBufferRef = useRef<Array<{ seq: number; role: string; text: string; interrupted?: boolean }>>([]);
+  const pendingSavesRef = useRef<Array<Promise<void>>>([]);
+
   const applyMicGate = useCallback(() => {
     const track = micStreamRef.current?.getAudioTracks()[0];
     if (!track) return;
@@ -159,19 +163,60 @@ export function useRealtimeInterview(options: { sessionId: string; userId: strin
     };
   }, []);
 
+  /** Save one final turn as soon as it arrives, in batches of at most 50. */
+  const saveTurns = useCallback(async (turns: Array<{ seq: number; role: string; text: string; interrupted?: boolean }>) => {
+    if (turns.length === 0) return;
+    for (let i = 0; i < turns.length; i += 50) {
+      const chunk = turns.slice(i, i + 50);
+      try {
+        const res = await fetch(`/api/realtime/interview/turns`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId, turns: chunk }),
+        });
+        if (!res.ok) throw new Error(`turns save failed with status ${res.status}`);
+      } catch (err) {
+        setError({ kind: "save_failed", message: "A turn could not be saved and may be lost.", retryable: true });
+        console.error("Failed to save turns:", err);
+      }
+    }
+  }, [sessionId]);
+
+  const recordFinalTurn = useCallback((role: string, text: string, interrupted?: boolean) => {
+    const seq = nextSeqRef.current != null ? nextSeqRef.current++ : turnBufferRef.current.length + 1;
+    turnBufferRef.current.push({ seq, role, text, interrupted: interrupted ?? false });
+    const batch = turnBufferRef.current.splice(0, turnBufferRef.current.length);
+    const p = saveTurns(batch);
+    pendingSavesRef.current.push(p);
+    const settle = () => { pendingSavesRef.current = pendingSavesRef.current.filter((x) => x !== p); };
+    p.then(settle, settle);
+  }, [saveTurns]);
+
   const finalizeAssistant = useCallback((interrupted: boolean) => {
     const id = streamingRef.current.assistant;
     streamingRef.current.assistant = undefined;
     if (!id) return;
-    setTranscript(p => p.map(e => e.id === id ? { ...e, status: interrupted ? "interrupted" : "final", interrupted: interrupted || undefined, text: e.text.trimEnd() } : e));
-  }, []);
+    let finalText = "";
+    setTranscript(p => {
+      const found = p.find(e => e.id === id);
+      finalText = found ? found.text.trimEnd() : "";
+      return p.map(e => e.id === id ? { ...e, status: interrupted ? "interrupted" : "final", interrupted: interrupted || undefined, text: finalText } : e);
+    });
+    if (finalText) recordFinalTurn("assistant", finalText, interrupted);
+  }, [recordFinalTurn]);
 
   const finalizeUser = useCallback(() => {
     const id = streamingRef.current.user;
     streamingRef.current.user = undefined;
     if (!id) return;
-    setTranscript(p => p.map(e => e.id === id ? { ...e, status: "final", text: e.text.trim() } : e));
-  }, []);
+    let finalText = "";
+    setTranscript(p => {
+      const found = p.find(e => e.id === id);
+      finalText = found ? found.text.trim() : "";
+      return p.map(e => e.id === id ? { ...e, status: "final", text: finalText, interrupted: e.interrupted } : e);
+    });
+    if (finalText) recordFinalTurn("user", finalText, false);
+  }, [recordFinalTurn]);
 
   const handleEvent = useCallback((event: VoiceAgentEvent) => {
     switch (event.type) {
@@ -258,6 +303,7 @@ export function useRealtimeInterview(options: { sessionId: string; userId: strin
         throw new Error(data?.error ? `${data.error}: ${data.message ?? ""}` : `Status ${res.status}`);
       }
       sessionInfo = await res.json();
+      nextSeqRef.current = typeof sessionInfo.nextSeq === "number" ? sessionInfo.nextSeq : 1;
     } catch (err) { releaseAudio(); setError(classifyError(err)); setState("error"); return; }
 
     const model = REALTIME_MODELS.includes(sessionInfo.model) ? sessionInfo.model : DEFAULT_REALTIME_MODEL;
@@ -307,14 +353,16 @@ export function useRealtimeInterview(options: { sessionId: string; userId: strin
   const stop = useCallback(async () => {
     activeRef.current = false; assistantSpeakingRef.current = false; setIsActive(false);
     cancelReconnect(); await releaseSession(); releaseAudio();
-    const finalTurns = transcript.filter(t => t.status === "final" && t.text.trim()).map((t, i) => ({ seq: i + 1, role: t.role, text: t.text.trim(), interrupted: t.interrupted }));
+    // Finish every pending turn save before submitting the interview.
+    await Promise.all(pendingSavesRef.current);
+    const finalTurns = transcript.filter(t => t.status === "final" && t.text.trim()).map((t, i) => ({ seq: (nextSeqRef.current ?? 1) + i, role: t.role, text: t.text.trim(), interrupted: t.interrupted }));
     if (finalTurns.length > 0) {
-      try { await fetch(`/api/realtime/interview/turns`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId, turns: finalTurns }) }); } catch {}
-      try { await fetch(`/api/realtime/interview/complete`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId }) }); } catch {}
+      await saveTurns(finalTurns);
     }
+    try { await fetch(`/api/realtime/interview/complete`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId }) }); } catch {}
     window.location.href = `/mock-interviews/${sessionId}/results`;
     setTranscript([]); streamingRef.current = {}; setError(null); setState("idle");
-  }, [sessionId, transcript, cancelReconnect, releaseAudio, releaseSession]);
+  }, [sessionId, transcript, cancelReconnect, releaseAudio, releaseSession, saveTurns]);
 
   useEffect(() => () => { activeRef.current = false; cancelReconnect(); const s = sessionRef.current; sessionRef.current = null; if (s) void s.close().catch(() => {}); micMeterRef.current?.current?.dispose(); assistantMeterRef.current?.current?.dispose(); stopMediaStream(micStreamRef.current); micStreamRef.current = null; const el = audioElRef.current; if (el) { el.pause(); el.srcObject = null; } audioElRef.current = null; const context = meterContextRef.current; if (context && context.state !== "closed") void context.close().catch(() => {}); }, [cancelReconnect]);
 

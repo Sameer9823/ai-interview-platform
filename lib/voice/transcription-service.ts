@@ -287,48 +287,39 @@ export class AssemblyAITranscriptionProvider {
 export class BrowserNativeTranscriptionProvider {
   name = "browser-native";
 
-  async transcribe(audioBlob: Blob | Buffer, options?: { language?: string }): Promise<{
+  async transcribe(_audioBlob: Blob | Buffer, options?: { language?: string }): Promise<{
     text: string;
     isFinal: boolean;
   }> {
-    if (typeof window === "undefined" || !("SpeechRecognition" in window) && !("webkitSpeechRecognition" in window)) {
-      throw new AiServiceError("NOT_CONFIGURED", "Browser native speech recognition not available");
+    if (typeof window === "undefined" || (!("SpeechRecognition" in window) && !("webkitSpeechRecognition" in window))) {
+      throw new AiServiceError("PROVIDER_ERROR", "Browser native speech recognition is not available in this browser");
     }
 
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     const recognition = new SpeechRecognition();
 
     recognition.lang = options?.language || "en-US";
-    recognition.continuous = true;
-    recognition.interimResults = true;
+    recognition.continuous = false;
+    recognition.interimResults = false;
 
     return new Promise((resolve, reject) => {
-      let finalTranscript = "";
-
       recognition.onresult = (event: any) => {
-        let interimTranscript = "";
+        let finalTranscript = "";
         for (let i = event.resultIndex; i < event.results.length; i++) {
-          const transcript = event.results[i][0].transcript;
-          if (event.results[i].isFinal) {
-            finalTranscript += transcript;
-          } else {
-            interimTranscript += transcript;
-          }
+          if (event.results[i].isFinal) finalTranscript += event.results[i][0].transcript;
+        }
+        if (finalTranscript) {
+          recognition.stop();
+          resolve({ text: finalTranscript, isFinal: true });
         }
       };
-
       recognition.onerror = (event: any) => {
-        reject(new Error(`Speech recognition error: ${event.error}`));
+        reject(new AiServiceError("PROVIDER_ERROR", `Speech recognition error: ${event.error}`));
       };
-
       recognition.onend = () => {
-        resolve({ text: finalTranscript, isFinal: true });
+        resolve({ text: "", isFinal: true });
       };
-
-      // Note: This is a simplified version. Real implementation would need
-      // to handle audio input from MediaRecorder or similar.
-      // For now, this is a placeholder for the browser-native API structure.
-      reject(new AiServiceError("NOT_CONFIGURED", "Browser native transcription requires MediaRecorder integration"));
+      recognition.start();
     });
   }
 

@@ -38,6 +38,7 @@ export function authorizeRoute(pathname: string, user: SessionUser | null): Rout
   if (isAuthPage || under(pathname, "/onboarding")) return deny(dashboardFor(stage));
 
   const group = groupOf(stage);
+  if (under(pathname, "/admin")) return user.platformRole === "ADMIN" ? allow : deny(dashboardFor(stage));
   if (under(pathname, "/student")) return group === "student" ? allow : deny(dashboardFor(stage));
   if (under(pathname, "/professional")) return group === "professional" ? allow : deny(dashboardFor(stage));
   if (SHARED_PRIVATE.some((p) => under(pathname, p))) return allow;

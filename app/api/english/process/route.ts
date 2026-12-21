@@ -1,26 +1,30 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db/client";
+import { constantTimeEqual } from "@/lib/utils/constant-time";
 import { fluency, windows, wordErrorRate } from "@/lib/english/metrics";
 import { assessPronunciation, transcribe } from "@/lib/english/speech";
-import { getRecording } from "@/lib/english/storage";
+import { getRecording, deleteRecording } from "@/lib/english/storage";
 import { rate } from "@/lib/english/rate";
 import { logUsage, price } from "@/lib/english/usage";
 import { buildReport, RUBRIC_VERSION, scoreTask, type Measured } from "@/lib/english/scoring";
 
 export const maxDuration = 300;
 const MAX_TRIES = 3;
+const MAX_JOBS_PER_RUN = 20;
 
 /** Worker: call every minute with `Authorization: Bearer $CRON_SECRET`. The response table is the job queue. */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
-  if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) return new NextResponse(null, { status: 401 });
+  const auth = req.headers.get("authorization") ?? "";
+  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+  if (!secret || token.length === 0 || !constantTimeEqual(token, secret)) return new NextResponse(null, { status: 401 });
 
   const free = { evaluatedAt: null, tries: { lt: MAX_TRIES }, OR: [{ lockedUntil: null }, { lockedUntil: { lt: new Date() } }] };
   const jobs = await db.assessmentResponse.findMany({
     where: { ...free, attempt: { status: { in: ["SUBMITTED", "EVALUATING"] } } },
     include: { question: { include: { section: true } }, attempt: { select: { userId: true, accent: true } } },
     orderBy: { submittedAt: "asc" },
-    take: 3,
+    take: MAX_JOBS_PER_RUN,
   });
 
   let processed = 0;
@@ -90,6 +94,32 @@ export async function GET(req: Request) {
     }
   }
   await finalize();
+
+  // Responses that have exhausted their retries are excluded by the claim
+  // filter above, so they would stay EVALUATING forever. Mark those attempts
+  // failed when nothing left can be retried.
+  const stuck = await db.assessmentAttempt.findMany({
+    where: { status: "EVALUATING" },
+    include: { responses: true },
+    take: 50,
+  });
+  for (const attempt of stuck) {
+    const pending = attempt.responses.filter((r) => r.evaluatedAt == null);
+    if (pending.length > 0 && pending.every((r) => (r.tries ?? 0) >= MAX_TRIES)) {
+      await db.assessmentAttempt.update({ where: { id: attempt.id }, data: { status: "FAILED" } });
+    }
+  }
+
+  // Delete recordings whose retention date has passed
+  const expired = await db.assessmentResponse.findMany({
+    where: { audioDeleteAt: { lt: new Date() }, audioKey: { not: null } },
+    select: { id: true, audioKey: true },
+  });
+  for (const r of expired) {
+    if (r.audioKey) await deleteRecording(r.audioKey).catch(() => {});
+    await db.assessmentResponse.delete({ where: { id: r.id } });
+  }
+
   return NextResponse.json({ processed });
 }
 

@@ -59,6 +59,8 @@ export async function generateMockInterviewReport(
   interviewStyleFinal: string,
   skillBreakdown: any
 ): Promise<any> {
+  const reportLimit = await checkUsageLimit("mock_interview_report");
+  if (!reportLimit.allowed) throw new AiServiceError("RATE_LIMITED", reportLimit.reason || "Daily limit reached");
   const questionsDetailText = questionsDetail.map((q, i) => 
     `${i + 1}. [${q.turnType}] ${q.questionText}\nType: ${q.questionType}, Difficulty: ${q.difficulty}\nAnswer: ${q.answerText || "[Skipped]"}\nScore: ${q.evaluation?.overallScore ?? "N/A"}\nStrengths: ${q.evaluation?.strengths?.join(", ") || "N/A"}\nImprovements: ${q.evaluation?.improvements?.join(", ") || "N/A"}`
   ).join("\n\n");

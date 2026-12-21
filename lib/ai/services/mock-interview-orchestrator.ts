@@ -54,7 +54,8 @@ export interface CreateMockInterviewInput {
 }
 
 export async function createMockInterview(input: CreateMockInterviewInput) {
-  await checkUsageLimit("mock_interview_create");
+  const createLimit = await checkUsageLimit("mock_interview_create");
+  if (!createLimit.allowed) throw new Error(createLimit.reason || "Daily limit reached");
 
   const plan = await generateMockInterviewPlan({
     userId: input.userId,
@@ -248,17 +249,17 @@ export async function submitMockInterviewAnswer(
     throw new Error("Session expired");
   }
 
-  // Check for duplicate submission by idempotency key
+  // Check for duplicate submission by idempotency key, scoped to this user and session
   if (idempotencyKey) {
-    const existing = await prisma.mockInterviewAnswer.findUnique({
-      where: { idempotencyKey },
+    const existing = await prisma.mockInterviewAnswer.findFirst({
+      where: { idempotencyKey, sessionId, userId },
     });
     if (existing) return existing;
   }
 
   // Check if question is the current one (in sequence)
   const answeredCount = await prisma.mockInterviewAnswer.count({
-    where: { sessionId, status: "SUBMITTED" },
+    where: { sessionId, status: { in: ["SUBMITTED", "SKIPPED"] } },
   });
 
   const isCurrentQuestion = question.sequenceNumber === answeredCount + 1;
@@ -266,12 +267,11 @@ export async function submitMockInterviewAnswer(
     throw new Error("Cannot skip ahead. Answer questions in sequence.");
   }
 
-  // Reject a second answer for the same question: return the existing one.
+  // Re-save the answer while the interview is still in progress (edited transcripts included)
   const existingForQuestion = await prisma.mockInterviewAnswer.findFirst({
     where: { sessionId, questionId },
   });
   if (existingForQuestion) {
-    if (existingForQuestion.status === "SUBMITTED") return existingForQuestion;
     return prisma.mockInterviewAnswer.update({
       where: { id: existingForQuestion.id },
       data: {
@@ -348,7 +348,7 @@ export async function skipQuestion(sessionId: string, userId: string, questionId
 
   // Check if it's the current question
   const answeredCount = await prisma.mockInterviewAnswer.count({
-    where: { sessionId, status: "SUBMITTED" },
+    where: { sessionId, status: { in: ["SUBMITTED", "SKIPPED"] } },
   });
 
   const isCurrentQuestion = question.sequenceNumber === answeredCount + 1;
@@ -393,20 +393,32 @@ export async function completeMockInterview(sessionId: string, userId: string) {
   if (!session) throw new Error("Session not found");
   if (session.status !== "IN_PROGRESS") throw new Error("Session not in progress");
 
-  // Evaluate all unanswered answers
-  const unevaluatedAnswers = session.answers.filter(a => 
-    a.status === "SUBMITTED" && 
-    !session.evaluations.some(e => e.answerId === a.id)
-  );
+  // Claim the session atomically so completion cannot run twice.
+  const claimed = await prisma.mockInterviewSession.update({
+    where: { id: sessionId, status: "IN_PROGRESS" },
+    data: { status: "COMPLETED" },
+  });
+  if (!claimed) throw new Error("Interview already completed");
 
-  for (const answer of unevaluatedAnswers) {
-    const question = session.questions.find(q => q.id === answer.questionId);
-    if (!question) continue;
+  let released = false;
+  try {
+    // Evaluate all unanswered answers
+    const unevaluatedAnswers = session.answers.filter(a =>
+      a.status === "SUBMITTED" &&
+      !session.evaluations.some(e => e.answerId === a.id)
+    );
 
-    try {
+    // Evaluations created during this run, keyed by answer id, so the report
+    // sees the scores just calculated (not only the ones loaded up front).
+    const evaluationsByAnswer = new Map(session.evaluations.map((e) => [e.answerId, e]));
+
+    for (const answer of unevaluatedAnswers) {
+      const question = session.questions.find(q => q.id === answer.questionId);
+      if (!question) continue;
+
       let evaluation: any;
       if (question.questionType === "CODING") {
-         evaluation = await evaluateCodingAnswer(
+        evaluation = await evaluateCodingAnswer(
           question as any,
           answer.answerCode || answer.answerText || "",
           answer.programmingLanguage || "javascript",
@@ -425,7 +437,7 @@ export async function completeMockInterview(sessionId: string, userId: string) {
         );
       }
 
-      await prisma.mockInterviewEvaluation.create({
+      const created = await prisma.mockInterviewEvaluation.create({
         data: {
           sessionId,
           questionId: question.id,
@@ -441,114 +453,96 @@ export async function completeMockInterview(sessionId: string, userId: string) {
           evaluationStatus: evaluation.evaluationStatus,
         },
       });
+      evaluationsByAnswer.set(answer.id, created);
+    }
+
+    // Generate report using the fresh evaluations above
+    const questionsDetail = session.questions.map((q) => {
+      const answer = session.answers.find((a) => a.questionId === q.id);
+      const evaluation = answer ? evaluationsByAnswer.get(answer.id) : undefined;
+      return {
+        ...q,
+        answerText: answer?.answerText,
+        answerCode: answer?.answerCode,
+        programmingLanguage: answer?.programmingLanguage,
+        evaluation: evaluation ? {
+          overallScore: evaluation.overallScore,
+          dimensionScores: evaluation.dimensionScores,
+          strengths: evaluation.strengths,
+          improvements: evaluation.improvements,
+          missingConcepts: evaluation.missingConcepts,
+        } : null,
+      };
+    });
+
+    let report: any;
+    try {
+      report = await generateMockInterviewReport(
+        session.id,
+        session.mode,
+        session.targetRole || "",
+        session.difficulty,
+        session.interviewStyle,
+        session.durationMinutes,
+        session.startedAt && session.completedAt
+          ? Math.round((new Date(session.completedAt).getTime() - new Date(session.startedAt).getTime()) / 60000)
+          : session.durationMinutes,
+        session.questions.length,
+        session.answers.filter((a) => a.status === "SUBMITTED").length,
+        session.answers.filter((a) => a.status === "SKIPPED").length,
+        session.questions.filter((q) => q.turnType === "FOLLOW_UP").length,
+        questionsDetail,
+        session.targetRole || "",
+        session.careerLevel || undefined,
+        session.interviewStyle,
+        {} // skillBreakdown - would need to compute from evaluations
+      );
     } catch (e) {
-      console.error(`Failed to evaluate answer ${answer.id}:`, e);
-      // Create a placeholder evaluation
-      await prisma.mockInterviewEvaluation.create({
-        data: {
-          sessionId,
-          questionId: question.id,
-          answerId: answer.id,
-          rubricVersion: "1.0",
-          dimensionScores: [],
-          overallScore: null,
-          strengths: [],
-          improvements: ["Evaluation failed - requires manual review"],
-          missingConcepts: [],
-          evidence: ["Evaluation error"],
-          confidenceStatus: "LOW",
-          evaluationStatus: "FAILED",
-        },
+      console.error("Failed to generate AI report, using deterministic:", e);
+      report = buildDeterministicReport(session.id, session.userId, questionsDetail, session.mode, session.targetRole || "");
+    }
+
+    await prisma.mockInterviewReport.create({
+      data: {
+        sessionId,
+        userId,
+        reportVersion: 1,
+        overallScore: report.overallScore,
+        skillBreakdown: report.skillBreakdown,
+        summary: report.summary,
+        recommendations: report.recommendations,
+        evaluationCoverage: report.evaluationCoverage,
+        limitations: report.limitations,
+      },
+    });
+
+    const completed = await prisma.mockInterviewSession.update({
+      where: { id: sessionId },
+      data: {
+        status: "COMPLETED",
+        completedAt: new Date(),
+      },
+    });
+
+    await recordUsage({
+      operation: "mock_interview_complete",
+      model: "unknown",
+      inputTokens: 0,
+      outputTokens: 0,
+    });
+
+    return { session: completed, report };
+  } catch (e) {
+    // Release the claim so the user can retry
+    if (!released) {
+      released = true;
+      await prisma.mockInterviewSession.update({
+        where: { id: sessionId },
+        data: { status: "IN_PROGRESS" },
       });
     }
+    throw e;
   }
-
-  // Generate report
-  const questionsDetail = session.questions.map(q => {
-    const answer = session.answers.find(a => a.questionId === q.id);
-    const evaluation = session.evaluations.find(e => e.questionId === q.id);
-    return {
-      ...q,
-      answerText: answer?.answerText,
-      answerCode: answer?.answerCode,
-      programmingLanguage: answer?.programmingLanguage,
-      evaluation: evaluation ? {
-        overallScore: evaluation.overallScore,
-        dimensionScores: evaluation.dimensionScores,
-        strengths: evaluation.strengths,
-        improvements: evaluation.improvements,
-        missingConcepts: evaluation.missingConcepts,
-      } : null,
-    };
-  });
-
-  let report: any;
-  try {
-    report = await generateMockInterviewReport(
-      session.id,
-      session.mode,
-      session.targetRole || "",
-      session.difficulty,
-      session.interviewStyle,
-      session.durationMinutes,
-      session.startedAt && session.completedAt 
-        ? Math.round((new Date(session.completedAt).getTime() - new Date(session.startedAt).getTime()) / 60000)
-        : session.durationMinutes,
-      session.questions.length,
-      session.answers.filter(a => a.status === "SUBMITTED").length,
-      session.answers.filter(a => a.status === "SKIPPED").length,
-      session.questions.filter(q => q.turnType === "FOLLOW_UP").length,
-      questionsDetail,
-      session.targetRole || "",
-      session.careerLevel || undefined,
-      session.interviewStyle,
-      {} // skillBreakdown - would need to compute from evaluations
-    );
-  } catch (e) {
-    console.error("Failed to generate AI report, using deterministic:", e);
-    report = buildDeterministicReport(session.id, session.userId, session.questions.map(q => ({
-      ...q,
-      answerText: session.answers.find(a => a.questionId === q.id)?.answerText,
-      evaluation: session.evaluations.find(e => e.questionId === q.id) ? {
-        overallScore: session.evaluations.find(e => e.questionId === q.id)!.overallScore,
-        dimensionScores: session.evaluations.find(e => e.questionId === q.id)!.dimensionScores,
-        strengths: session.evaluations.find(e => e.questionId === q.id)!.strengths,
-        improvements: session.evaluations.find(e => e.questionId === q.id)!.improvements,
-        missingConcepts: session.evaluations.find(e => e.questionId === q.id)!.missingConcepts,
-      } : null,
-    })), session.mode, session.targetRole || "");
-  }
-
-  await prisma.mockInterviewReport.create({
-    data: {
-      sessionId,
-      userId,
-      reportVersion: 1,
-      overallScore: report.overallScore,
-      skillBreakdown: report.skillBreakdown,
-      summary: report.summary,
-      recommendations: report.recommendations,
-      evaluationCoverage: report.evaluationCoverage,
-      limitations: report.limitations,
-    },
-  });
-
-  const completed = await prisma.mockInterviewSession.update({
-    where: { id: sessionId },
-    data: {
-      status: "COMPLETED",
-      completedAt: new Date(),
-    },
-  });
-
-  await recordUsage({
-    operation: "mock_interview_complete",
-    model: "unknown",
-    inputTokens: 0,
-    outputTokens: 0,
-  });
-
-  return { session: completed, report };
 }
 
 export interface HistoryFilters {

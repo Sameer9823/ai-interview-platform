@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrent } from "@/lib/auth/session";
 import { db } from "@/lib/db/client";
+import { hashIp } from "@/lib/utils/constant-time";
 
 export async function GET(req: Request) {
   const { session, record } = await getCurrent();
@@ -32,7 +33,7 @@ export async function POST(req: Request) {
       sessionId,
       version,
       accepted: true,
-      ipHash: req.headers.get("x-forwarded-for") ?? undefined,
+      ipHash: hashIp(req.headers.get("x-forwarded-for") ?? "unknown"),
       userAgent: req.headers.get("user-agent") ?? undefined,
     },
   });

@@ -53,11 +53,11 @@ export async function POST(req: Request) {
   });
 
   if (!mockSession) return NextResponse.json({ error: "not_found", message: "Session not found" }, { status: 404 });
-  if (mockSession.status !== "IN_PROGRESS" && mockSession.status !== "COMPLETED") {
+  if (mockSession.status !== "IN_PROGRESS") {
     return NextResponse.json({ error: "invalid_state", message: "Session not in progress" }, { status: 409 });
   }
 
-  // Rate limit
+  // Rate limit before claiming so failed validation doesn't leave the session COMPLETED.
   const limit = await checkUsageLimit("mock_interview_answer");
   if (!limit.allowed) return NextResponse.json({ error: "rate_limited", message: limit.reason }, { status: 429 });
 
@@ -102,9 +102,19 @@ Rules:
     return NextResponse.json({ error: "empty_transcript", message: "No valid exchanges found" }, { status: 422 });
   }
 
-  // Idempotent: check existing questions/answers for this session
-  const existingQs = mockSession.questions;
-  const existingAs = mockSession.answers;
+  // Claim the session atomically before any DB writes so completion cannot run twice.
+  const claimed = await db.mockInterviewSession.update({
+    where: { id: sessionId, status: "IN_PROGRESS" },
+    data: { status: "COMPLETED" },
+  });
+  if (!claimed) {
+    return NextResponse.json({ error: "invalid_state", message: "Interview already completed" }, { status: 409 });
+  }
+
+  try {
+    // Idempotent: check existing questions/answers for this session
+    const existingQs = mockSession.questions;
+    const existingAs = mockSession.answers;
 
   // Create questions and answers
   for (const ex of exchanges) {
@@ -149,4 +159,12 @@ Rules:
   await recordUsage({ operation: "mock_interview_complete", model: "realtime", inputTokens: 0, outputTokens: 0 });
 
   return NextResponse.json({ success: true, exchanges: exchanges.length });
+  } catch (e) {
+    // Release claim back to IN_PROGRESS on failure
+    await db.mockInterviewSession.update({
+      where: { id: sessionId },
+      data: { status: "IN_PROGRESS" },
+    }).catch(() => {});
+    throw e;
+  }
 }

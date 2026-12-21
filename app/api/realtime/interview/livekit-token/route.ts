@@ -44,5 +44,5 @@ export async function POST(req: Request) {
   at.metadata = JSON.stringify({ sessionId: mockSession.id });
 
   const token = await at.toJwt();
-  return NextResponse.json({ url, token });
+  return NextResponse.json({ url, token, nextSeq: mockSession.realtimeTurns.length + 1 });
 }

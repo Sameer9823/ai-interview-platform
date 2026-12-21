@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth/guard";
 import { ProfileForm } from "@/features/profile/profile-forms";
 import { getLimitsConfig, getUserUsageStats } from "@/lib/ai/services/usage-manager";
-import { signOutAction } from "@/features/auth/actions";
+import { signOutAction, deleteAccountAction } from "@/features/auth/actions";
 import { Icon } from "@/components/ui/icons";
+import type { FormState } from "@/lib/utils/form";
 
 export const metadata: Metadata = { title: "Profile and settings" };
 
@@ -63,6 +64,17 @@ export default async function Page() {
               <button className="btn o" type="submit">
                 <Icon name="sign-out" size={20} />
                 Sign out
+              </button>
+            </form>
+            <form
+              action={async (fd: FormData) => {
+                await deleteAccountAction(null as unknown as FormState, fd);
+              }}
+              onSubmit={() => window.confirm("This marks your account for deletion and removes your stored recordings. Continue?")}
+            >
+              <input type="hidden" name="confirm" value="DELETE" />
+              <button className="btn danger" type="submit" style={{ marginTop: 8 }}>
+                Delete account
               </button>
             </form>
           </section>

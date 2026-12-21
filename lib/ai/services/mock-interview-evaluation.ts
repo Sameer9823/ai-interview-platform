@@ -54,7 +54,8 @@ export async function evaluateMockInterviewAnswer(
     interviewStyle: string;
   }
 ): Promise<MockInterviewEvaluation> {
-  await checkUsageLimit("mock_interview_evaluation");
+  const evalLimit = await checkUsageLimit("mock_interview_evaluation");
+  if (!evalLimit.allowed) throw new Error(evalLimit.reason || "Daily limit reached");
 
   const rubricText = question.evaluationRubric
     .map((c, i) => `${i + 1}. ${c.name} (${Math.round(c.weight * 100)}%): ${c.description}`)
@@ -119,21 +120,21 @@ function deterministicEvaluation(
   const rubric = question.evaluationRubric;
   const dimensionScores = rubric.map(c => ({
     name: c.name,
-    score: 50, // Neutral default
+    score: null,
     weight: c.weight,
-    evidence: "Deterministic evaluation not fully implemented for this type",
+    evidence: "AI provider unavailable; evaluation could not be completed",
   }));
 
   return {
     rubricVersion: "1.0",
     dimensionScores,
-    overallScore: 50,
+    overallScore: null,
     strengths: ["Answer submitted"],
-    improvements: ["Detailed evaluation requires AI provider"],
+    improvements: ["Detailed evaluation requires an AI provider"],
     missingConcepts: [],
-    evidence: ["Deterministic fallback used"],
+    evidence: ["AI evaluation failed"],
     confidenceStatus: "LOW",
-    evaluationStatus: "COMPLETED",
+    evaluationStatus: "FAILED",
   };
 }
 

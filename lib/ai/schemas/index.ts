@@ -84,11 +84,11 @@ export const mockInterviewEvaluationSchema = z.object({
   rubricVersion: z.string(),
   dimensionScores: z.array(z.object({
     name: z.string(),
-    score: z.number().int().min(0).max(100),
+    score: z.number().int().min(0).max(100).nullish(),
     weight: z.number().min(0).max(1),
     evidence: z.string().optional(),
   })).min(1).max(15),
-  overallScore: z.number().int().min(0).max(100).optional(),
+  overallScore: z.number().int().min(0).max(100).nullish(),
   strengths: z.array(z.string()).default([]),
   improvements: z.array(z.string()).default([]),
   missingConcepts: z.array(z.string()).default([]),

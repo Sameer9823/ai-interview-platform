@@ -22,6 +22,7 @@ const questionFind = db.mockInterviewQuestion.findFirst as unknown as ReturnType
 const answerFindFirst = db.mockInterviewAnswer.findFirst as unknown as ReturnType<typeof vi.fn>;
 const answerCount = db.mockInterviewAnswer.count as unknown as ReturnType<typeof vi.fn>;
 const answerCreate = db.mockInterviewAnswer.create as unknown as ReturnType<typeof vi.fn>;
+const answerUpdate = db.mockInterviewAnswer.update as unknown as ReturnType<typeof vi.fn>;
 
 describe("submitMockInterviewAnswer guards", () => {
   beforeEach(() => {
@@ -30,6 +31,7 @@ describe("submitMockInterviewAnswer guards", () => {
     answerFindFirst.mockReset();
     answerCount.mockReset();
     answerCreate.mockReset();
+    answerUpdate.mockReset();
     answerCount.mockResolvedValue(0);
     questionFind.mockResolvedValue({ id: "q1", sequenceNumber: 1 });
   });
@@ -44,6 +46,7 @@ describe("submitMockInterviewAnswer guards", () => {
     sessionFind.mockResolvedValue({ id: "s1", status: "IN_PROGRESS", expiresAt: null, questions: [] });
     const existing = { id: "a1", status: "SUBMITTED" };
     answerFindFirst.mockResolvedValue(existing);
+    answerUpdate.mockResolvedValue(existing);
     const result = await submitMockInterviewAnswer("s1", "user1", "q1", "hi");
     expect(result).toBe(existing);
     expect(answerCreate).not.toHaveBeenCalled();

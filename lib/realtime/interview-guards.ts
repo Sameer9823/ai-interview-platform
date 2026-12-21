@@ -42,8 +42,7 @@ export async function validateRealtimeSessionAccess(sessionId: string, userId: s
   if (!consent) return { session: null as any, error: { code: "consent_required", message: "Voice consent required before recording", status: 403 } };
 
   if (session.expiresAt && session.expiresAt.getTime() < Date.now()) {
-    session.expiresAt = new Date(Date.now() + (session.durationMinutes || 30) * 60 * 1000 + 5 * 60 * 1000);
-    await db.mockInterviewSession.update({ where: { id: session.id }, data: { expiresAt: session.expiresAt } });
+    return { session: null as any, error: { code: "session_expired", message: "This interview session has expired. Start a new interview.", status: 410 } };
   }
 
   return { session };

@@ -1,6 +1,6 @@
 import "server-only";
 import { AwsClient } from "aws4fetch";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import path from "node:path";
 
 // Development only: with no R2 settings, recordings go to .local-recordings (git-ignored).
@@ -26,3 +26,11 @@ export const putRecording = async (key: string, body: ArrayBuffer, contentType: 
 
 export const getRecording = async (key: string) =>
   local() ? new Uint8Array(await readFile(localPath(key))).buffer : (await request(key)).arrayBuffer();
+
+export const deleteRecording = async (key: string) => {
+  if (local()) {
+    try { await rm(localPath(key), { recursive: true, force: true }); } catch {}
+    return;
+  }
+  await request(key, { method: "DELETE" });
+};
