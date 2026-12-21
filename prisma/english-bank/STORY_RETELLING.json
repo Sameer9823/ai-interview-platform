@@ -1,0 +1,238 @@
+[
+ {
+  "stimulus": "Maria went to the station to catch a train to her sister's home. She got on the first train she saw, but after twenty minutes she realized it was going to the wrong city. She got off at the next stop, asked a guard for help, and took a train back. She arrived two hours late, but her sister was still waiting with dinner.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A baker named Tom noticed that his shop was quiet on rainy days. He decided to give a free umbrella to every customer who bought bread. Soon people began visiting even when it rained, and by the end of the month his sales were higher than ever.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Ahmed lost his wallet on the way to work. He retraced his steps and asked at a nearby cafe, where a waiter had found it. Ahmed thanked him and left a large tip before running to catch the next bus.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Lena planned a surprise party for her friend. She hid the decorations at a neighbor's house and invited everyone by message. When her friend arrived, the whole room shouted, and she was so surprised that she dropped her bag.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Carlos bought a used bicycle for fifty dollars. The next morning, the front tire was flat. He took it to a repair shop, where the mechanic fixed it for free because Carlos was his first customer of the day. Carlos rode to work happily.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A woman named Priya was late for an important interview. Her taxi was stuck in traffic, so she got out and ran the last ten minutes. She arrived with five minutes to spare, tired but calm, and the interviewer offered her a glass of water before they began.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Two brothers found a small puppy outside their school. They carried it home and asked their parents if they could keep it. Their mother said they must first look for the owner. The next day they put up signs, and a girl came to collect her puppy, which was named Max.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Mr. Lee wanted to grow tomatoes on his balcony. He bought seeds and soil, and watered the plants every morning. After two months, the plants were tall but had no fruit. A neighbor told him they needed more sunlight, so he moved the pots, and soon the tomatoes appeared.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "On Monday morning, Sara's computer would not turn on. She called the technician, who arrived within an hour and found that the cable was loose. He fixed it in a minute and smiled. Sara felt a little silly, but thanked him and went back to work.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A tourist arrived in Rome with no hotel booking. He walked around the old town until he found a small family hotel with a free room. The owner gave him a map and recommended a restaurant. The tourist stayed a week and promised to return.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Nina baked a cake for her grandmother's birthday. When she took it out of the oven, it had sunk in the middle. She covered the hole with strawberries and cream, and nobody noticed. Her grandmother said it was the best cake she had ever tasted.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Every morning, an old man fed the birds in the park. One day he did not come, and the birds waited for him on the bench. A young girl noticed this and brought some bread instead. A week later, the old man returned and thanked her for helping.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Omar was nervous about his first presentation at work. He practiced in front of the mirror for three nights. On the day, his slides did not load, so he spoke without them. To his surprise, the audience asked many questions, and his manager praised him afterward.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A storm knocked down a tree on the road to the village. The villagers came with saws and ropes and worked together for three hours. By the afternoon the road was open again, and the mayor invited everyone to a free lunch in the square.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Julia moved to a new city and did not know anyone. She joined a cooking class on Wednesday evenings. At first she was shy, but she soon met two friends who showed her their favorite places. After a few months, the city felt like home.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A shopkeeper gave a customer too much change by mistake. When he noticed, the customer had already left. The shopkeeper closed the shop and ran down the street to find him. The customer was surprised, returned the money, and thanked him for his honesty.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Ben forgot that he had a meeting at nine. He woke up at eight forty, jumped into his car, and drove quickly. On the way, he realized he had left his laptop at home. He called a colleague, who shared her screen with him, and the meeting went well.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A family went camping near a lake. During the night, it started to rain, and water came into their tent. They packed up in the dark and drove to a small hotel nearby. In the morning, the sun was shining, and they had breakfast by the lake.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A teacher noticed that one of her students was always hungry. She quietly began to bring an extra sandwich each day and left it on his desk. After a month, the boy's mother came to the school to thank her and offered to help with the school garden.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Ravi's phone fell into the river while he was taking a photograph from the bridge. He bought a cheap phone that afternoon. Two days later, a fisherman found the old phone and returned it, dry and working, to the address on the case.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "The town held a race for the oldest runners in the community. A man of eighty-one started slowly but kept going while others stopped to rest. He finished last, but the crowd cheered so loudly that he received the biggest applause of the day.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Emma's neighbor was ill, so she offered to walk his dog every evening. At first, the dog pulled on the leash and barked at other dogs. After a few weeks, they were friends. When the neighbor recovered, he gave Emma a box of chocolates and asked her to continue.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A restaurant owner decided to change his menu to include more vegetables. At first, some regular customers complained. But after two months, new customers began to arrive, and the owner found that he was making more money than before.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Hana lost her passport the day before her trip. She went to the police station, and then to the embassy, where she waited for four hours. They gave her a temporary document, and she caught her flight with only thirty minutes to spare.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A school class planned a trip to the zoo, but on the morning of the trip it rained heavily. The teacher said they would go to the museum instead. The children discovered a giant model of a whale and said it was the best day of the year.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "David wanted to learn the guitar, so he watched videos every night. After one month, he could play three songs. At his friend's party, he played one of them, and everyone clapped. He decided to take real lessons the following week.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A young engineer noticed a crack in the wall of the factory. He told his supervisor, who ignored him. The next day, he informed the manager directly. The factory was closed for inspection, and the crack was repaired before any accident happened.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A man ordered a book online, but a different book arrived. He called customer service, and an agent apologized and sent the correct book the same day. He was also allowed to keep the wrong book as a gift, which he later gave to his sister.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "On a hot afternoon, a boy opened a lemonade stand outside his house. He sold ten cups in the first hour. A neighbor suggested that he add ice, and soon the line was longer. By evening, he had earned enough to buy a new football.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Mrs. Cooper took the wrong bus and ended up in a part of town she did not know. She asked a young man for help, and he walked with her to the right stop. She was so grateful that she invited him for tea the following week.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A small company needed to hire a new designer. Twenty people applied, but only one prepared a short video explaining her ideas. The manager watched it three times and called her the next morning to offer an interview.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Frank was driving to the airport when his car broke down. He called a taxi, but it took forty minutes to arrive. At the airport, the flight had been delayed by one hour, so he made it onto the plane and sat down, relieved.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A group of neighbors decided to turn an empty lot into a garden. They collected old bricks, soil, and seeds, and worked every Sunday. By summer, the lot was full of flowers and vegetables, and children from the street came to play there.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Kim was asked to take the minutes at the weekly meeting, but she forgot her notebook. She borrowed a pen and wrote on napkins. Afterward, she typed everything and sent the summary. Her manager said it was the clearest summary he had received.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A taxi driver found a bag with a laptop on the back seat. He drove to the address on the bag and knocked on the door. A student opened it and cried with relief because her thesis was on the laptop. She offered a reward, but he refused it.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Yuki entered a photography competition with a picture of an old fisherman. She waited three months for the results. When she finally received an email, she had won second prize. The photograph was published in a magazine and hung in a gallery.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A hotel receptionist noticed that a guest looked very tired and worried. She asked if he needed help. He explained that he had lost his luggage on the flight. She called the airline, and the bags were delivered to his room that evening.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Tariq missed his stop on the train and ended up in a small village. He decided to explore. He found a quiet cafe and a beautiful church, and spent two hours walking by a river. He took the next train home and returned the following weekend.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A bank clerk received a call from someone who said that she was from the bank and needed a password. The clerk recognized the signs of a scam and ended the call. He warned his colleagues, and the bank sent a message to all customers.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A father promised his daughter that they would build a treehouse. Every weekend they worked together, measuring, cutting, and painting. After two months, it was done. The girl invited her friends to a small party in the new house.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Sofia took a cooking course to impress her friends. On the first day she burned the rice and set off the smoke alarm. The teacher laughed and showed her how to use a timer. By the end of the course, she could cook five meals confidently.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A bus driver noticed that an elderly passenger was feeling dizzy. He stopped the bus and called an ambulance. Paramedics arrived in five minutes and took the man to hospital. Later, the family sent the driver a card to thank him for acting quickly.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A student studied hard for a math exam but arrived at the wrong building. She ran across the campus, arrived ten minutes late, and was allowed to enter. Although she felt stressed, she answered every question and received a high grade.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A new coffee shop opened beside a busy office building. On the first day, only five customers came in. The owner gave out free samples to people on the street the next morning, and by the end of the week there was a queue every morning.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Mark found a letter in an old book he bought at a market. It was from a soldier to his wife and had never been posted. Mark searched online and found the soldier's granddaughter. She was moved to receive the letter after eighty years.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Leila was asked to organize the company's annual dinner. She chose a restaurant, sent invitations, and arranged transport. On the night, the restaurant lost power, so she moved the dinner to the hotel next door. Everyone thought it had been planned.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A boy found a wallet with fifty dollars on the street. He took it to a police station, and the officer called the owner. The owner, a shop assistant, was so happy that she gave the boy a reward and told his teacher about his honesty.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A mountain guide led a group of walkers up a steep hill. Halfway up, thick fog appeared, and the guide told everyone to hold the rope. They moved slowly and carefully for an hour. When the fog cleared, they reached the top and saw the whole valley.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A girl noticed that the old lady next door never had visitors. She baked cookies and knocked on the door. They talked for an hour, and the lady showed her old photographs. After that, the girl visited every Saturday.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A man took his car to a garage for a small noise. The mechanic found that the problem was a loose screw and tightened it in two minutes. He refused to charge the man, saying that it was not worth the money. The man recommended the garage to all his friends.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "The school choir was preparing for a concert when the pianist fell ill. The teacher asked a student, Elena, who had only played for one year, to replace him. She practiced every day for a week. On the night, she played perfectly and received the longest applause.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A farmer noticed that his sheep were missing. He searched the fields and then the nearby hills. After two hours, he found them behind a hill, eating grass near a stream. He counted them twice and went home to tell his family the good news.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Alice was invited to speak at a conference in Berlin. She prepared her talk for a month and practiced in German. On the day, she forgot the first sentence but continued confidently. Afterward, several people told her it was the best talk of the day.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A café customer left a note on his table that said thank you to the waitress. The waitress found the note and kept it in her pocket. Whenever she had a difficult day, she took it out and read it, and it made her smile.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A young couple moved into an old house and discovered a hidden door in the kitchen. Behind it was a small room full of old furniture and books. They spent the weekend cleaning it and turned it into a quiet reading room.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A man waited for a bus in the rain without an umbrella. A stranger walked up and offered to share hers. They talked until the bus arrived, discovered they worked in the same building, and have taken the same bus every morning since.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "Before an exam, Dmitri could not find his glasses. He searched the bedroom, the kitchen, and the bathroom. Finally, his little sister pointed at his head, where they were resting on his hair. Everyone laughed, and he arrived at the exam on time.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A company started a recycling program in its office. At first, few employees used the new bins. A manager placed a chart on the wall showing the amount of paper saved each week. Within a month, nearly everyone was taking part, and the chart kept growing.",
+  "prompt": "Now retell the story in your own words."
+ },
+ {
+  "stimulus": "A girl was afraid of swimming. Her uncle took her to a shallow pool and let her stand with him for an hour. The next week she put her face in the water, and after a month she swam across the pool. She now swims every Sunday.",
+  "prompt": "Now retell the story in your own words."
+ }
+]

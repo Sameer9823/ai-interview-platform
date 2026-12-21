@@ -1,0 +1,687 @@
+[
+ {
+  "stimulus": "The town library used to close at five. Last year it began staying open until nine on weekdays, because many people work during the day. Since then, the number of visitors has doubled.",
+  "prompt": "Why did the library change its hours?",
+  "referenceAnswer": "Because many people work during the day"
+ },
+ {
+  "stimulus": "The town library used to close at five. Last year it began staying open until nine on weekdays, because many people work during the day. Since then, the number of visitors has doubled.",
+  "prompt": "What happened after the change?",
+  "referenceAnswer": "The number of visitors doubled"
+ },
+ {
+  "stimulus": "The town library used to close at five. Last year it began staying open until nine on weekdays, because many people work during the day. Since then, the number of visitors has doubled.",
+  "prompt": "What time does the library close now on weekdays?",
+  "referenceAnswer": "At nine"
+ },
+ {
+  "stimulus": "Last summer the city planted two thousand trees along its main streets. Residents were asked to water the young trees each week. By autumn, most of the trees had survived, and several neighborhoods asked for more.",
+  "prompt": "What were residents asked to do?",
+  "referenceAnswer": "Water the young trees every week"
+ },
+ {
+  "stimulus": "Last summer the city planted two thousand trees along its main streets. Residents were asked to water the young trees each week. By autumn, most of the trees had survived, and several neighborhoods asked for more.",
+  "prompt": "What did some neighborhoods ask for?",
+  "referenceAnswer": "More trees"
+ },
+ {
+  "stimulus": "Last summer the city planted two thousand trees along its main streets. Residents were asked to water the young trees each week. By autumn, most of the trees had survived, and several neighborhoods asked for more.",
+  "prompt": "How many trees did the city plant?",
+  "referenceAnswer": "Two thousand"
+ },
+ {
+  "stimulus": "A small bakery in the village decided to start selling bread online. At first only a few customers ordered, but after a month deliveries had tripled. The owner then hired two drivers to keep up with demand.",
+  "prompt": "What did the bakery start doing?",
+  "referenceAnswer": "Selling bread online"
+ },
+ {
+  "stimulus": "A small bakery in the village decided to start selling bread online. At first only a few customers ordered, but after a month deliveries had tripled. The owner then hired two drivers to keep up with demand.",
+  "prompt": "Why did the owner hire drivers?",
+  "referenceAnswer": "To keep up with demand"
+ },
+ {
+  "stimulus": "A small bakery in the village decided to start selling bread online. At first only a few customers ordered, but after a month deliveries had tripled. The owner then hired two drivers to keep up with demand.",
+  "prompt": "What happened after one month?",
+  "referenceAnswer": "Deliveries tripled"
+ },
+ {
+  "stimulus": "Every Saturday, volunteers meet at the river to collect rubbish from the banks. Last month they filled more than eighty bags. The group hopes more people will join them after the school holidays.",
+  "prompt": "What do the volunteers do on Saturdays?",
+  "referenceAnswer": "Collect rubbish by the river"
+ },
+ {
+  "stimulus": "Every Saturday, volunteers meet at the river to collect rubbish from the banks. Last month they filled more than eighty bags. The group hopes more people will join them after the school holidays.",
+  "prompt": "What does the group hope for?",
+  "referenceAnswer": "That more people will join them"
+ },
+ {
+  "stimulus": "Attention, passengers on flight two one four to Madrid. Boarding will begin in fifteen minutes at gate twelve. Please have your passport and boarding pass ready. Passengers with young children may board first.",
+  "prompt": "Where should passengers go to board?",
+  "referenceAnswer": "Gate twelve"
+ },
+ {
+  "stimulus": "Attention, passengers on flight two one four to Madrid. Boarding will begin in fifteen minutes at gate twelve. Please have your passport and boarding pass ready. Passengers with young children may board first.",
+  "prompt": "Who may board first?",
+  "referenceAnswer": "Passengers with young children"
+ },
+ {
+  "stimulus": "Attention, passengers on flight two one four to Madrid. Boarding will begin in fifteen minutes at gate twelve. Please have your passport and boarding pass ready. Passengers with young children may board first.",
+  "prompt": "What should passengers have ready?",
+  "referenceAnswer": "Passport and boarding pass"
+ },
+ {
+  "stimulus": "Good morning, everyone. This is a reminder that the office will be closed next Monday for a public holiday. Please finish your urgent tasks by Friday evening. Normal work will start again on Tuesday at nine.",
+  "prompt": "Why will the office be closed?",
+  "referenceAnswer": "For a public holiday"
+ },
+ {
+  "stimulus": "Good morning, everyone. This is a reminder that the office will be closed next Monday for a public holiday. Please finish your urgent tasks by Friday evening. Normal work will start again on Tuesday at nine.",
+  "prompt": "When does normal work start again?",
+  "referenceAnswer": "Tuesday at nine"
+ },
+ {
+  "stimulus": "Good morning, everyone. This is a reminder that the office will be closed next Monday for a public holiday. Please finish your urgent tasks by Friday evening. Normal work will start again on Tuesday at nine.",
+  "prompt": "What should staff do by Friday evening?",
+  "referenceAnswer": "Finish urgent tasks"
+ },
+ {
+  "stimulus": "The new city bike scheme allows residents to rent a bicycle for one dollar an hour. There are forty stations across the city. Riders can return a bike to any station. The scheme is open every day from six in the morning until midnight.",
+  "prompt": "How much does it cost to rent a bike?",
+  "referenceAnswer": "One dollar an hour"
+ },
+ {
+  "stimulus": "The new city bike scheme allows residents to rent a bicycle for one dollar an hour. There are forty stations across the city. Riders can return a bike to any station. The scheme is open every day from six in the morning until midnight.",
+  "prompt": "How many stations are there?",
+  "referenceAnswer": "Forty"
+ },
+ {
+  "stimulus": "The new city bike scheme allows residents to rent a bicycle for one dollar an hour. There are forty stations across the city. Riders can return a bike to any station. The scheme is open every day from six in the morning until midnight.",
+  "prompt": "When does the scheme close?",
+  "referenceAnswer": "At midnight"
+ },
+ {
+  "stimulus": "Hi, this is a message for Mr. Kim. Your car is ready for collection. The repair was more complicated than we expected, so the total cost is three hundred and twenty dollars. We are open until six tonight and from eight tomorrow.",
+  "prompt": "Why is the speaker calling?",
+  "referenceAnswer": "To say the car is ready"
+ },
+ {
+  "stimulus": "Hi, this is a message for Mr. Kim. Your car is ready for collection. The repair was more complicated than we expected, so the total cost is three hundred and twenty dollars. We are open until six tonight and from eight tomorrow.",
+  "prompt": "How much is the total cost?",
+  "referenceAnswer": "Three hundred and twenty dollars"
+ },
+ {
+  "stimulus": "Hi, this is a message for Mr. Kim. Your car is ready for collection. The repair was more complicated than we expected, so the total cost is three hundred and twenty dollars. We are open until six tonight and from eight tomorrow.",
+  "prompt": "When does the garage close tonight?",
+  "referenceAnswer": "At six"
+ },
+ {
+  "stimulus": "Sleep is important for learning. Studies show that students who sleep at least eight hours remember more of what they study. Staying up late to study the night before an exam often has the opposite effect.",
+  "prompt": "What do the studies show?",
+  "referenceAnswer": "Students who sleep eight hours remember more"
+ },
+ {
+  "stimulus": "Sleep is important for learning. Studies show that students who sleep at least eight hours remember more of what they study. Staying up late to study the night before an exam often has the opposite effect.",
+  "prompt": "What is the effect of studying all night?",
+  "referenceAnswer": "It often has the opposite effect"
+ },
+ {
+  "stimulus": "Welcome to the Riverside Science Museum. The tour begins at ten with the dinosaur gallery, followed by the space exhibition at eleven. Lunch is available in the cafe on the ground floor. Please do not touch the displays.",
+  "prompt": "What is the first part of the tour?",
+  "referenceAnswer": "The dinosaur gallery"
+ },
+ {
+  "stimulus": "Welcome to the Riverside Science Museum. The tour begins at ten with the dinosaur gallery, followed by the space exhibition at eleven. Lunch is available in the cafe on the ground floor. Please do not touch the displays.",
+  "prompt": "What happens at eleven?",
+  "referenceAnswer": "The space exhibition"
+ },
+ {
+  "stimulus": "Welcome to the Riverside Science Museum. The tour begins at ten with the dinosaur gallery, followed by the space exhibition at eleven. Lunch is available in the cafe on the ground floor. Please do not touch the displays.",
+  "prompt": "Where can visitors have lunch?",
+  "referenceAnswer": "In the cafe on the ground floor"
+ },
+ {
+  "stimulus": "Many companies are now offering a four-day working week. In one trial, employees worked fewer hours but completed the same amount of work. They also reported lower stress and fewer sick days. However, some managers worry about customer service.",
+  "prompt": "What are many companies offering?",
+  "referenceAnswer": "A four-day working week"
+ },
+ {
+  "stimulus": "Many companies are now offering a four-day working week. In one trial, employees worked fewer hours but completed the same amount of work. They also reported lower stress and fewer sick days. However, some managers worry about customer service.",
+  "prompt": "What did employees report?",
+  "referenceAnswer": "Lower stress and fewer sick days"
+ },
+ {
+  "stimulus": "Many companies are now offering a four-day working week. In one trial, employees worked fewer hours but completed the same amount of work. They also reported lower stress and fewer sick days. However, some managers worry about customer service.",
+  "prompt": "What worries some managers?",
+  "referenceAnswer": "Customer service"
+ },
+ {
+  "stimulus": "The weather this weekend will be mixed. Saturday will start sunny, but clouds will arrive by noon, with rain after four. Sunday will be cooler, with strong winds in the morning and sunshine in the afternoon.",
+  "prompt": "When will it rain on Saturday?",
+  "referenceAnswer": "After four"
+ },
+ {
+  "stimulus": "The weather this weekend will be mixed. Saturday will start sunny, but clouds will arrive by noon, with rain after four. Sunday will be cooler, with strong winds in the morning and sunshine in the afternoon.",
+  "prompt": "What will the weather be like on Sunday morning?",
+  "referenceAnswer": "Windy and cool"
+ },
+ {
+  "stimulus": "This week only, the store is offering twenty percent off all winter coats. The sale also includes gloves and hats, but not boots. To get the discount, customers must show their membership card at the checkout.",
+  "prompt": "How much is the discount?",
+  "referenceAnswer": "Twenty percent"
+ },
+ {
+  "stimulus": "This week only, the store is offering twenty percent off all winter coats. The sale also includes gloves and hats, but not boots. To get the discount, customers must show their membership card at the checkout.",
+  "prompt": "What is not included in the sale?",
+  "referenceAnswer": "Boots"
+ },
+ {
+  "stimulus": "This week only, the store is offering twenty percent off all winter coats. The sale also includes gloves and hats, but not boots. To get the discount, customers must show their membership card at the checkout.",
+  "prompt": "What must customers show?",
+  "referenceAnswer": "Their membership card"
+ },
+ {
+  "stimulus": "Dr. Silva has been a family doctor in our town for thirty years. Next month she will retire. A new doctor, Dr. Brown, will take over her patients. A farewell party will be held at the community hall on the twentieth.",
+  "prompt": "How long has Dr. Silva worked as a doctor in the town?",
+  "referenceAnswer": "Thirty years"
+ },
+ {
+  "stimulus": "Dr. Silva has been a family doctor in our town for thirty years. Next month she will retire. A new doctor, Dr. Brown, will take over her patients. A farewell party will be held at the community hall on the twentieth.",
+  "prompt": "Who will take over her patients?",
+  "referenceAnswer": "Dr. Brown"
+ },
+ {
+  "stimulus": "Dr. Silva has been a family doctor in our town for thirty years. Next month she will retire. A new doctor, Dr. Brown, will take over her patients. A farewell party will be held at the community hall on the twentieth.",
+  "prompt": "Where will the farewell party be held?",
+  "referenceAnswer": "At the community hall"
+ },
+ {
+  "stimulus": "Plastic bottles take hundreds of years to break down in nature. Some cities have introduced deposits, so shoppers pay a small extra amount that they get back when they return the bottle. This has increased recycling rates sharply.",
+  "prompt": "How long do plastic bottles take to break down?",
+  "referenceAnswer": "Hundreds of years"
+ },
+ {
+  "stimulus": "Plastic bottles take hundreds of years to break down in nature. Some cities have introduced deposits, so shoppers pay a small extra amount that they get back when they return the bottle. This has increased recycling rates sharply.",
+  "prompt": "What happens with a deposit?",
+  "referenceAnswer": "Shoppers get money back when they return the bottle"
+ },
+ {
+  "stimulus": "Plastic bottles take hundreds of years to break down in nature. Some cities have introduced deposits, so shoppers pay a small extra amount that they get back when they return the bottle. This has increased recycling rates sharply.",
+  "prompt": "What has been the result of deposits?",
+  "referenceAnswer": "Recycling rates increased"
+ },
+ {
+  "stimulus": "Our company is launching a mentoring program. Each new employee will be paired with an experienced colleague for six months. They will meet once a week to discuss goals and any problems. Applications for mentors close on Friday.",
+  "prompt": "How long does the mentoring last?",
+  "referenceAnswer": "Six months"
+ },
+ {
+  "stimulus": "Our company is launching a mentoring program. Each new employee will be paired with an experienced colleague for six months. They will meet once a week to discuss goals and any problems. Applications for mentors close on Friday.",
+  "prompt": "How often will pairs meet?",
+  "referenceAnswer": "Once a week"
+ },
+ {
+  "stimulus": "Our company is launching a mentoring program. Each new employee will be paired with an experienced colleague for six months. They will meet once a week to discuss goals and any problems. Applications for mentors close on Friday.",
+  "prompt": "When do applications for mentors close?",
+  "referenceAnswer": "On Friday"
+ },
+ {
+  "stimulus": "A new study found that people walk more when they have a dog. Dog owners walked an average of twenty minutes longer each day than people without pets. Researchers say that the habit also improves mood and sleep.",
+  "prompt": "Who walks more according to the study?",
+  "referenceAnswer": "Dog owners"
+ },
+ {
+  "stimulus": "A new study found that people walk more when they have a dog. Dog owners walked an average of twenty minutes longer each day than people without pets. Researchers say that the habit also improves mood and sleep.",
+  "prompt": "How much longer do they walk?",
+  "referenceAnswer": "Twenty minutes a day"
+ },
+ {
+  "stimulus": "A new study found that people walk more when they have a dog. Dog owners walked an average of twenty minutes longer each day than people without pets. Researchers say that the habit also improves mood and sleep.",
+  "prompt": "What else improves with the habit?",
+  "referenceAnswer": "Mood and sleep"
+ },
+ {
+  "stimulus": "Thank you for calling the City Health Clinic. Our opening hours are Monday to Friday, eight to five. For urgent problems, please go to the emergency department. To make an appointment, press one. To speak to a nurse, press two.",
+  "prompt": "When is the clinic open?",
+  "referenceAnswer": "Monday to Friday, eight to five"
+ },
+ {
+  "stimulus": "Thank you for calling the City Health Clinic. Our opening hours are Monday to Friday, eight to five. For urgent problems, please go to the emergency department. To make an appointment, press one. To speak to a nurse, press two.",
+  "prompt": "What should people do for urgent problems?",
+  "referenceAnswer": "Go to the emergency department"
+ },
+ {
+  "stimulus": "Thank you for calling the City Health Clinic. Our opening hours are Monday to Friday, eight to five. For urgent problems, please go to the emergency department. To make an appointment, press one. To speak to a nurse, press two.",
+  "prompt": "What should you press to speak to a nurse?",
+  "referenceAnswer": "Two"
+ },
+ {
+  "stimulus": "The railway company has announced a new timetable starting in March. Trains between the two cities will run every twenty minutes instead of every half hour. Tickets will cost slightly more, but the journey will be five minutes shorter.",
+  "prompt": "How often will trains run?",
+  "referenceAnswer": "Every twenty minutes"
+ },
+ {
+  "stimulus": "The railway company has announced a new timetable starting in March. Trains between the two cities will run every twenty minutes instead of every half hour. Tickets will cost slightly more, but the journey will be five minutes shorter.",
+  "prompt": "What will happen to ticket prices?",
+  "referenceAnswer": "They will increase slightly"
+ },
+ {
+  "stimulus": "The railway company has announced a new timetable starting in March. Trains between the two cities will run every twenty minutes instead of every half hour. Tickets will cost slightly more, but the journey will be five minutes shorter.",
+  "prompt": "How much shorter will the journey be?",
+  "referenceAnswer": "Five minutes"
+ },
+ {
+  "stimulus": "To make the best cup of tea, start with fresh cold water. Heat it until it boils, then pour it over the tea leaves. Let the tea rest for about three minutes. Longer than that, and it may become bitter.",
+  "prompt": "What water should you start with?",
+  "referenceAnswer": "Fresh cold water"
+ },
+ {
+  "stimulus": "To make the best cup of tea, start with fresh cold water. Heat it until it boils, then pour it over the tea leaves. Let the tea rest for about three minutes. Longer than that, and it may become bitter.",
+  "prompt": "How long should the tea rest?",
+  "referenceAnswer": "About three minutes"
+ },
+ {
+  "stimulus": "To make the best cup of tea, start with fresh cold water. Heat it until it boils, then pour it over the tea leaves. Let the tea rest for about three minutes. Longer than that, and it may become bitter.",
+  "prompt": "What happens if it rests too long?",
+  "referenceAnswer": "It may become bitter"
+ },
+ {
+  "stimulus": "Last week, a local student won first prize in a national science competition. Her project showed how to clean dirty water using sand and charcoal. The school will celebrate her success with an assembly on Friday.",
+  "prompt": "What did the student win?",
+  "referenceAnswer": "First prize in a science competition"
+ },
+ {
+  "stimulus": "Last week, a local student won first prize in a national science competition. Her project showed how to clean dirty water using sand and charcoal. The school will celebrate her success with an assembly on Friday.",
+  "prompt": "What did her project show?",
+  "referenceAnswer": "How to clean dirty water"
+ },
+ {
+  "stimulus": "Last week, a local student won first prize in a national science competition. Her project showed how to clean dirty water using sand and charcoal. The school will celebrate her success with an assembly on Friday.",
+  "prompt": "When is the assembly?",
+  "referenceAnswer": "On Friday"
+ },
+ {
+  "stimulus": "Shoppers are reminded that the car park will be closed on Saturday morning for cleaning. It will reopen at one in the afternoon. During this time, the nearby public garage is offering a reduced rate of two dollars for the day.",
+  "prompt": "Why will the car park be closed?",
+  "referenceAnswer": "For cleaning"
+ },
+ {
+  "stimulus": "Shoppers are reminded that the car park will be closed on Saturday morning for cleaning. It will reopen at one in the afternoon. During this time, the nearby public garage is offering a reduced rate of two dollars for the day.",
+  "prompt": "When will it reopen?",
+  "referenceAnswer": "At one in the afternoon"
+ },
+ {
+  "stimulus": "Shoppers are reminded that the car park will be closed on Saturday morning for cleaning. It will reopen at one in the afternoon. During this time, the nearby public garage is offering a reduced rate of two dollars for the day.",
+  "prompt": "How much will the public garage cost?",
+  "referenceAnswer": "Two dollars for the day"
+ },
+ {
+  "stimulus": "A recent survey of office workers found that most of them spend more than six hours a day sitting down. Doctors recommend standing up every thirty minutes and taking short walks. Some companies have started offering desks that can be raised.",
+  "prompt": "How long do most office workers sit each day?",
+  "referenceAnswer": "More than six hours"
+ },
+ {
+  "stimulus": "A recent survey of office workers found that most of them spend more than six hours a day sitting down. Doctors recommend standing up every thirty minutes and taking short walks. Some companies have started offering desks that can be raised.",
+  "prompt": "What do doctors recommend?",
+  "referenceAnswer": "Standing up every thirty minutes"
+ },
+ {
+  "stimulus": "A recent survey of office workers found that most of them spend more than six hours a day sitting down. Doctors recommend standing up every thirty minutes and taking short walks. Some companies have started offering desks that can be raised.",
+  "prompt": "What have some companies started offering?",
+  "referenceAnswer": "Desks that can be raised"
+ },
+ {
+  "stimulus": "The old cinema on Main Street was nearly demolished last year. After a campaign by residents, the council agreed to repair it instead. It will reopen in June as a cultural center with a theater, a cafe, and classrooms.",
+  "prompt": "What nearly happened to the old cinema?",
+  "referenceAnswer": "It was nearly demolished"
+ },
+ {
+  "stimulus": "The old cinema on Main Street was nearly demolished last year. After a campaign by residents, the council agreed to repair it instead. It will reopen in June as a cultural center with a theater, a cafe, and classrooms.",
+  "prompt": "Who helped save it?",
+  "referenceAnswer": "Residents, through a campaign"
+ },
+ {
+  "stimulus": "The old cinema on Main Street was nearly demolished last year. After a campaign by residents, the council agreed to repair it instead. It will reopen in June as a cultural center with a theater, a cafe, and classrooms.",
+  "prompt": "When will it reopen?",
+  "referenceAnswer": "In June"
+ },
+ {
+  "stimulus": "Honey never spoils. Archaeologists have found jars of honey in ancient tombs that were still safe to eat after thousands of years. Its low water content and natural acids prevent bacteria from growing.",
+  "prompt": "What do archaeologists find in ancient tombs?",
+  "referenceAnswer": "Jars of honey"
+ },
+ {
+  "stimulus": "Honey never spoils. Archaeologists have found jars of honey in ancient tombs that were still safe to eat after thousands of years. Its low water content and natural acids prevent bacteria from growing.",
+  "prompt": "Why does honey not spoil?",
+  "referenceAnswer": "It has low water content and natural acids"
+ },
+ {
+  "stimulus": "The summer school offers classes in art, music, and computer skills for children aged eight to twelve. Classes run for three weeks in July. The fee is one hundred and fifty dollars, and lunch is included.",
+  "prompt": "Who are the classes for?",
+  "referenceAnswer": "Children aged eight to twelve"
+ },
+ {
+  "stimulus": "The summer school offers classes in art, music, and computer skills for children aged eight to twelve. Classes run for three weeks in July. The fee is one hundred and fifty dollars, and lunch is included.",
+  "prompt": "How long do the classes run?",
+  "referenceAnswer": "Three weeks"
+ },
+ {
+  "stimulus": "The summer school offers classes in art, music, and computer skills for children aged eight to twelve. Classes run for three weeks in July. The fee is one hundred and fifty dollars, and lunch is included.",
+  "prompt": "What is included in the fee?",
+  "referenceAnswer": "Lunch"
+ },
+ {
+  "stimulus": "The hotel would like to inform guests that the swimming pool will be closed for maintenance from Monday to Wednesday. Guests may use the pool at the sister hotel, five minutes away. Free transport will be provided every hour.",
+  "prompt": "When is the pool closed?",
+  "referenceAnswer": "Monday to Wednesday"
+ },
+ {
+  "stimulus": "The hotel would like to inform guests that the swimming pool will be closed for maintenance from Monday to Wednesday. Guests may use the pool at the sister hotel, five minutes away. Free transport will be provided every hour.",
+  "prompt": "Where can guests swim instead?",
+  "referenceAnswer": "At the sister hotel"
+ },
+ {
+  "stimulus": "The hotel would like to inform guests that the swimming pool will be closed for maintenance from Monday to Wednesday. Guests may use the pool at the sister hotel, five minutes away. Free transport will be provided every hour.",
+  "prompt": "How often is transport provided?",
+  "referenceAnswer": "Every hour"
+ },
+ {
+  "stimulus": "Coffee is grown in many tropical countries, but the best beans are often grown at high altitude, where the weather is cooler. The beans grow more slowly there, which gives the coffee a richer flavor.",
+  "prompt": "Where are the best coffee beans often grown?",
+  "referenceAnswer": "At high altitude"
+ },
+ {
+  "stimulus": "Coffee is grown in many tropical countries, but the best beans are often grown at high altitude, where the weather is cooler. The beans grow more slowly there, which gives the coffee a richer flavor.",
+  "prompt": "Why do they have a richer flavor?",
+  "referenceAnswer": "They grow more slowly in cooler weather"
+ },
+ {
+  "stimulus": "Welcome aboard. This is your captain speaking. We will be flying at an altitude of eleven thousand meters, and the flight time to Dubai is about six hours. The weather ahead is clear, so we expect a smooth journey.",
+  "prompt": "Where is the plane going?",
+  "referenceAnswer": "To Dubai"
+ },
+ {
+  "stimulus": "Welcome aboard. This is your captain speaking. We will be flying at an altitude of eleven thousand meters, and the flight time to Dubai is about six hours. The weather ahead is clear, so we expect a smooth journey.",
+  "prompt": "How long is the flight?",
+  "referenceAnswer": "About six hours"
+ },
+ {
+  "stimulus": "Welcome aboard. This is your captain speaking. We will be flying at an altitude of eleven thousand meters, and the flight time to Dubai is about six hours. The weather ahead is clear, so we expect a smooth journey.",
+  "prompt": "What is the weather like ahead?",
+  "referenceAnswer": "Clear"
+ },
+ {
+  "stimulus": "The factory has reduced its energy use by thirty percent in two years. It did this by installing solar panels on the roof and replacing old machines. The manager says that the changes have also saved the company money.",
+  "prompt": "By how much did the factory reduce its energy use?",
+  "referenceAnswer": "Thirty percent"
+ },
+ {
+  "stimulus": "The factory has reduced its energy use by thirty percent in two years. It did this by installing solar panels on the roof and replacing old machines. The manager says that the changes have also saved the company money.",
+  "prompt": "How did it do this?",
+  "referenceAnswer": "By installing solar panels and replacing old machines"
+ },
+ {
+  "stimulus": "The factory has reduced its energy use by thirty percent in two years. It did this by installing solar panels on the roof and replacing old machines. The manager says that the changes have also saved the company money.",
+  "prompt": "What else did the changes do?",
+  "referenceAnswer": "Saved money"
+ },
+ {
+  "stimulus": "If you want to learn to type quickly, practice for ten minutes every day instead of one long session a week. Do not look at the keys. At first you will be slow, but after a month your speed will improve a lot.",
+  "prompt": "How long should you practice each day?",
+  "referenceAnswer": "Ten minutes"
+ },
+ {
+  "stimulus": "If you want to learn to type quickly, practice for ten minutes every day instead of one long session a week. Do not look at the keys. At first you will be slow, but after a month your speed will improve a lot.",
+  "prompt": "What should you not do?",
+  "referenceAnswer": "Look at the keys"
+ },
+ {
+  "stimulus": "The mayor has announced a new plan to reduce traffic in the city center. From January, cars will need to pay a daily charge of five dollars to enter. Buses, bicycles, and electric vehicles will be exempt.",
+  "prompt": "What is the plan for?",
+  "referenceAnswer": "To reduce traffic in the city center"
+ },
+ {
+  "stimulus": "The mayor has announced a new plan to reduce traffic in the city center. From January, cars will need to pay a daily charge of five dollars to enter. Buses, bicycles, and electric vehicles will be exempt.",
+  "prompt": "How much will cars pay?",
+  "referenceAnswer": "Five dollars a day"
+ },
+ {
+  "stimulus": "The mayor has announced a new plan to reduce traffic in the city center. From January, cars will need to pay a daily charge of five dollars to enter. Buses, bicycles, and electric vehicles will be exempt.",
+  "prompt": "Who will not have to pay?",
+  "referenceAnswer": "Buses, bicycles, and electric vehicles"
+ },
+ {
+  "stimulus": "A group of students has started a project to collect used books and give them to hospitals. In three months, they have collected more than four thousand books. They are now looking for volunteers to help sort and deliver them.",
+  "prompt": "What does the project collect?",
+  "referenceAnswer": "Used books"
+ },
+ {
+  "stimulus": "A group of students has started a project to collect used books and give them to hospitals. In three months, they have collected more than four thousand books. They are now looking for volunteers to help sort and deliver them.",
+  "prompt": "How many books have been collected?",
+  "referenceAnswer": "More than four thousand"
+ },
+ {
+  "stimulus": "A group of students has started a project to collect used books and give them to hospitals. In three months, they have collected more than four thousand books. They are now looking for volunteers to help sort and deliver them.",
+  "prompt": "What do the students need now?",
+  "referenceAnswer": "Volunteers"
+ },
+ {
+  "stimulus": "Please note that your appointment has been rescheduled. It will now take place on Thursday the ninth at three thirty. If this time is not convenient, please call us at least one day in advance. A fee may apply for late changes.",
+  "prompt": "What has changed?",
+  "referenceAnswer": "The appointment has been rescheduled"
+ },
+ {
+  "stimulus": "Please note that your appointment has been rescheduled. It will now take place on Thursday the ninth at three thirty. If this time is not convenient, please call us at least one day in advance. A fee may apply for late changes.",
+  "prompt": "When is the new appointment?",
+  "referenceAnswer": "Thursday the ninth at three thirty"
+ },
+ {
+  "stimulus": "Please note that your appointment has been rescheduled. It will now take place on Thursday the ninth at three thirty. If this time is not convenient, please call us at least one day in advance. A fee may apply for late changes.",
+  "prompt": "What may apply for late changes?",
+  "referenceAnswer": "A fee"
+ },
+ {
+  "stimulus": "The company's profits rose by five percent last quarter, mainly because of strong sales in Asia. Sales in Europe were flat, and sales in North America fell slightly. The company plans to open two new stores in Singapore next year.",
+  "prompt": "What caused the profits to rise?",
+  "referenceAnswer": "Strong sales in Asia"
+ },
+ {
+  "stimulus": "The company's profits rose by five percent last quarter, mainly because of strong sales in Asia. Sales in Europe were flat, and sales in North America fell slightly. The company plans to open two new stores in Singapore next year.",
+  "prompt": "What happened to sales in Europe?",
+  "referenceAnswer": "They were flat"
+ },
+ {
+  "stimulus": "The company's profits rose by five percent last quarter, mainly because of strong sales in Asia. Sales in Europe were flat, and sales in North America fell slightly. The company plans to open two new stores in Singapore next year.",
+  "prompt": "What does the company plan to do next year?",
+  "referenceAnswer": "Open two new stores in Singapore"
+ },
+ {
+  "stimulus": "Many people believe that they need to drink eight glasses of water a day. In fact, the amount depends on your size, your activity, and the weather. Food and other drinks also provide water, so most people do not need to count glasses.",
+  "prompt": "What do many people believe?",
+  "referenceAnswer": "They need eight glasses of water a day"
+ },
+ {
+  "stimulus": "Many people believe that they need to drink eight glasses of water a day. In fact, the amount depends on your size, your activity, and the weather. Food and other drinks also provide water, so most people do not need to count glasses.",
+  "prompt": "What does the amount really depend on?",
+  "referenceAnswer": "Size, activity, and weather"
+ },
+ {
+  "stimulus": "Our company will be moving to a new office on Park Avenue in October. The new building is closer to the subway and has a larger kitchen. Staff are asked to clear their desks by the end of September and label all boxes with their names.",
+  "prompt": "Where is the company moving?",
+  "referenceAnswer": "To a new office on Park Avenue"
+ },
+ {
+  "stimulus": "Our company will be moving to a new office on Park Avenue in October. The new building is closer to the subway and has a larger kitchen. Staff are asked to clear their desks by the end of September and label all boxes with their names.",
+  "prompt": "What is better about the new building?",
+  "referenceAnswer": "It is closer to the subway and has a larger kitchen"
+ },
+ {
+  "stimulus": "Our company will be moving to a new office on Park Avenue in October. The new building is closer to the subway and has a larger kitchen. Staff are asked to clear their desks by the end of September and label all boxes with their names.",
+  "prompt": "What should staff do by the end of September?",
+  "referenceAnswer": "Clear their desks"
+ },
+ {
+  "stimulus": "There is a growing interest in learning languages with apps. Users like the flexibility of studying anywhere, but experts say that apps work best when combined with speaking practice with real people.",
+  "prompt": "What do users like about language apps?",
+  "referenceAnswer": "The flexibility of studying anywhere"
+ },
+ {
+  "stimulus": "There is a growing interest in learning languages with apps. Users like the flexibility of studying anywhere, but experts say that apps work best when combined with speaking practice with real people.",
+  "prompt": "What do experts recommend?",
+  "referenceAnswer": "Combining apps with speaking practice with real people"
+ },
+ {
+  "stimulus": "The local football team will play its final match of the season on Sunday at two. The stadium will open at noon. Tickets cost ten dollars for adults and five for children. Parking is limited, so fans should use public transport.",
+  "prompt": "When is the match?",
+  "referenceAnswer": "Sunday at two"
+ },
+ {
+  "stimulus": "The local football team will play its final match of the season on Sunday at two. The stadium will open at noon. Tickets cost ten dollars for adults and five for children. Parking is limited, so fans should use public transport.",
+  "prompt": "How much is a child's ticket?",
+  "referenceAnswer": "Five dollars"
+ },
+ {
+  "stimulus": "The local football team will play its final match of the season on Sunday at two. The stadium will open at noon. Tickets cost ten dollars for adults and five for children. Parking is limited, so fans should use public transport.",
+  "prompt": "Why should fans use public transport?",
+  "referenceAnswer": "Parking is limited"
+ },
+ {
+  "stimulus": "It is difficult to remember a long list of numbers, but there is a trick. Break the list into small groups of three or four, and say each group aloud. Many people remember phone numbers this way.",
+  "prompt": "What is the trick?",
+  "referenceAnswer": "Break the list into small groups"
+ },
+ {
+  "stimulus": "It is difficult to remember a long list of numbers, but there is a trick. Break the list into small groups of three or four, and say each group aloud. Many people remember phone numbers this way.",
+  "prompt": "What should you do with each group?",
+  "referenceAnswer": "Say it aloud"
+ },
+ {
+  "stimulus": "Customers who bought the model X toaster before March are advised to stop using it. The company has found a problem with the heating switch, and a few units have overheated. A free replacement is available at any store.",
+  "prompt": "What should customers do?",
+  "referenceAnswer": "Stop using the toaster"
+ },
+ {
+  "stimulus": "Customers who bought the model X toaster before March are advised to stop using it. The company has found a problem with the heating switch, and a few units have overheated. A free replacement is available at any store.",
+  "prompt": "What is the problem?",
+  "referenceAnswer": "The heating switch can overheat"
+ },
+ {
+  "stimulus": "Customers who bought the model X toaster before March are advised to stop using it. The company has found a problem with the heating switch, and a few units have overheated. A free replacement is available at any store.",
+  "prompt": "What does the company offer?",
+  "referenceAnswer": "A free replacement"
+ },
+ {
+  "stimulus": "In the north of the country, winters are long and cold, and many villages are cut off by snow for weeks. Residents prepare in autumn by storing food and fuel. Most say the quiet life is worth the difficulty.",
+  "prompt": "What is winter like in the north?",
+  "referenceAnswer": "Long and cold"
+ },
+ {
+  "stimulus": "In the north of the country, winters are long and cold, and many villages are cut off by snow for weeks. Residents prepare in autumn by storing food and fuel. Most say the quiet life is worth the difficulty.",
+  "prompt": "How do residents prepare?",
+  "referenceAnswer": "By storing food and fuel"
+ },
+ {
+  "stimulus": "In the north of the country, winters are long and cold, and many villages are cut off by snow for weeks. Residents prepare in autumn by storing food and fuel. Most say the quiet life is worth the difficulty.",
+  "prompt": "What do most residents think?",
+  "referenceAnswer": "The quiet life is worth the difficulty"
+ },
+ {
+  "stimulus": "You have reached the voicemail of Maria Gomez. I am out of the office until the twelfth. For urgent matters, please contact my colleague, Tom, at extension four five six. Otherwise, leave a message, and I will call you back.",
+  "prompt": "When is Maria back in the office?",
+  "referenceAnswer": "On the twelfth"
+ },
+ {
+  "stimulus": "You have reached the voicemail of Maria Gomez. I am out of the office until the twelfth. For urgent matters, please contact my colleague, Tom, at extension four five six. Otherwise, leave a message, and I will call you back.",
+  "prompt": "Who should be contacted for urgent matters?",
+  "referenceAnswer": "Tom"
+ },
+ {
+  "stimulus": "You have reached the voicemail of Maria Gomez. I am out of the office until the twelfth. For urgent matters, please contact my colleague, Tom, at extension four five six. Otherwise, leave a message, and I will call you back.",
+  "prompt": "What is Tom's extension?",
+  "referenceAnswer": "Four five six"
+ },
+ {
+  "stimulus": "The sports center has introduced a new swimming class for adults who cannot swim. The class is held on Tuesday and Thursday evenings and lasts for eight weeks. A qualified instructor teaches in small groups of six.",
+  "prompt": "Who is the class for?",
+  "referenceAnswer": "Adults who cannot swim"
+ },
+ {
+  "stimulus": "The sports center has introduced a new swimming class for adults who cannot swim. The class is held on Tuesday and Thursday evenings and lasts for eight weeks. A qualified instructor teaches in small groups of six.",
+  "prompt": "How many people are in each group?",
+  "referenceAnswer": "Six"
+ },
+ {
+  "stimulus": "The sports center has introduced a new swimming class for adults who cannot swim. The class is held on Tuesday and Thursday evenings and lasts for eight weeks. A qualified instructor teaches in small groups of six.",
+  "prompt": "How long does the course last?",
+  "referenceAnswer": "Eight weeks"
+ },
+ {
+  "stimulus": "When the factory closed, nearly two hundred people lost their jobs. The government and local businesses worked together to offer training courses. Six months later, more than half of the workers had found new jobs.",
+  "prompt": "How many people lost their jobs?",
+  "referenceAnswer": "Nearly two hundred"
+ },
+ {
+  "stimulus": "When the factory closed, nearly two hundred people lost their jobs. The government and local businesses worked together to offer training courses. Six months later, more than half of the workers had found new jobs.",
+  "prompt": "What was offered to workers?",
+  "referenceAnswer": "Training courses"
+ },
+ {
+  "stimulus": "When the factory closed, nearly two hundred people lost their jobs. The government and local businesses worked together to offer training courses. Six months later, more than half of the workers had found new jobs.",
+  "prompt": "What happened after six months?",
+  "referenceAnswer": "More than half had found new jobs"
+ },
+ {
+  "stimulus": "Please read the following instructions before starting the exam. You have two hours. Write your name at the top of every page. You may use a dictionary but not a phone. If you need extra paper, raise your hand.",
+  "prompt": "How long is the exam?",
+  "referenceAnswer": "Two hours"
+ },
+ {
+  "stimulus": "Please read the following instructions before starting the exam. You have two hours. Write your name at the top of every page. You may use a dictionary but not a phone. If you need extra paper, raise your hand.",
+  "prompt": "What can candidates use?",
+  "referenceAnswer": "A dictionary"
+ },
+ {
+  "stimulus": "Please read the following instructions before starting the exam. You have two hours. Write your name at the top of every page. You may use a dictionary but not a phone. If you need extra paper, raise your hand.",
+  "prompt": "What should you do if you need extra paper?",
+  "referenceAnswer": "Raise your hand"
+ },
+ {
+  "stimulus": "The city's oldest market is celebrating its two hundredth anniversary. There will be music, food stalls, and a parade on Saturday. Many traders are offering special discounts, and the first one hundred visitors will receive a free gift.",
+  "prompt": "What is being celebrated?",
+  "referenceAnswer": "The market's two hundredth anniversary"
+ },
+ {
+  "stimulus": "The city's oldest market is celebrating its two hundredth anniversary. There will be music, food stalls, and a parade on Saturday. Many traders are offering special discounts, and the first one hundred visitors will receive a free gift.",
+  "prompt": "What will happen on Saturday?",
+  "referenceAnswer": "Music, food stalls, and a parade"
+ },
+ {
+  "stimulus": "The city's oldest market is celebrating its two hundredth anniversary. There will be music, food stalls, and a parade on Saturday. Many traders are offering special discounts, and the first one hundred visitors will receive a free gift.",
+  "prompt": "Who will get a free gift?",
+  "referenceAnswer": "The first one hundred visitors"
+ },
+ {
+  "stimulus": "Experts say that the best time to send an important email is in the morning, between eight and ten. At that time, people are usually fresh and check their inboxes carefully. Emails sent late on Friday are often ignored until Monday.",
+  "prompt": "When is the best time to send an important email?",
+  "referenceAnswer": "In the morning, between eight and ten"
+ },
+ {
+  "stimulus": "Experts say that the best time to send an important email is in the morning, between eight and ten. At that time, people are usually fresh and check their inboxes carefully. Emails sent late on Friday are often ignored until Monday.",
+  "prompt": "What often happens to emails sent late on Friday?",
+  "referenceAnswer": "They are ignored until Monday"
+ },
+ {
+  "stimulus": "A famous chef has opened a new restaurant in the old railway station. The menu uses only local ingredients, and the prices are moderate. The restaurant has become so popular that customers must book at least a month ahead.",
+  "prompt": "Where is the new restaurant?",
+  "referenceAnswer": "In the old railway station"
+ },
+ {
+  "stimulus": "A famous chef has opened a new restaurant in the old railway station. The menu uses only local ingredients, and the prices are moderate. The restaurant has become so popular that customers must book at least a month ahead.",
+  "prompt": "What kind of ingredients does it use?",
+  "referenceAnswer": "Local ingredients"
+ },
+ {
+  "stimulus": "A famous chef has opened a new restaurant in the old railway station. The menu uses only local ingredients, and the prices are moderate. The restaurant has become so popular that customers must book at least a month ahead.",
+  "prompt": "How far ahead must customers book?",
+  "referenceAnswer": "At least a month"
+ }
+]

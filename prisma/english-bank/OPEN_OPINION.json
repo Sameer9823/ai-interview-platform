@@ -1,0 +1,362 @@
+[
+ {
+  "prompt": "Do you think companies should let employees work from home? Give reasons for your answer."
+ },
+ {
+  "prompt": "Some people prefer to live in a big city, and others prefer a small town. Which do you prefer, and why?"
+ },
+ {
+  "prompt": "Is it better to eat at home or at a restaurant? Explain your opinion."
+ },
+ {
+  "prompt": "What is your favorite way to spend a free weekend, and why do you enjoy it?"
+ },
+ {
+  "prompt": "Do you think people spend too much time on their phones? Give reasons."
+ },
+ {
+  "prompt": "Would you prefer to travel by train or by plane? Explain why."
+ },
+ {
+  "prompt": "Is it better to have a few close friends or many friends? Give reasons for your answer."
+ },
+ {
+  "prompt": "What kind of food would you recommend to a visitor from another country, and why?"
+ },
+ {
+  "prompt": "Do you prefer to shop online or in a store? Explain your choice."
+ },
+ {
+  "prompt": "What do you think is the most important thing in a happy family life?"
+ },
+ {
+  "prompt": "Do you think it is a good idea for people to keep pets in apartments? Give reasons."
+ },
+ {
+  "prompt": "Which season do you like best, and why?"
+ },
+ {
+  "prompt": "Some people like to plan everything in advance, and others prefer to be spontaneous. Which are you, and why?"
+ },
+ {
+  "prompt": "Is it better to rent a home or to buy one? Explain your opinion."
+ },
+ {
+  "prompt": "What is one habit that you would like to change, and why?"
+ },
+ {
+  "prompt": "Do you think cooking at home is important for young people? Give reasons."
+ },
+ {
+  "prompt": "How do you usually relax after a long day, and why does it work for you?"
+ },
+ {
+  "prompt": "Do you prefer to read books or watch films? Explain your choice."
+ },
+ {
+  "prompt": "What is the best way to stay healthy in a busy life? Give reasons."
+ },
+ {
+  "prompt": "If you could live in any country, where would you choose, and why?"
+ },
+ {
+  "prompt": "Do you think neighbors should know each other well? Explain your opinion."
+ },
+ {
+  "prompt": "Is it better to get up early or stay up late? Give reasons for your answer."
+ },
+ {
+  "prompt": "What do you think is the best age to start learning to drive, and why?"
+ },
+ {
+  "prompt": "Do you think people should always tell the truth, even when it is difficult? Explain."
+ },
+ {
+  "prompt": "Which is more important for a good holiday: the place, the people, or the weather? Give reasons."
+ },
+ {
+  "prompt": "Do you think young people today have an easier life than their parents had? Explain."
+ },
+ {
+  "prompt": "Would you like to live in a very tall building? Give reasons for your answer."
+ },
+ {
+  "prompt": "What is your opinion about spending money on expensive clothes?"
+ },
+ {
+  "prompt": "Do you think it is a good idea to have a big wedding? Give reasons."
+ },
+ {
+  "prompt": "Is it better to spend your free time alone or with other people? Explain why."
+ },
+ {
+  "prompt": "Is it better to study alone or with a group? Explain your opinion."
+ },
+ {
+  "prompt": "What is the most useful skill a person can learn, and why?"
+ },
+ {
+  "prompt": "Do you think students should learn practical skills like cooking and repairs at school? Give reasons."
+ },
+ {
+  "prompt": "Is it better to learn a language in a classroom or by living in another country? Explain."
+ },
+ {
+  "prompt": "Do you think homework is important for students? Give reasons for your answer."
+ },
+ {
+  "prompt": "Should university education be free for everyone? Explain your opinion."
+ },
+ {
+  "prompt": "What makes a good teacher, in your opinion?"
+ },
+ {
+  "prompt": "Do you think online classes can be as good as classes in a classroom? Give reasons."
+ },
+ {
+  "prompt": "Is it more important to study something you enjoy or something that leads to a well-paid job? Explain."
+ },
+ {
+  "prompt": "Do you think children should learn a second language at a young age? Give reasons."
+ },
+ {
+  "prompt": "How can people keep learning after they finish school? Give examples."
+ },
+ {
+  "prompt": "Do you think exams are a good way to test what students know? Explain your opinion."
+ },
+ {
+  "prompt": "What subject do you think every student should study, and why?"
+ },
+ {
+  "prompt": "Is it better to read a book or watch a video when you want to learn something new? Give reasons."
+ },
+ {
+  "prompt": "Do you think schools should teach students how to manage money? Explain why."
+ },
+ {
+  "prompt": "What is the best way to learn new vocabulary in a foreign language? Give reasons."
+ },
+ {
+  "prompt": "Should students wear uniforms at school? Give reasons for your answer."
+ },
+ {
+  "prompt": "Is it a good idea to take a year off between school and university? Explain your opinion."
+ },
+ {
+  "prompt": "Do you think computers will replace teachers in the future? Give reasons."
+ },
+ {
+  "prompt": "What is the biggest challenge when learning a new skill, and how can you overcome it?"
+ },
+ {
+  "prompt": "Do you think students learn more from success or from mistakes? Explain."
+ },
+ {
+  "prompt": "Is it important for students to learn about the history of their own country? Give reasons."
+ },
+ {
+  "prompt": "Do you think group projects are fair to every student? Explain your opinion."
+ },
+ {
+  "prompt": "How important is it to learn how to speak in public? Give reasons."
+ },
+ {
+  "prompt": "Is it better to study in a large university or a small college? Explain your choice."
+ },
+ {
+  "prompt": "Do you think students should be allowed to use phones in class? Give reasons."
+ },
+ {
+  "prompt": "What advice would you give to someone who wants to improve their English quickly?"
+ },
+ {
+  "prompt": "Do you think reading every day is a good habit? Explain why."
+ },
+ {
+  "prompt": "Is it better to have a lot of homework or very little? Give reasons for your answer."
+ },
+ {
+  "prompt": "Do you think people can learn everything they need from the internet? Explain your opinion."
+ },
+ {
+  "prompt": "Why is communication important in the workplace? Give examples."
+ },
+ {
+  "prompt": "Is it better to work in a team or to work alone? Explain which you prefer and why."
+ },
+ {
+  "prompt": "Do you think meetings are a good use of time? Give reasons for your answer."
+ },
+ {
+  "prompt": "How should a manager give feedback to an employee who has made a mistake?"
+ },
+ {
+  "prompt": "What are the advantages and disadvantages of working from home?"
+ },
+ {
+  "prompt": "Describe the qualities of a good colleague and explain why they matter."
+ },
+ {
+  "prompt": "Do you think people should change jobs often, or stay in one company for many years? Explain."
+ },
+ {
+  "prompt": "What is the best way to deal with a difficult customer? Give reasons."
+ },
+ {
+  "prompt": "How do you stay calm when you have a tight deadline? Explain what you do."
+ },
+ {
+  "prompt": "Do you think it is better to send an email or to speak to someone in person at work? Give reasons."
+ },
+ {
+  "prompt": "Explain how you would introduce yourself to a new team at work."
+ },
+ {
+  "prompt": "What would you do if a colleague was not doing their share of the work?"
+ },
+ {
+  "prompt": "Is it more important to be fast or accurate when you work? Give reasons for your answer."
+ },
+ {
+  "prompt": "Describe a challenge you faced at work or school and how you solved it."
+ },
+ {
+  "prompt": "What are your professional goals for the next five years, and how will you achieve them?"
+ },
+ {
+  "prompt": "Do you think companies should pay bonuses to employees who work very hard? Explain."
+ },
+ {
+  "prompt": "How would you explain a technical problem to someone who has no technical knowledge?"
+ },
+ {
+  "prompt": "Why is it important to listen carefully when working with other people? Give examples."
+ },
+ {
+  "prompt": "What would make you decide to leave a job? Give reasons."
+ },
+ {
+  "prompt": "Do you think it is possible to have a good balance between work and private life? Explain how."
+ },
+ {
+  "prompt": "How do you prefer to receive instructions from a manager: in writing or in person? Why?"
+ },
+ {
+  "prompt": "Describe a project you worked on and explain what you learned from it."
+ },
+ {
+  "prompt": "What qualities should a good team leader have? Give reasons."
+ },
+ {
+  "prompt": "Is it important to dress formally at work? Explain your opinion."
+ },
+ {
+  "prompt": "How can a company make its employees feel valued? Give some ideas."
+ },
+ {
+  "prompt": "What would you do if you disagreed with your manager's decision?"
+ },
+ {
+  "prompt": "Do you think work experience is more important than a university degree? Give reasons."
+ },
+ {
+  "prompt": "What is the best way to prepare for a job interview? Explain."
+ },
+ {
+  "prompt": "How do you deal with stress at work? Give examples."
+ },
+ {
+  "prompt": "Do you think companies should allow flexible working hours? Explain your opinion."
+ },
+ {
+  "prompt": "Describe how you would handle a customer who is angry about a late delivery."
+ },
+ {
+  "prompt": "Why is it important to be polite in emails to colleagues and clients? Explain."
+ },
+ {
+  "prompt": "What is the most important skill for success in a modern company, and why?"
+ },
+ {
+  "prompt": "Do you think it is good to socialize with colleagues outside of work? Give reasons."
+ },
+ {
+  "prompt": "How should a new employee ask for help without appearing unprepared? Explain."
+ },
+ {
+  "prompt": "Describe the kind of workplace where you would like to work in the future."
+ },
+ {
+  "prompt": "What would you say to a colleague who is often late for meetings?"
+ },
+ {
+  "prompt": "Is it better to specialize in one area or to learn many different skills? Give reasons."
+ },
+ {
+  "prompt": "How should a team handle a mistake that affects a customer? Explain your approach."
+ },
+ {
+  "prompt": "Do you think artificial intelligence will change the way people work? Give reasons."
+ },
+ {
+  "prompt": "Describe a person you admire and explain why."
+ },
+ {
+  "prompt": "Describe your hometown and say what visitors should see there."
+ },
+ {
+  "prompt": "Talk about a time when you helped someone, and explain how you felt."
+ },
+ {
+  "prompt": "Describe your favorite place to relax and explain why it is special to you."
+ },
+ {
+  "prompt": "Talk about an important decision you made and what you learned from it."
+ },
+ {
+  "prompt": "Describe a memorable trip and explain what made it special."
+ },
+ {
+  "prompt": "Tell me about a goal you achieved and how you reached it."
+ },
+ {
+  "prompt": "Describe a skill you learned recently and how you learned it."
+ },
+ {
+  "prompt": "Talk about a teacher or a boss who influenced you and explain how."
+ },
+ {
+  "prompt": "Describe your ideal day, from morning to evening."
+ },
+ {
+  "prompt": "Tell me about a mistake you made and what you learned from it."
+ },
+ {
+  "prompt": "Describe a celebration in your culture and explain why it is important."
+ },
+ {
+  "prompt": "Talk about a book, film, or song that has been important to you, and explain why."
+ },
+ {
+  "prompt": "Describe what you do on a typical weekday."
+ },
+ {
+  "prompt": "Tell me about a difficult situation you handled well."
+ },
+ {
+  "prompt": "Describe the home you would like to live in one day."
+ },
+ {
+  "prompt": "Talk about a hobby you enjoy and explain how you started it."
+ },
+ {
+  "prompt": "Describe a time when you had to learn something quickly and how you managed."
+ },
+ {
+  "prompt": "Tell me about someone in your family who has taught you something important."
+ },
+ {
+  "prompt": "Describe a change that you would like to make in your community and why."
+ }
+]

@@ -1,0 +1,607 @@
+[
+ {
+  "stimulus": "Man: Are you free on Friday? Woman: I have a dentist appointment in the morning, but I am free after lunch. Man: Great, let us meet at two.",
+  "prompt": "When will they meet?",
+  "referenceAnswer": "On Friday at two in the afternoon"
+ },
+ {
+  "stimulus": "Man: Are you free on Friday? Woman: I have a dentist appointment in the morning, but I am free after lunch. Man: Great, let us meet at two.",
+  "prompt": "Why can the woman not meet in the morning?",
+  "referenceAnswer": "She has a dentist appointment"
+ },
+ {
+  "stimulus": "Man: Are you free on Friday? Woman: I have a dentist appointment in the morning, but I am free after lunch. Man: Great, let us meet at two.",
+  "prompt": "Who suggests the meeting time?",
+  "referenceAnswer": "The man"
+ },
+ {
+  "stimulus": "Woman: Did you finish the sales report? Man: Almost. I am still waiting for the numbers from the Chicago office. Woman: The client call is at noon, so please send it before then. Man: I will email it by eleven.",
+  "prompt": "What is the man waiting for?",
+  "referenceAnswer": "Numbers from the Chicago office"
+ },
+ {
+  "stimulus": "Woman: Did you finish the sales report? Man: Almost. I am still waiting for the numbers from the Chicago office. Woman: The client call is at noon, so please send it before then. Man: I will email it by eleven.",
+  "prompt": "What is happening at noon?",
+  "referenceAnswer": "A client call"
+ },
+ {
+  "stimulus": "Woman: Did you finish the sales report? Man: Almost. I am still waiting for the numbers from the Chicago office. Woman: The client call is at noon, so please send it before then. Man: I will email it by eleven.",
+  "prompt": "When will the man send the report?",
+  "referenceAnswer": "By eleven"
+ },
+ {
+  "stimulus": "Woman: Excuse me, does this bus go to the train station? Man: No, you need the number twelve. It stops across the street. Woman: Thank you. How often does it come? Man: About every ten minutes.",
+  "prompt": "Where does the woman want to go?",
+  "referenceAnswer": "To the train station"
+ },
+ {
+  "stimulus": "Woman: Excuse me, does this bus go to the train station? Man: No, you need the number twelve. It stops across the street. Woman: Thank you. How often does it come? Man: About every ten minutes.",
+  "prompt": "Which bus should she take?",
+  "referenceAnswer": "Number twelve"
+ },
+ {
+  "stimulus": "Woman: Excuse me, does this bus go to the train station? Man: No, you need the number twelve. It stops across the street. Woman: Thank you. How often does it come? Man: About every ten minutes.",
+  "prompt": "How often does that bus come?",
+  "referenceAnswer": "Every ten minutes"
+ },
+ {
+  "stimulus": "Man: I would like to change my hotel booking. Woman: Certainly. What dates are you staying? Man: I arrive on the fourth, but now I need to leave one day earlier. Woman: No problem. I have changed your checkout to the ninth.",
+  "prompt": "What does the man want to change?",
+  "referenceAnswer": "His hotel booking"
+ },
+ {
+  "stimulus": "Man: I would like to change my hotel booking. Woman: Certainly. What dates are you staying? Man: I arrive on the fourth, but now I need to leave one day earlier. Woman: No problem. I have changed your checkout to the ninth.",
+  "prompt": "What is the new checkout date?",
+  "referenceAnswer": "The ninth"
+ },
+ {
+  "stimulus": "Woman: Good morning, Blue Sky Travel. How can I help you? Man: I need two tickets to Boston next Tuesday. Woman: There is a flight at seven in the morning and another at four in the afternoon. Man: The afternoon flight, please.",
+  "prompt": "Where does the man want to travel?",
+  "referenceAnswer": "To Boston"
+ },
+ {
+  "stimulus": "Woman: Good morning, Blue Sky Travel. How can I help you? Man: I need two tickets to Boston next Tuesday. Woman: There is a flight at seven in the morning and another at four in the afternoon. Man: The afternoon flight, please.",
+  "prompt": "How many tickets does he need?",
+  "referenceAnswer": "Two"
+ },
+ {
+  "stimulus": "Woman: Good morning, Blue Sky Travel. How can I help you? Man: I need two tickets to Boston next Tuesday. Woman: There is a flight at seven in the morning and another at four in the afternoon. Man: The afternoon flight, please.",
+  "prompt": "Which flight does he choose?",
+  "referenceAnswer": "The four o'clock afternoon flight"
+ },
+ {
+  "stimulus": "Man: Is this seat taken? Woman: No, please sit down. Man: Thanks. Are you here for the conference too? Woman: Yes, I am presenting after lunch. I am a little nervous. Man: I am sure you will do well.",
+  "prompt": "Where are the two people?",
+  "referenceAnswer": "At a conference"
+ },
+ {
+  "stimulus": "Man: Is this seat taken? Woman: No, please sit down. Man: Thanks. Are you here for the conference too? Woman: Yes, I am presenting after lunch. I am a little nervous. Man: I am sure you will do well.",
+  "prompt": "When is the woman presenting?",
+  "referenceAnswer": "After lunch"
+ },
+ {
+  "stimulus": "Man: Is this seat taken? Woman: No, please sit down. Man: Thanks. Are you here for the conference too? Woman: Yes, I am presenting after lunch. I am a little nervous. Man: I am sure you will do well.",
+  "prompt": "How does the woman feel?",
+  "referenceAnswer": "Nervous"
+ },
+ {
+  "stimulus": "Woman: The printer on the second floor is not working again. Man: I will call the technician. Woman: Can you do it right now? I need to print the contract by three. Man: Sure. In the meantime, you can use the printer on the third floor.",
+  "prompt": "What is the problem?",
+  "referenceAnswer": "The second floor printer is not working"
+ },
+ {
+  "stimulus": "Woman: The printer on the second floor is not working again. Man: I will call the technician. Woman: Can you do it right now? I need to print the contract by three. Man: Sure. In the meantime, you can use the printer on the third floor.",
+  "prompt": "What does the man suggest the woman do meanwhile?",
+  "referenceAnswer": "Use the third floor printer"
+ },
+ {
+  "stimulus": "Man: Welcome to Garden Restaurant. Do you have a reservation? Woman: Yes, under the name Patel, for six people at seven thirty. Man: I am sorry, we have it for seven thirty tomorrow. Woman: Oh no, I must have made a mistake. Man: Do not worry. We have a free table for six right now.",
+  "prompt": "What name is the reservation under?",
+  "referenceAnswer": "Patel"
+ },
+ {
+  "stimulus": "Man: Welcome to Garden Restaurant. Do you have a reservation? Woman: Yes, under the name Patel, for six people at seven thirty. Man: I am sorry, we have it for seven thirty tomorrow. Woman: Oh no, I must have made a mistake. Man: Do not worry. We have a free table for six right now.",
+  "prompt": "What was the woman's mistake?",
+  "referenceAnswer": "She came on the wrong day"
+ },
+ {
+  "stimulus": "Man: Welcome to Garden Restaurant. Do you have a reservation? Woman: Yes, under the name Patel, for six people at seven thirty. Man: I am sorry, we have it for seven thirty tomorrow. Woman: Oh no, I must have made a mistake. Man: Do not worry. We have a free table for six right now.",
+  "prompt": "What does the man offer?",
+  "referenceAnswer": "A free table for six right now"
+ },
+ {
+  "stimulus": "Woman: Do you want to share a taxi to the airport? Man: Good idea. My flight leaves at ten past six. Woman: Mine is at six thirty. We should leave the hotel at four. Man: That is early, but I agree.",
+  "prompt": "What do they plan to share?",
+  "referenceAnswer": "A taxi to the airport"
+ },
+ {
+  "stimulus": "Woman: Do you want to share a taxi to the airport? Man: Good idea. My flight leaves at ten past six. Woman: Mine is at six thirty. We should leave the hotel at four. Man: That is early, but I agree.",
+  "prompt": "What time will they leave the hotel?",
+  "referenceAnswer": "At four"
+ },
+ {
+  "stimulus": "Man: How was your interview this morning? Woman: It went well, I think. They asked about my experience with customers. Man: When will you hear from them? Woman: By the end of next week. They have several more candidates to see.",
+  "prompt": "What did the woman do this morning?",
+  "referenceAnswer": "She had a job interview"
+ },
+ {
+  "stimulus": "Man: How was your interview this morning? Woman: It went well, I think. They asked about my experience with customers. Man: When will you hear from them? Woman: By the end of next week. They have several more candidates to see.",
+  "prompt": "When will she hear from the company?",
+  "referenceAnswer": "By the end of next week"
+ },
+ {
+  "stimulus": "Man: How was your interview this morning? Woman: It went well, I think. They asked about my experience with customers. Man: When will you hear from them? Woman: By the end of next week. They have several more candidates to see.",
+  "prompt": "Why will it take that long?",
+  "referenceAnswer": "They have more candidates to see"
+ },
+ {
+  "stimulus": "Woman: The meeting has been moved to Thursday. Man: Why? I thought it was on Wednesday. Woman: The director has to travel to Paris on Wednesday. Man: Okay, I will update my calendar. What time on Thursday? Woman: Ten o'clock, in room B.",
+  "prompt": "Why was the meeting moved?",
+  "referenceAnswer": "The director has to travel to Paris"
+ },
+ {
+  "stimulus": "Woman: The meeting has been moved to Thursday. Man: Why? I thought it was on Wednesday. Woman: The director has to travel to Paris on Wednesday. Man: Okay, I will update my calendar. What time on Thursday? Woman: Ten o'clock, in room B.",
+  "prompt": "What time is the new meeting?",
+  "referenceAnswer": "Ten o'clock"
+ },
+ {
+  "stimulus": "Woman: The meeting has been moved to Thursday. Man: Why? I thought it was on Wednesday. Woman: The director has to travel to Paris on Wednesday. Man: Okay, I will update my calendar. What time on Thursday? Woman: Ten o'clock, in room B.",
+  "prompt": "Which room is it in?",
+  "referenceAnswer": "Room B"
+ },
+ {
+  "stimulus": "Man: Excuse me, I bought this jacket last week, but the zipper is broken. Woman: I am sorry about that. Do you have the receipt? Man: Yes, here it is. Woman: I can exchange it for a new one or give you a refund. Man: A new one, please.",
+  "prompt": "What is wrong with the jacket?",
+  "referenceAnswer": "The zipper is broken"
+ },
+ {
+  "stimulus": "Man: Excuse me, I bought this jacket last week, but the zipper is broken. Woman: I am sorry about that. Do you have the receipt? Man: Yes, here it is. Woman: I can exchange it for a new one or give you a refund. Man: A new one, please.",
+  "prompt": "What does the man choose?",
+  "referenceAnswer": "To exchange it for a new one"
+ },
+ {
+  "stimulus": "Woman: I am thinking of joining a gym. Man: I go to the one near the station. It costs thirty dollars a month. Woman: That sounds reasonable. Is it crowded? Man: In the evenings, yes. I go before work, at six in the morning.",
+  "prompt": "What is the woman thinking of doing?",
+  "referenceAnswer": "Joining a gym"
+ },
+ {
+  "stimulus": "Woman: I am thinking of joining a gym. Man: I go to the one near the station. It costs thirty dollars a month. Woman: That sounds reasonable. Is it crowded? Man: In the evenings, yes. I go before work, at six in the morning.",
+  "prompt": "How much does the man's gym cost?",
+  "referenceAnswer": "Thirty dollars a month"
+ },
+ {
+  "stimulus": "Woman: I am thinking of joining a gym. Man: I go to the one near the station. It costs thirty dollars a month. Woman: That sounds reasonable. Is it crowded? Man: In the evenings, yes. I go before work, at six in the morning.",
+  "prompt": "When does the man go to the gym?",
+  "referenceAnswer": "At six in the morning"
+ },
+ {
+  "stimulus": "Man: Can I help you find something? Woman: I am looking for a birthday gift for my brother. He likes reading. Man: We have a new book about history, and it is on sale today. Woman: That sounds perfect. I will take it.",
+  "prompt": "Who is the gift for?",
+  "referenceAnswer": "The woman's brother"
+ },
+ {
+  "stimulus": "Man: Can I help you find something? Woman: I am looking for a birthday gift for my brother. He likes reading. Man: We have a new book about history, and it is on sale today. Woman: That sounds perfect. I will take it.",
+  "prompt": "Why does the man suggest the history book?",
+  "referenceAnswer": "Her brother likes reading, and it is on sale"
+ },
+ {
+  "stimulus": "Woman: Hello, this is Anna from the front desk. Your taxi has arrived. Man: Thank you, I will be down in five minutes. Woman: Do you need help with your luggage? Man: Yes, I have two large bags.",
+  "prompt": "Who is calling?",
+  "referenceAnswer": "Anna from the front desk"
+ },
+ {
+  "stimulus": "Woman: Hello, this is Anna from the front desk. Your taxi has arrived. Man: Thank you, I will be down in five minutes. Woman: Do you need help with your luggage? Man: Yes, I have two large bags.",
+  "prompt": "What does the man need help with?",
+  "referenceAnswer": "His two large bags"
+ },
+ {
+  "stimulus": "Woman: Hello, this is Anna from the front desk. Your taxi has arrived. Man: Thank you, I will be down in five minutes. Woman: Do you need help with your luggage? Man: Yes, I have two large bags.",
+  "prompt": "When will the man come down?",
+  "referenceAnswer": "In five minutes"
+ },
+ {
+  "stimulus": "Man: The train to Manchester has been delayed. Woman: For how long? Man: About forty minutes, because of a signal problem. Woman: Then I will miss my connection. Man: You can ask at the information desk. They will help you.",
+  "prompt": "Why is the train delayed?",
+  "referenceAnswer": "There is a signal problem"
+ },
+ {
+  "stimulus": "Man: The train to Manchester has been delayed. Woman: For how long? Man: About forty minutes, because of a signal problem. Woman: Then I will miss my connection. Man: You can ask at the information desk. They will help you.",
+  "prompt": "What can the woman do?",
+  "referenceAnswer": "Ask at the information desk"
+ },
+ {
+  "stimulus": "Woman: I am calling about the apartment you advertised. Is it still available? Man: Yes, it is. It has two bedrooms and costs nine hundred dollars a month. Woman: Does that include heating? Man: No, heating is extra, but water is included.",
+  "prompt": "What is the woman calling about?",
+  "referenceAnswer": "An apartment for rent"
+ },
+ {
+  "stimulus": "Woman: I am calling about the apartment you advertised. Is it still available? Man: Yes, it is. It has two bedrooms and costs nine hundred dollars a month. Woman: Does that include heating? Man: No, heating is extra, but water is included.",
+  "prompt": "How much is the rent?",
+  "referenceAnswer": "Nine hundred dollars a month"
+ },
+ {
+  "stimulus": "Woman: I am calling about the apartment you advertised. Is it still available? Man: Yes, it is. It has two bedrooms and costs nine hundred dollars a month. Woman: Does that include heating? Man: No, heating is extra, but water is included.",
+  "prompt": "What is included in the price?",
+  "referenceAnswer": "Water"
+ },
+ {
+  "stimulus": "Man: Did you see the email from the director? Woman: Not yet. What does it say? Man: Everyone must complete the safety course by the end of the month. Woman: How long is the course? Man: About two hours, and it is online.",
+  "prompt": "What is the email about?",
+  "referenceAnswer": "A safety course"
+ },
+ {
+  "stimulus": "Man: Did you see the email from the director? Woman: Not yet. What does it say? Man: Everyone must complete the safety course by the end of the month. Woman: How long is the course? Man: About two hours, and it is online.",
+  "prompt": "How long is the course?",
+  "referenceAnswer": "About two hours"
+ },
+ {
+  "stimulus": "Woman: Would you like to try our new coffee? Man: What is special about it? Woman: It comes from a small farm and has a mild, sweet taste. Man: Okay, I will have a large one, please. Woman: That will be four fifty.",
+  "prompt": "What does the man order?",
+  "referenceAnswer": "A large coffee"
+ },
+ {
+  "stimulus": "Woman: Would you like to try our new coffee? Man: What is special about it? Woman: It comes from a small farm and has a mild, sweet taste. Man: Okay, I will have a large one, please. Woman: That will be four fifty.",
+  "prompt": "How much does it cost?",
+  "referenceAnswer": "Four fifty"
+ },
+ {
+  "stimulus": "Woman: Would you like to try our new coffee? Man: What is special about it? Woman: It comes from a small farm and has a mild, sweet taste. Man: Okay, I will have a large one, please. Woman: That will be four fifty.",
+  "prompt": "What does the woman say about the coffee?",
+  "referenceAnswer": "It has a mild, sweet taste"
+ },
+ {
+  "stimulus": "Man: I am sorry I am late. Woman: The meeting started ten minutes ago. Man: My car would not start this morning, so I took a taxi. Woman: Never mind. We are on the second slide. I will send you the notes afterward.",
+  "prompt": "Why was the man late?",
+  "referenceAnswer": "His car would not start"
+ },
+ {
+  "stimulus": "Man: I am sorry I am late. Woman: The meeting started ten minutes ago. Man: My car would not start this morning, so I took a taxi. Woman: Never mind. We are on the second slide. I will send you the notes afterward.",
+  "prompt": "What will the woman do after the meeting?",
+  "referenceAnswer": "Send him the notes"
+ },
+ {
+  "stimulus": "Woman: Is there a pharmacy near here? Man: Yes, there is one on Oak Street, next to the bank. Woman: How far is it? Man: About five minutes on foot. Go straight and turn right at the traffic light.",
+  "prompt": "What is the woman looking for?",
+  "referenceAnswer": "A pharmacy"
+ },
+ {
+  "stimulus": "Woman: Is there a pharmacy near here? Man: Yes, there is one on Oak Street, next to the bank. Woman: How far is it? Man: About five minutes on foot. Go straight and turn right at the traffic light.",
+  "prompt": "Where is it?",
+  "referenceAnswer": "On Oak Street next to the bank"
+ },
+ {
+  "stimulus": "Woman: Is there a pharmacy near here? Man: Yes, there is one on Oak Street, next to the bank. Woman: How far is it? Man: About five minutes on foot. Go straight and turn right at the traffic light.",
+  "prompt": "How long does it take to walk there?",
+  "referenceAnswer": "About five minutes"
+ },
+ {
+  "stimulus": "Man: Have you booked the venue for the party? Woman: Not yet. The hall costs six hundred dollars, which is more than we planned. Man: What about the community center? Woman: It is only three hundred, so I will call them today.",
+  "prompt": "Why has the woman not booked the hall?",
+  "referenceAnswer": "It is more expensive than planned"
+ },
+ {
+  "stimulus": "Man: Have you booked the venue for the party? Woman: Not yet. The hall costs six hundred dollars, which is more than we planned. Man: What about the community center? Woman: It is only three hundred, so I will call them today.",
+  "prompt": "What will she do?",
+  "referenceAnswer": "Call the community center"
+ },
+ {
+  "stimulus": "Woman: Which department do you work in? Man: I work in marketing, but I am moving to sales next month. Woman: Why the change? Man: I want to meet customers more often. Woman: That sounds like a good opportunity.",
+  "prompt": "Where does the man work now?",
+  "referenceAnswer": "In marketing"
+ },
+ {
+  "stimulus": "Woman: Which department do you work in? Man: I work in marketing, but I am moving to sales next month. Woman: Why the change? Man: I want to meet customers more often. Woman: That sounds like a good opportunity.",
+  "prompt": "Why is he changing departments?",
+  "referenceAnswer": "He wants to meet customers more often"
+ },
+ {
+  "stimulus": "Woman: Which department do you work in? Man: I work in marketing, but I am moving to sales next month. Woman: Why the change? Man: I want to meet customers more often. Woman: That sounds like a good opportunity.",
+  "prompt": "When is he moving?",
+  "referenceAnswer": "Next month"
+ },
+ {
+  "stimulus": "Man: Hello, I would like to renew my library card. Woman: Of course. Do you have your old card? Man: I am afraid I lost it. Woman: That is fine. I will need a photo ID, and there is a two dollar fee.",
+  "prompt": "What does the man want to do?",
+  "referenceAnswer": "Renew his library card"
+ },
+ {
+  "stimulus": "Man: Hello, I would like to renew my library card. Woman: Of course. Do you have your old card? Man: I am afraid I lost it. Woman: That is fine. I will need a photo ID, and there is a two dollar fee.",
+  "prompt": "What does the woman need from him?",
+  "referenceAnswer": "A photo ID"
+ },
+ {
+  "stimulus": "Man: Hello, I would like to renew my library card. Woman: Of course. Do you have your old card? Man: I am afraid I lost it. Woman: That is fine. I will need a photo ID, and there is a two dollar fee.",
+  "prompt": "How much is the fee?",
+  "referenceAnswer": "Two dollars"
+ },
+ {
+  "stimulus": "Woman: The weather forecast says it will rain on Saturday. Man: That is a pity. We planned a picnic. Woman: We could have it on Sunday instead. Man: Good idea. I will tell the others.",
+  "prompt": "What is the problem?",
+  "referenceAnswer": "It will rain on Saturday"
+ },
+ {
+  "stimulus": "Woman: The weather forecast says it will rain on Saturday. Man: That is a pity. We planned a picnic. Woman: We could have it on Sunday instead. Man: Good idea. I will tell the others.",
+  "prompt": "What do they decide?",
+  "referenceAnswer": "To have the picnic on Sunday"
+ },
+ {
+  "stimulus": "Man: Good afternoon. I am here to see Ms. Lopez. Woman: Do you have an appointment? Man: Yes, at two thirty. My name is Mr. Evans. Woman: Please take a seat. She is finishing a call and will be with you in a few minutes.",
+  "prompt": "Who does the man want to see?",
+  "referenceAnswer": "Ms. Lopez"
+ },
+ {
+  "stimulus": "Man: Good afternoon. I am here to see Ms. Lopez. Woman: Do you have an appointment? Man: Yes, at two thirty. My name is Mr. Evans. Woman: Please take a seat. She is finishing a call and will be with you in a few minutes.",
+  "prompt": "What time is his appointment?",
+  "referenceAnswer": "Two thirty"
+ },
+ {
+  "stimulus": "Man: Good afternoon. I am here to see Ms. Lopez. Woman: Do you have an appointment? Man: Yes, at two thirty. My name is Mr. Evans. Woman: Please take a seat. She is finishing a call and will be with you in a few minutes.",
+  "prompt": "What should he do now?",
+  "referenceAnswer": "Take a seat and wait"
+ },
+ {
+  "stimulus": "Woman: I cannot find the file you sent me yesterday. Man: I sent it to your work email, with the subject Budget Plan. Woman: Oh, it went into my junk folder. Man: You should check that folder more often.",
+  "prompt": "Where was the file?",
+  "referenceAnswer": "In the junk folder"
+ },
+ {
+  "stimulus": "Woman: I cannot find the file you sent me yesterday. Man: I sent it to your work email, with the subject Budget Plan. Woman: Oh, it went into my junk folder. Man: You should check that folder more often.",
+  "prompt": "What was the subject of the email?",
+  "referenceAnswer": "Budget Plan"
+ },
+ {
+  "stimulus": "Man: What are you doing for the holiday? Woman: I am flying to Spain to visit my cousin. Man: How long will you stay? Woman: Ten days. She lives near the sea. Man: That sounds lovely. Bring me a postcard.",
+  "prompt": "Where is the woman going?",
+  "referenceAnswer": "To Spain"
+ },
+ {
+  "stimulus": "Man: What are you doing for the holiday? Woman: I am flying to Spain to visit my cousin. Man: How long will you stay? Woman: Ten days. She lives near the sea. Man: That sounds lovely. Bring me a postcard.",
+  "prompt": "Who is she visiting?",
+  "referenceAnswer": "Her cousin"
+ },
+ {
+  "stimulus": "Man: What are you doing for the holiday? Woman: I am flying to Spain to visit my cousin. Man: How long will you stay? Woman: Ten days. She lives near the sea. Man: That sounds lovely. Bring me a postcard.",
+  "prompt": "How long will she stay?",
+  "referenceAnswer": "Ten days"
+ },
+ {
+  "stimulus": "Woman: Do you take credit cards here? Man: Yes, but there is a minimum of ten dollars. Woman: My total is eight fifty. Man: Then I am afraid you will need to pay in cash, or add something small.",
+  "prompt": "What is the minimum amount for credit cards?",
+  "referenceAnswer": "Ten dollars"
+ },
+ {
+  "stimulus": "Woman: Do you take credit cards here? Man: Yes, but there is a minimum of ten dollars. Woman: My total is eight fifty. Man: Then I am afraid you will need to pay in cash, or add something small.",
+  "prompt": "Why can the woman not use her card?",
+  "referenceAnswer": "Her total is below the minimum"
+ },
+ {
+  "stimulus": "Man: Our new colleague starts on Monday. Woman: Do we know her name? Man: It is Sara. She will work at the desk next to mine. Woman: Great. Should we organize a lunch to welcome her? Man: Yes, let us do it on Tuesday.",
+  "prompt": "When does the new colleague start?",
+  "referenceAnswer": "On Monday"
+ },
+ {
+  "stimulus": "Man: Our new colleague starts on Monday. Woman: Do we know her name? Man: It is Sara. She will work at the desk next to mine. Woman: Great. Should we organize a lunch to welcome her? Man: Yes, let us do it on Tuesday.",
+  "prompt": "What does the woman suggest?",
+  "referenceAnswer": "A welcome lunch"
+ },
+ {
+  "stimulus": "Man: Our new colleague starts on Monday. Woman: Do we know her name? Man: It is Sara. She will work at the desk next to mine. Woman: Great. Should we organize a lunch to welcome her? Man: Yes, let us do it on Tuesday.",
+  "prompt": "When will the lunch be?",
+  "referenceAnswer": "On Tuesday"
+ },
+ {
+  "stimulus": "Woman: Can I get a table by the window? Man: I am sorry, all the window tables are taken. Woman: How long is the wait? Man: About twenty minutes. Or I can seat you now at the back. Woman: I will wait, thank you.",
+  "prompt": "What does the woman want?",
+  "referenceAnswer": "A table by the window"
+ },
+ {
+  "stimulus": "Woman: Can I get a table by the window? Man: I am sorry, all the window tables are taken. Woman: How long is the wait? Man: About twenty minutes. Or I can seat you now at the back. Woman: I will wait, thank you.",
+  "prompt": "How long is the wait?",
+  "referenceAnswer": "About twenty minutes"
+ },
+ {
+  "stimulus": "Man: Is the project on schedule? Woman: Mostly. The design is complete, but testing needs another week. Man: Can we still launch on the fifteenth? Woman: If nothing goes wrong, yes. I will confirm on Friday.",
+  "prompt": "What is still unfinished?",
+  "referenceAnswer": "Testing"
+ },
+ {
+  "stimulus": "Man: Is the project on schedule? Woman: Mostly. The design is complete, but testing needs another week. Man: Can we still launch on the fifteenth? Woman: If nothing goes wrong, yes. I will confirm on Friday.",
+  "prompt": "When will the woman confirm the launch date?",
+  "referenceAnswer": "On Friday"
+ },
+ {
+  "stimulus": "Man: Is the project on schedule? Woman: Mostly. The design is complete, but testing needs another week. Man: Can we still launch on the fifteenth? Woman: If nothing goes wrong, yes. I will confirm on Friday.",
+  "prompt": "What is the planned launch date?",
+  "referenceAnswer": "The fifteenth"
+ },
+ {
+  "stimulus": "Woman: I would like to send this package to Japan. Man: Do you want express or standard? Woman: How long does standard take? Man: About ten days, and it costs twenty dollars. Express takes three days and costs fifty.",
+  "prompt": "Where is the package going?",
+  "referenceAnswer": "To Japan"
+ },
+ {
+  "stimulus": "Woman: I would like to send this package to Japan. Man: Do you want express or standard? Woman: How long does standard take? Man: About ten days, and it costs twenty dollars. Express takes three days and costs fifty.",
+  "prompt": "How long does standard delivery take?",
+  "referenceAnswer": "About ten days"
+ },
+ {
+  "stimulus": "Man: Are you coming to the staff party on Friday? Woman: I would like to, but I have to take my daughter to a concert. Man: What a shame. It starts at six. Woman: Maybe I can join you later, after the concert.",
+  "prompt": "Why might the woman miss the party?",
+  "referenceAnswer": "She must take her daughter to a concert"
+ },
+ {
+  "stimulus": "Man: Are you coming to the staff party on Friday? Woman: I would like to, but I have to take my daughter to a concert. Man: What a shame. It starts at six. Woman: Maybe I can join you later, after the concert.",
+  "prompt": "What might she do?",
+  "referenceAnswer": "Join later, after the concert"
+ },
+ {
+  "stimulus": "Woman: How do I get to the city museum? Man: Take the subway to Central Station and walk for ten minutes. Woman: Is there a direct bus? Man: There is, but it is slower because of the traffic.",
+  "prompt": "How can the woman get to the museum quickly?",
+  "referenceAnswer": "By subway to Central Station and a short walk"
+ },
+ {
+  "stimulus": "Woman: How do I get to the city museum? Man: Take the subway to Central Station and walk for ten minutes. Woman: Is there a direct bus? Man: There is, but it is slower because of the traffic.",
+  "prompt": "Why is the bus slower?",
+  "referenceAnswer": "Because of the traffic"
+ },
+ {
+  "stimulus": "Man: I think I left my wallet in the taxi. Woman: Do you remember which company? Man: It was a yellow taxi from the station. Woman: Call the company's lost property office. They often keep things for a week.",
+  "prompt": "What did the man lose?",
+  "referenceAnswer": "His wallet"
+ },
+ {
+  "stimulus": "Man: I think I left my wallet in the taxi. Woman: Do you remember which company? Man: It was a yellow taxi from the station. Woman: Call the company's lost property office. They often keep things for a week.",
+  "prompt": "What does the woman advise?",
+  "referenceAnswer": "Call the lost property office"
+ },
+ {
+  "stimulus": "Woman: Your computer is very slow today. Man: I know. I have not restarted it for a week. Woman: Try that first. If it is still slow, I will check for updates. Man: Okay, thanks for your help.",
+  "prompt": "What is the problem with the man's computer?",
+  "referenceAnswer": "It is slow"
+ },
+ {
+  "stimulus": "Woman: Your computer is very slow today. Man: I know. I have not restarted it for a week. Woman: Try that first. If it is still slow, I will check for updates. Man: Okay, thanks for your help.",
+  "prompt": "What does the woman suggest first?",
+  "referenceAnswer": "Restarting it"
+ },
+ {
+  "stimulus": "Man: I am hungry. Shall we have lunch? Woman: I brought a sandwich, but you can go. Man: Where do you recommend? Woman: There is a Thai place across the road. The noodles are excellent, and it is cheap.",
+  "prompt": "What does the woman have for lunch?",
+  "referenceAnswer": "A sandwich"
+ },
+ {
+  "stimulus": "Man: I am hungry. Shall we have lunch? Woman: I brought a sandwich, but you can go. Man: Where do you recommend? Woman: There is a Thai place across the road. The noodles are excellent, and it is cheap.",
+  "prompt": "What does she recommend?",
+  "referenceAnswer": "A Thai restaurant across the road"
+ },
+ {
+  "stimulus": "Man: I am hungry. Shall we have lunch? Woman: I brought a sandwich, but you can go. Man: Where do you recommend? Woman: There is a Thai place across the road. The noodles are excellent, and it is cheap.",
+  "prompt": "What is good about it?",
+  "referenceAnswer": "The noodles are excellent and cheap"
+ },
+ {
+  "stimulus": "Woman: Excuse me, is this the line for tickets? Man: No, this is for people who already have tickets. The ticket desk is on the left. Woman: Thank you. Is it open? Man: Yes, but it closes at five, so hurry.",
+  "prompt": "Which line is the man in?",
+  "referenceAnswer": "The line for people who already have tickets"
+ },
+ {
+  "stimulus": "Woman: Excuse me, is this the line for tickets? Man: No, this is for people who already have tickets. The ticket desk is on the left. Woman: Thank you. Is it open? Man: Yes, but it closes at five, so hurry.",
+  "prompt": "When does the ticket desk close?",
+  "referenceAnswer": "At five"
+ },
+ {
+  "stimulus": "Man: What time does the film start? Woman: At eight fifteen, but there are twenty minutes of advertisements. Man: Then we can arrive at eight thirty. Woman: I would rather be on time. The seats are not reserved.",
+  "prompt": "When does the film start?",
+  "referenceAnswer": "At eight fifteen"
+ },
+ {
+  "stimulus": "Man: What time does the film start? Woman: At eight fifteen, but there are twenty minutes of advertisements. Man: Then we can arrive at eight thirty. Woman: I would rather be on time. The seats are not reserved.",
+  "prompt": "Why does the woman want to be on time?",
+  "referenceAnswer": "The seats are not reserved"
+ },
+ {
+  "stimulus": "Woman: How is your new apartment? Man: It is bigger than my old one, but the neighbors are quite noisy. Woman: Did you talk to them? Man: Not yet. I might leave a polite note.",
+  "prompt": "What is the problem with the apartment?",
+  "referenceAnswer": "The neighbors are noisy"
+ },
+ {
+  "stimulus": "Woman: How is your new apartment? Man: It is bigger than my old one, but the neighbors are quite noisy. Woman: Did you talk to them? Man: Not yet. I might leave a polite note.",
+  "prompt": "What might the man do?",
+  "referenceAnswer": "Leave a polite note"
+ },
+ {
+  "stimulus": "Man: I would like to open a bank account. Woman: Certainly. Are you a student? Man: No, I work at the hospital. Woman: Then you need a current account. Please bring your passport and a letter from your employer.",
+  "prompt": "What does the man want to do?",
+  "referenceAnswer": "Open a bank account"
+ },
+ {
+  "stimulus": "Man: I would like to open a bank account. Woman: Certainly. Are you a student? Man: No, I work at the hospital. Woman: Then you need a current account. Please bring your passport and a letter from your employer.",
+  "prompt": "What must he bring?",
+  "referenceAnswer": "His passport and a letter from his employer"
+ },
+ {
+  "stimulus": "Woman: Our team needs two more people for this project. Man: I can ask the engineering group. Woman: We need someone with experience in data. Man: I know a good candidate. I will send you her details today.",
+  "prompt": "What does the team need?",
+  "referenceAnswer": "Two more people"
+ },
+ {
+  "stimulus": "Woman: Our team needs two more people for this project. Man: I can ask the engineering group. Woman: We need someone with experience in data. Man: I know a good candidate. I will send you her details today.",
+  "prompt": "What will the man send?",
+  "referenceAnswer": "A candidate's details"
+ },
+ {
+  "stimulus": "Man: Excuse me, you are sitting in my seat. Woman: Oh, this is seat fourteen A? Man: Yes. Mine is fourteen A. Woman: I am sorry. My ticket says fourteen D. I will move.",
+  "prompt": "What is the man's seat number?",
+  "referenceAnswer": "Fourteen A"
+ },
+ {
+  "stimulus": "Man: Excuse me, you are sitting in my seat. Woman: Oh, this is seat fourteen A? Man: Yes. Mine is fourteen A. Woman: I am sorry. My ticket says fourteen D. I will move.",
+  "prompt": "What is the woman's seat number?",
+  "referenceAnswer": "Fourteen D"
+ },
+ {
+  "stimulus": "Woman: Did you hear that the cafeteria is closing for repairs? Man: For how long? Woman: Two weeks, starting Monday. Man: Then I will bring my own lunch. Do you know a good place to eat nearby? Woman: There is a deli around the corner.",
+  "prompt": "Why is the cafeteria closing?",
+  "referenceAnswer": "For repairs"
+ },
+ {
+  "stimulus": "Woman: Did you hear that the cafeteria is closing for repairs? Man: For how long? Woman: Two weeks, starting Monday. Man: Then I will bring my own lunch. Do you know a good place to eat nearby? Woman: There is a deli around the corner.",
+  "prompt": "How long will it be closed?",
+  "referenceAnswer": "Two weeks"
+ },
+ {
+  "stimulus": "Woman: Did you hear that the cafeteria is closing for repairs? Man: For how long? Woman: Two weeks, starting Monday. Man: Then I will bring my own lunch. Do you know a good place to eat nearby? Woman: There is a deli around the corner.",
+  "prompt": "Where does the woman suggest eating?",
+  "referenceAnswer": "A deli around the corner"
+ },
+ {
+  "stimulus": "Man: I am calling to complain about my internet connection. Woman: I am sorry to hear that. What is the problem? Man: It disconnects several times a day. Woman: I will send a technician tomorrow between nine and twelve.",
+  "prompt": "What is the man's problem?",
+  "referenceAnswer": "His internet keeps disconnecting"
+ },
+ {
+  "stimulus": "Man: I am calling to complain about my internet connection. Woman: I am sorry to hear that. What is the problem? Man: It disconnects several times a day. Woman: I will send a technician tomorrow between nine and twelve.",
+  "prompt": "When will the technician come?",
+  "referenceAnswer": "Tomorrow between nine and twelve"
+ },
+ {
+  "stimulus": "Woman: I am looking for a quiet place to work. Man: The library has a study room on the third floor. Woman: Do I need to book it? Man: Yes, you can book online for up to two hours at a time.",
+  "prompt": "What does the woman need?",
+  "referenceAnswer": "A quiet place to work"
+ },
+ {
+  "stimulus": "Woman: I am looking for a quiet place to work. Man: The library has a study room on the third floor. Woman: Do I need to book it? Man: Yes, you can book online for up to two hours at a time.",
+  "prompt": "How long can she book the room?",
+  "referenceAnswer": "Up to two hours"
+ },
+ {
+  "stimulus": "Man: What did you think of the presentation? Woman: It was clear, but too long. Man: I agree. The last section could have been shorter. Woman: I will tell her after lunch and suggest cutting a few slides.",
+  "prompt": "What was the woman's criticism?",
+  "referenceAnswer": "The presentation was too long"
+ },
+ {
+  "stimulus": "Man: What did you think of the presentation? Woman: It was clear, but too long. Man: I agree. The last section could have been shorter. Woman: I will tell her after lunch and suggest cutting a few slides.",
+  "prompt": "What will she suggest?",
+  "referenceAnswer": "Cutting a few slides"
+ },
+ {
+  "stimulus": "Woman: Could I speak to the manager, please? Man: I am sorry, she is out of the office until Wednesday. Woman: It is about a delivery that never arrived. Man: I can help you with that. Please give me your order number.",
+  "prompt": "Why can the woman not speak to the manager?",
+  "referenceAnswer": "The manager is out until Wednesday"
+ },
+ {
+  "stimulus": "Woman: Could I speak to the manager, please? Man: I am sorry, she is out of the office until Wednesday. Woman: It is about a delivery that never arrived. Man: I can help you with that. Please give me your order number.",
+  "prompt": "What does the man ask for?",
+  "referenceAnswer": "The order number"
+ },
+ {
+  "stimulus": "Man: How long have you worked here? Woman: Almost six years. I started as an assistant and became a team leader last year. Man: Do you enjoy it? Woman: Very much. The people are friendly, and I learn something new every month.",
+  "prompt": "How long has the woman worked there?",
+  "referenceAnswer": "Almost six years"
+ },
+ {
+  "stimulus": "Man: How long have you worked here? Woman: Almost six years. I started as an assistant and became a team leader last year. Man: Do you enjoy it? Woman: Very much. The people are friendly, and I learn something new every month.",
+  "prompt": "What is her position now?",
+  "referenceAnswer": "Team leader"
+ }
+]

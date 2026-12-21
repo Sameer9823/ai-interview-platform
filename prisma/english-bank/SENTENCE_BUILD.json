@@ -1,0 +1,712 @@
+[
+ {
+  "stimulus": "is sleeping / the cat / on the sofa",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The cat is sleeping on the sofa."
+ },
+ {
+  "stimulus": "the newspaper every morning / reads / my father",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "My father reads the newspaper every morning."
+ },
+ {
+  "stimulus": "are waiting / outside the classroom / the students",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The students are waiting outside the classroom."
+ },
+ {
+  "stimulus": "at a small cafe / we / had lunch",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "We had lunch at a small cafe."
+ },
+ {
+  "stimulus": "the bus / at half past eight / arrives",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The bus arrives at half past eight."
+ },
+ {
+  "stimulus": "bought / she / a new dress yesterday",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "She bought a new dress yesterday."
+ },
+ {
+  "stimulus": "at nine o'clock / opens / the shop",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The shop opens at nine o'clock."
+ },
+ {
+  "stimulus": "plays football / after school / my brother",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "My brother plays football after school."
+ },
+ {
+  "stimulus": "some warm milk / the baby / is drinking",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The baby is drinking some warm milk."
+ },
+ {
+  "stimulus": "they / a movie tonight / are watching",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "They are watching a movie tonight."
+ },
+ {
+  "stimulus": "left my keys / I / on the kitchen table",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "I left my keys on the kitchen table."
+ },
+ {
+  "stimulus": "a lot of homework / gave us / our teacher",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Our teacher gave us a lot of homework."
+ },
+ {
+  "stimulus": "works / in a large hospital / the doctor",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The doctor works in a large hospital."
+ },
+ {
+  "stimulus": "to the office every day / he / walks",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "He walks to the office every day."
+ },
+ {
+  "stimulus": "the train / very crowded / was",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The train was very crowded."
+ },
+ {
+  "stimulus": "lives / my sister / in a different country",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "My sister lives in a different country."
+ },
+ {
+  "stimulus": "a big snowman / built / the children",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The children built a big snowman."
+ },
+ {
+  "stimulus": "are going / to the beach tomorrow / we",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "We are going to the beach tomorrow."
+ },
+ {
+  "stimulus": "our drinks quickly / the waiter / brought",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The waiter brought our drinks quickly."
+ },
+ {
+  "stimulus": "I / to bed before eleven / usually go",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "I usually go to bed before eleven."
+ },
+ {
+  "stimulus": "is / the library / next to the post office",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The library is next to the post office."
+ },
+ {
+  "stimulus": "three languages very well / speaks / she",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "She speaks three languages very well."
+ },
+ {
+  "stimulus": "ran / across the green field / the dog",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The dog ran across the green field."
+ },
+ {
+  "stimulus": "a beautiful garden / my neighbor / has",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "My neighbor has a beautiful garden."
+ },
+ {
+  "stimulus": "the lesson / at ten fifteen / starts",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The lesson starts at ten fifteen."
+ },
+ {
+  "stimulus": "forgot / he / his umbrella at home",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "He forgot his umbrella at home."
+ },
+ {
+  "stimulus": "twenty dollars each / cost / the tickets",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The tickets cost twenty dollars each."
+ },
+ {
+  "stimulus": "visited / the museum last weekend / we",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "We visited the museum last weekend."
+ },
+ {
+  "stimulus": "fresh eggs and milk / the farmer / sells",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The farmer sells fresh eggs and milk."
+ },
+ {
+  "stimulus": "my friend / me last night / called",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "My friend called me last night."
+ },
+ {
+  "stimulus": "tastes / the soup / very good today",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The soup tastes very good today."
+ },
+ {
+  "stimulus": "next to the window / sits / the new student",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The new student sits next to the window."
+ },
+ {
+  "stimulus": "need / a quiet place to study / I",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "I need a quiet place to study."
+ },
+ {
+  "stimulus": "the plane safely / the pilot / landed",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The pilot landed the plane safely."
+ },
+ {
+  "stimulus": "our team / the game on Saturday / won",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Our team won the game on Saturday."
+ },
+ {
+  "stimulus": "is carrying / the girl / a heavy bag",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The girl is carrying a heavy bag."
+ },
+ {
+  "stimulus": "at midnight / ended / the movie",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The movie ended at midnight."
+ },
+ {
+  "stimulus": "are cooking / dinner in the kitchen / my parents",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "My parents are cooking dinner in the kitchen."
+ },
+ {
+  "stimulus": "close to the station / the hotel / is",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The hotel is close to the station."
+ },
+ {
+  "stimulus": "we / the last bus home / missed",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "We missed the last bus home."
+ },
+ {
+  "stimulus": "wrote / she / a long letter to her aunt",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "She wrote a long letter to her aunt."
+ },
+ {
+  "stimulus": "every question politely / answered / the manager",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The manager answered every question politely."
+ },
+ {
+  "stimulus": "is / very cold in winter / the river",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The river is very cold in winter."
+ },
+ {
+  "stimulus": "on the desk / my phone / is charging",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "My phone is charging on the desk."
+ },
+ {
+  "stimulus": "the boys / in the garden / are playing",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The boys are playing in the garden."
+ },
+ {
+  "stimulus": "is busy / the market / on Saturday mornings",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The market is busy on Saturday mornings."
+ },
+ {
+  "stimulus": "to a nearby restaurant / we went / after the meeting",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "After the meeting we went to a nearby restaurant."
+ },
+ {
+  "stimulus": "is repairing / the broken printer / the technician",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The technician is repairing the broken printer."
+ },
+ {
+  "stimulus": "on this project since March / my colleague / has been working",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "My colleague has been working on this project since March."
+ },
+ {
+  "stimulus": "the customers / for the store to open / were waiting",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The customers were waiting for the store to open."
+ },
+ {
+  "stimulus": "must be finished / the report / by Friday afternoon",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The report must be finished by Friday afternoon."
+ },
+ {
+  "stimulus": "when the phone rang / was reading / she",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "She was reading when the phone rang."
+ },
+ {
+  "stimulus": "the baker / prepares fresh bread / every morning",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Every morning the baker prepares fresh bread."
+ },
+ {
+  "stimulus": "its decision next week / the committee / will announce",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The committee will announce its decision next week."
+ },
+ {
+  "stimulus": "we / for a larger apartment / are looking",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "We are looking for a larger apartment."
+ },
+ {
+  "stimulus": "has canceled / the airline / all flights to the capital",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The airline has canceled all flights to the capital."
+ },
+ {
+  "stimulus": "all the windows / please close / before leaving",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Before leaving, please close all the windows."
+ },
+ {
+  "stimulus": "helps / employees save a lot of time / the new software",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The new software helps employees save a lot of time."
+ },
+ {
+  "stimulus": "to Canada two years ago / my cousin / moved",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "My cousin moved to Canada two years ago."
+ },
+ {
+  "stimulus": "the guide / the visitors around the old castle / showed",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The guide showed the visitors around the old castle."
+ },
+ {
+  "stimulus": "my grandparents / on Sunday afternoons / visit the park",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "On Sunday afternoons my grandparents visit the park."
+ },
+ {
+  "stimulus": "to open a new branch / is planning / the company",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The company is planning to open a new branch."
+ },
+ {
+  "stimulus": "had finished / their exams by noon / the students",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The students had finished their exams by noon."
+ },
+ {
+  "stimulus": "the invoice before the end of the month / we / should send",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "We should send the invoice before the end of the month."
+ },
+ {
+  "stimulus": "the nurse / the patient to wait outside / asked",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The nurse asked the patient to wait outside."
+ },
+ {
+  "stimulus": "went out / the lights / during the storm",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The lights went out during the storm."
+ },
+ {
+  "stimulus": "how the new system works / explained / my manager",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "My manager explained how the new system works."
+ },
+ {
+  "stimulus": "were taking / photographs of the fountain / the tourists",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The tourists were taking photographs of the fountain."
+ },
+ {
+  "stimulus": "sometime tomorrow morning / the delivery / will arrive",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The delivery will arrive sometime tomorrow morning."
+ },
+ {
+  "stimulus": "I / cooking with fresh herbs / have never tried",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "I have never tried cooking with fresh herbs."
+ },
+ {
+  "stimulus": "reminded / the instructor / us to bring our passports",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The instructor reminded us to bring our passports."
+ },
+ {
+  "stimulus": "because of an accident / was closed / the road",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The road was closed because of an accident."
+ },
+ {
+  "stimulus": "called / the hotel to change her booking / she",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "She called the hotel to change her booking."
+ },
+ {
+  "stimulus": "to attend the safety training / all employees / are required",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "All employees are required to attend the safety training."
+ },
+ {
+  "stimulus": "the museum / free entry on the first Sunday / offers",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The museum offers free entry on the first Sunday."
+ },
+ {
+  "stimulus": "scored / the player / two goals in the second half",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The player scored two goals in the second half."
+ },
+ {
+  "stimulus": "the customer a receipt and a bag / handed / the clerk",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The clerk handed the customer a receipt and a bag."
+ },
+ {
+  "stimulus": "have decided / to postpone the picnic until next week / we",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "We have decided to postpone the picnic until next week."
+ },
+ {
+  "stimulus": "a balcony and a small garden / the apartment / has",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The apartment has a balcony and a small garden."
+ },
+ {
+  "stimulus": "our neighbors / their house bright yellow / are painting",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Our neighbors are painting their house bright yellow."
+ },
+ {
+  "stimulus": "was so interesting / the lecture / that nobody wanted to leave",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The lecture was so interesting that nobody wanted to leave."
+ },
+ {
+  "stimulus": "travel to the coast / many families / during the summer",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "During the summer many families travel to the coast."
+ },
+ {
+  "stimulus": "will give / you the key to your room / the receptionist",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The receptionist will give you the key to your room."
+ },
+ {
+  "stimulus": "the students for their hard work / the teacher / praised",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The teacher praised the students for their hard work."
+ },
+ {
+  "stimulus": "my brother / as an engineer in a large company / works",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "My brother works as an engineer in a large company."
+ },
+ {
+  "stimulus": "closes / the supermarket / earlier than usual on holidays",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The supermarket closes earlier than usual on holidays."
+ },
+ {
+  "stimulus": "to remain in their seats / were told / the passengers",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The passengers were told to remain in their seats."
+ },
+ {
+  "stimulus": "is being repaired / by a team of workers / the old bridge",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The old bridge is being repaired by a team of workers."
+ },
+ {
+  "stimulus": "in the first week of October / the course / will begin",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The course will begin in the first week of October."
+ },
+ {
+  "stimulus": "the waiter / the fish with vegetables / recommended",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The waiter recommended the fish with vegetables."
+ },
+ {
+  "stimulus": "invited / my friend / me to her birthday party",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "My friend invited me to her birthday party."
+ },
+ {
+  "stimulus": "paper in the middle of the job / ran out of / the printer",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The printer ran out of paper in the middle of the job."
+ },
+ {
+  "stimulus": "would like / to make an appointment for Tuesday / I",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "I would like to make an appointment for Tuesday."
+ },
+ {
+  "stimulus": "the wheat this week / the farmers / are harvesting",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The farmers are harvesting the wheat this week."
+ },
+ {
+  "stimulus": "the bank / a small fee for international transfers / charges",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The bank charges a small fee for international transfers."
+ },
+ {
+  "stimulus": "gathered / the team / in the conference room at ten",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The team gathered in the conference room at ten."
+ },
+ {
+  "stimulus": "everyone for coming today / thanked / the speaker",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The speaker thanked everyone for coming today."
+ },
+ {
+  "stimulus": "helped / me choose a new jacket / the shop assistant",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The shop assistant helped me choose a new jacket."
+ },
+ {
+  "stimulus": "much warmer this week / the weather / has been",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The weather has been much warmer this week."
+ },
+ {
+  "stimulus": "the contract / by both companies on Monday / was signed",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The contract was signed by both companies on Monday."
+ },
+ {
+  "stimulus": "boarded / the passengers / the plane through gate seven",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The passengers boarded the plane through gate seven."
+ },
+ {
+  "stimulus": "the report before leaving / she finished / although she was tired",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Although she was tired, she finished the report before leaving."
+ },
+ {
+  "stimulus": "please help / your colleagues with their tasks / if you finish early",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "If you finish early, please help your colleagues with their tasks."
+ },
+ {
+  "stimulus": "the hotel after midnight / because the flight was delayed / we reached",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Because the flight was delayed, we reached the hotel after midnight."
+ },
+ {
+  "stimulus": "the manager / will retire next spring / who has worked here for ten years",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The manager, who has worked here for ten years, will retire next spring."
+ },
+ {
+  "stimulus": "customers have / since the new system was installed / received their orders faster",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Since the new system was installed, customers have received their orders faster."
+ },
+ {
+  "stimulus": "has been approved / that was submitted last week / the proposal",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The proposal that was submitted last week has been approved."
+ },
+ {
+  "stimulus": "the match / will be canceled / unless it stops raining",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Unless it stops raining, the match will be canceled."
+ },
+ {
+  "stimulus": "will be sent by courier / the documents / that you requested",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The documents that you requested will be sent by courier."
+ },
+ {
+  "stimulus": "when the meeting ended / went back to their desks / everyone",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "When the meeting ended, everyone went back to their desks."
+ },
+ {
+  "stimulus": "was explained / the new policy / to all staff by the director",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The new policy was explained to all staff by the director."
+ },
+ {
+  "stimulus": "is always full / the restaurant / although the prices are high",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Although the prices are high, the restaurant is always full."
+ },
+ {
+  "stimulus": "had already discovered / the problem before the inspection / the engineers",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The engineers had already discovered the problem before the inspection."
+ },
+ {
+  "stimulus": "travel to the mountains on Sunday / if the weather improves / we will",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "If the weather improves, we will travel to the mountains on Sunday."
+ },
+ {
+  "stimulus": "the applicants / will be invited for an interview / who pass the first test",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The applicants who pass the first test will be invited for an interview."
+ },
+ {
+  "stimulus": "both parties / before the contract can be signed / must read it carefully",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Before the contract can be signed, both parties must read it carefully."
+ },
+ {
+  "stimulus": "is being renovated / which was constructed in 1950 / the building",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The building, which was constructed in 1950, is being renovated."
+ },
+ {
+  "stimulus": "the waiters / will begin serving dinner / as soon as the guests arrive",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "As soon as the guests arrive, the waiters will begin serving dinner."
+ },
+ {
+  "stimulus": "were published in a national newspaper / the results / of the survey",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The results of the survey were published in a national newspaper."
+ },
+ {
+  "stimulus": "even though he had little experience / the position immediately / he was offered",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Even though he had little experience, he was offered the position immediately."
+ },
+ {
+  "stimulus": "are tested / the products / before they are sent to customers",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The products are tested before they are sent to customers."
+ },
+ {
+  "stimulus": "continued their tasks in another room / the staff / while the technicians were working",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "While the technicians were working, the staff continued their tasks in another room."
+ },
+ {
+  "stimulus": "which looked simple at first / turned out to be expensive / the plan",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The plan, which looked simple at first, turned out to be expensive."
+ },
+ {
+  "stimulus": "left the house later / had we known about the delay / we would have",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Had we known about the delay, we would have left the house later."
+ },
+ {
+  "stimulus": "the more she practiced / she became / the more confident",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The more she practiced, the more confident she became."
+ },
+ {
+  "stimulus": "the audience / after the speaker had finished / asked several difficult questions",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "After the speaker had finished, the audience asked several difficult questions."
+ },
+ {
+  "stimulus": "because the port was closed by strong winds / was delayed / the shipment",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The shipment was delayed because the port was closed by strong winds."
+ },
+ {
+  "stimulus": "he also / helped the others complete their work / not only did he finish early",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Not only did he finish early, he also helped the others complete their work."
+ },
+ {
+  "stimulus": "has been renovated since then / the hotel / where we stayed last summer",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The hotel where we stayed last summer has been renovated since then."
+ },
+ {
+  "stimulus": "in spite of the heavy traffic / arrived before nine / most employees",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "In spite of the heavy traffic, most employees arrived before nine."
+ },
+ {
+  "stimulus": "asked / the director / whether the budget had been approved yet",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The director asked whether the budget had been approved yet."
+ },
+ {
+  "stimulus": "that the tour would begin in ten minutes / were told / the visitors",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The visitors were told that the tour would begin in ten minutes."
+ },
+ {
+  "stimulus": "the project / would have finished on time / if the company had hired more staff",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "If the company had hired more staff, the project would have finished on time."
+ },
+ {
+  "stimulus": "decided to leave the school / the teacher / whom everyone respected",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The teacher whom everyone respected decided to leave the school."
+ },
+ {
+  "stimulus": "once the payment has been received / will be shipped within two days / your order",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Once the payment has been received, your order will be shipped within two days."
+ },
+ {
+  "stimulus": "which had been reserved online / the tickets / were collected at the entrance",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The tickets, which had been reserved online, were collected at the entrance."
+ },
+ {
+  "stimulus": "failed to meet the deadline / the team / despite working all night",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Despite working all night, the team failed to meet the deadline."
+ },
+ {
+  "stimulus": "are written / so that anyone can follow them / the instructions",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The instructions are written so that anyone can follow them."
+ },
+ {
+  "stimulus": "a certificate from the college / whoever finishes the course / will receive",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Whoever finishes the course will receive a certificate from the college."
+ },
+ {
+  "stimulus": "the factory / is about to close / which employs three hundred people",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "The factory, which employs three hundred people, is about to close."
+ },
+ {
+  "stimulus": "nobody / until the manager arrives / is allowed to enter the office",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Until the manager arrives, nobody is allowed to enter the office."
+ },
+ {
+  "stimulus": "are spending less on holidays / many families / because prices have risen sharply",
+  "prompt": "Now say the sentence.",
+  "referenceAnswer": "Because prices have risen sharply, many families are spending less on holidays."
+ }
+]

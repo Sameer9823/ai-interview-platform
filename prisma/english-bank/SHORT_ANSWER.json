@@ -1,0 +1,646 @@
+[
+ {
+  "prompt": "What do you wear on your head when it is cold?",
+  "referenceAnswer": "A hat or a cap"
+ },
+ {
+  "prompt": "How many days are there in a week?",
+  "referenceAnswer": "Seven"
+ },
+ {
+  "prompt": "What color is the sky on a clear day?",
+  "referenceAnswer": "Blue"
+ },
+ {
+  "prompt": "Which meal do people eat in the morning?",
+  "referenceAnswer": "Breakfast"
+ },
+ {
+  "prompt": "What do you use to write on paper?",
+  "referenceAnswer": "A pen or a pencil"
+ },
+ {
+  "prompt": "How many fingers are on one hand?",
+  "referenceAnswer": "Five"
+ },
+ {
+  "prompt": "Which day comes after Monday?",
+  "referenceAnswer": "Tuesday"
+ },
+ {
+  "prompt": "What do you drink from a cup of tea?",
+  "referenceAnswer": "Tea"
+ },
+ {
+  "prompt": "What animal says meow?",
+  "referenceAnswer": "A cat"
+ },
+ {
+  "prompt": "Where do you sleep at night?",
+  "referenceAnswer": "In a bed or a bedroom"
+ },
+ {
+  "prompt": "What do you call your mother's sister?",
+  "referenceAnswer": "An aunt"
+ },
+ {
+  "prompt": "What do you use to eat soup?",
+  "referenceAnswer": "A spoon"
+ },
+ {
+  "prompt": "What do you call the person who flies a plane?",
+  "referenceAnswer": "A pilot"
+ },
+ {
+  "prompt": "What is the opposite of big?",
+  "referenceAnswer": "Small or little"
+ },
+ {
+  "prompt": "How many wheels does a bicycle have?",
+  "referenceAnswer": "Two"
+ },
+ {
+  "prompt": "What do you wear on your feet inside the house?",
+  "referenceAnswer": "Slippers or socks"
+ },
+ {
+  "prompt": "Which is colder, ice or fire?",
+  "referenceAnswer": "Ice"
+ },
+ {
+  "prompt": "What do you call water that falls from clouds?",
+  "referenceAnswer": "Rain"
+ },
+ {
+  "prompt": "What do you open to enter a room?",
+  "referenceAnswer": "A door"
+ },
+ {
+  "prompt": "What do you use to clean your teeth?",
+  "referenceAnswer": "A toothbrush"
+ },
+ {
+  "prompt": "How many hours are in one day?",
+  "referenceAnswer": "Twenty-four"
+ },
+ {
+  "prompt": "What do you call the first meal after waking up?",
+  "referenceAnswer": "Breakfast"
+ },
+ {
+  "prompt": "What fruit is yellow and long?",
+  "referenceAnswer": "A banana"
+ },
+ {
+  "prompt": "Which month comes after January?",
+  "referenceAnswer": "February"
+ },
+ {
+  "prompt": "What do you call a place where you buy medicine?",
+  "referenceAnswer": "A pharmacy or a drugstore"
+ },
+ {
+  "prompt": "What do you use to take a photograph?",
+  "referenceAnswer": "A camera or a phone"
+ },
+ {
+  "prompt": "What do you call your father's father?",
+  "referenceAnswer": "A grandfather"
+ },
+ {
+  "prompt": "What color are most leaves in summer?",
+  "referenceAnswer": "Green"
+ },
+ {
+  "prompt": "What do you sit on at a table?",
+  "referenceAnswer": "A chair"
+ },
+ {
+  "prompt": "Which is hotter, summer or winter?",
+  "referenceAnswer": "Summer"
+ },
+ {
+  "prompt": "What do you call a person who cooks in a restaurant?",
+  "referenceAnswer": "A chef or a cook"
+ },
+ {
+  "prompt": "What do you use to wash your hands?",
+  "referenceAnswer": "Soap and water"
+ },
+ {
+  "prompt": "What do you call the place where children go to learn?",
+  "referenceAnswer": "A school"
+ },
+ {
+  "prompt": "How many legs does a dog have?",
+  "referenceAnswer": "Four"
+ },
+ {
+  "prompt": "What is the opposite of up?",
+  "referenceAnswer": "Down"
+ },
+ {
+  "prompt": "What do you do with your eyes?",
+  "referenceAnswer": "See or look"
+ },
+ {
+  "prompt": "What is the color of snow?",
+  "referenceAnswer": "White"
+ },
+ {
+  "prompt": "What do you put on bread to make a sandwich?",
+  "referenceAnswer": "Butter, cheese, or meat"
+ },
+ {
+  "prompt": "Which is bigger, a house or a shoe?",
+  "referenceAnswer": "A house"
+ },
+ {
+  "prompt": "What do you call the day after today?",
+  "referenceAnswer": "Tomorrow"
+ },
+ {
+  "prompt": "What do you carry in your hand when it rains?",
+  "referenceAnswer": "An umbrella"
+ },
+ {
+  "prompt": "Where do you keep your clothes?",
+  "referenceAnswer": "In a wardrobe, closet, or drawer"
+ },
+ {
+  "prompt": "What do you call a person who is not young?",
+  "referenceAnswer": "Old or elderly"
+ },
+ {
+  "prompt": "What do you call the number after nine?",
+  "referenceAnswer": "Ten"
+ },
+ {
+  "prompt": "What do you use to dry your body after a shower?",
+  "referenceAnswer": "A towel"
+ },
+ {
+  "prompt": "Which season is usually the coldest?",
+  "referenceAnswer": "Winter"
+ },
+ {
+  "prompt": "What do you call the place where you wait for a train?",
+  "referenceAnswer": "A station or a platform"
+ },
+ {
+  "prompt": "What do you do at night when you are tired?",
+  "referenceAnswer": "Sleep"
+ },
+ {
+  "prompt": "What do you put in a car to make it go?",
+  "referenceAnswer": "Fuel, gas, or petrol"
+ },
+ {
+  "prompt": "What do birds use to fly?",
+  "referenceAnswer": "Wings"
+ },
+ {
+  "prompt": "What do you call a person who writes books?",
+  "referenceAnswer": "An author or a writer"
+ },
+ {
+  "prompt": "What is the opposite of expensive?",
+  "referenceAnswer": "Cheap or inexpensive"
+ },
+ {
+  "prompt": "If today is Wednesday, what day will it be in two days?",
+  "referenceAnswer": "Friday"
+ },
+ {
+  "prompt": "Where would you go to see a doctor?",
+  "referenceAnswer": "A hospital or a clinic"
+ },
+ {
+  "prompt": "What do you call a document that shows your identity?",
+  "referenceAnswer": "An ID card or a passport"
+ },
+ {
+  "prompt": "What do you call money paid to a worker each month?",
+  "referenceAnswer": "A salary or wages"
+ },
+ {
+  "prompt": "Which is heavier, a feather or a stone?",
+  "referenceAnswer": "A stone"
+ },
+ {
+  "prompt": "What is the opposite of arrive?",
+  "referenceAnswer": "Leave or depart"
+ },
+ {
+  "prompt": "What do you call a person who studies at a university?",
+  "referenceAnswer": "A student"
+ },
+ {
+  "prompt": "What do you use to find your way in an unfamiliar city?",
+  "referenceAnswer": "A map or a phone"
+ },
+ {
+  "prompt": "What do you call a meeting between a job candidate and an employer?",
+  "referenceAnswer": "An interview"
+ },
+ {
+  "prompt": "What do you do with a ticket before you travel?",
+  "referenceAnswer": "Buy or show it"
+ },
+ {
+  "prompt": "What do you call the piece of paper you receive after paying in a shop?",
+  "referenceAnswer": "A receipt"
+ },
+ {
+  "prompt": "What is a word that means the same as begin?",
+  "referenceAnswer": "Start"
+ },
+ {
+  "prompt": "What is the opposite of difficult?",
+  "referenceAnswer": "Easy"
+ },
+ {
+  "prompt": "How many minutes are in half an hour?",
+  "referenceAnswer": "Thirty"
+ },
+ {
+  "prompt": "What do you call the person who brings your food in a restaurant?",
+  "referenceAnswer": "A waiter or a waitress"
+ },
+ {
+  "prompt": "Which is longer, a minute or an hour?",
+  "referenceAnswer": "An hour"
+ },
+ {
+  "prompt": "What do you call a room where you cook?",
+  "referenceAnswer": "A kitchen"
+ },
+ {
+  "prompt": "What do you call a letter that you send by computer?",
+  "referenceAnswer": "An email"
+ },
+ {
+  "prompt": "What do you need to open a locked door?",
+  "referenceAnswer": "A key"
+ },
+ {
+  "prompt": "What do you call a trip to another country?",
+  "referenceAnswer": "Travel or a journey"
+ },
+ {
+  "prompt": "What is the opposite of buy?",
+  "referenceAnswer": "Sell"
+ },
+ {
+  "prompt": "Which comes first, breakfast or dinner?",
+  "referenceAnswer": "Breakfast"
+ },
+ {
+  "prompt": "What do you call a person who lives next to you?",
+  "referenceAnswer": "A neighbor"
+ },
+ {
+  "prompt": "What do you call the machine that keeps food cold?",
+  "referenceAnswer": "A refrigerator or a fridge"
+ },
+ {
+  "prompt": "What do you do when a phone rings?",
+  "referenceAnswer": "Answer it"
+ },
+ {
+  "prompt": "What do you call the leader of a company?",
+  "referenceAnswer": "A manager, a director, or a CEO"
+ },
+ {
+  "prompt": "What is the plural of the word child?",
+  "referenceAnswer": "Children"
+ },
+ {
+  "prompt": "What is the past tense of the word go?",
+  "referenceAnswer": "Went"
+ },
+ {
+  "prompt": "Where do you usually wait to board a plane?",
+  "referenceAnswer": "At the gate or in the airport"
+ },
+ {
+  "prompt": "What do you call the amount of money you must pay for a service?",
+  "referenceAnswer": "A fee, a price, or a charge"
+ },
+ {
+  "prompt": "How many months have thirty days or fewer?",
+  "referenceAnswer": "Five, or at least four"
+ },
+ {
+  "prompt": "If a shirt costs ten dollars and a hat costs five, how much do they cost together?",
+  "referenceAnswer": "Fifteen dollars"
+ },
+ {
+  "prompt": "What do you call a break between work or classes for food?",
+  "referenceAnswer": "Lunch or a break"
+ },
+ {
+  "prompt": "What do you call someone who works with you?",
+  "referenceAnswer": "A colleague or a coworker"
+ },
+ {
+  "prompt": "What is the opposite of early?",
+  "referenceAnswer": "Late"
+ },
+ {
+  "prompt": "What do you do with an alarm clock?",
+  "referenceAnswer": "Wake up with it"
+ },
+ {
+  "prompt": "What do you call a list of food in a restaurant?",
+  "referenceAnswer": "A menu"
+ },
+ {
+  "prompt": "What do you put on a letter so that it can be delivered?",
+  "referenceAnswer": "A stamp and an address"
+ },
+ {
+  "prompt": "What do you call the activity of looking for a new job?",
+  "referenceAnswer": "Job hunting or applying"
+ },
+ {
+  "prompt": "What is a person who buys things in a shop called?",
+  "referenceAnswer": "A customer"
+ },
+ {
+  "prompt": "What does a dentist look after?",
+  "referenceAnswer": "Teeth"
+ },
+ {
+  "prompt": "Which is faster, a plane or a train?",
+  "referenceAnswer": "A plane"
+ },
+ {
+  "prompt": "What do you call a place where many shops are in one building?",
+  "referenceAnswer": "A mall or a shopping center"
+ },
+ {
+  "prompt": "What is the word for a day when you do not work?",
+  "referenceAnswer": "A holiday or a day off"
+ },
+ {
+  "prompt": "What do you call the machine that washes clothes?",
+  "referenceAnswer": "A washing machine"
+ },
+ {
+  "prompt": "What is the opposite of the word succeed?",
+  "referenceAnswer": "Fail"
+ },
+ {
+  "prompt": "What do you call a person who repairs cars?",
+  "referenceAnswer": "A mechanic"
+ },
+ {
+  "prompt": "If a meeting starts at ten and lasts one hour, when does it end?",
+  "referenceAnswer": "At eleven"
+ },
+ {
+  "prompt": "What do you call the first page of a book where the name is printed?",
+  "referenceAnswer": "The cover or title page"
+ },
+ {
+  "prompt": "What do you need to connect a laptop to the internet?",
+  "referenceAnswer": "Wi-Fi or a network"
+ },
+ {
+  "prompt": "What is the word for a message sent on a phone with words?",
+  "referenceAnswer": "A text message"
+ },
+ {
+  "prompt": "What do you call a person who looks after sick people in a hospital?",
+  "referenceAnswer": "A nurse"
+ },
+ {
+  "prompt": "What do you do with a calendar?",
+  "referenceAnswer": "Check dates or plan days"
+ },
+ {
+  "prompt": "Which is the larger number, fifty or fifteen?",
+  "referenceAnswer": "Fifty"
+ },
+ {
+  "prompt": "What do you call a long period of rain without a break?",
+  "referenceAnswer": "A storm or heavy rain"
+ },
+ {
+  "prompt": "What do you call the end of a work day when people go home?",
+  "referenceAnswer": "Evening or closing time"
+ },
+ {
+  "prompt": "What do you call the document that explains how to use a machine?",
+  "referenceAnswer": "A manual or instructions"
+ },
+ {
+  "prompt": "Where do you go to borrow books?",
+  "referenceAnswer": "A library"
+ },
+ {
+  "prompt": "If a meeting starts at nine thirty and lasts two hours, when does it end?",
+  "referenceAnswer": "At eleven thirty"
+ },
+ {
+  "prompt": "What do you call the amount you pay for a trip on a bus or train?",
+  "referenceAnswer": "A fare"
+ },
+ {
+  "prompt": "If you have ten apples and give away four, how many do you have left?",
+  "referenceAnswer": "Six"
+ },
+ {
+  "prompt": "What do we call a person you pay to live in their house or apartment?",
+  "referenceAnswer": "A landlord"
+ },
+ {
+  "prompt": "What do you call a time in the future when something must be finished?",
+  "referenceAnswer": "A deadline"
+ },
+ {
+  "prompt": "What is a word that means very tired?",
+  "referenceAnswer": "Exhausted"
+ },
+ {
+  "prompt": "What do you call a written agreement between an employer and an employee?",
+  "referenceAnswer": "A contract"
+ },
+ {
+  "prompt": "What is the opposite of the word generous?",
+  "referenceAnswer": "Selfish or mean"
+ },
+ {
+  "prompt": "If a train leaves at six and the trip takes three hours, when does it arrive?",
+  "referenceAnswer": "At nine"
+ },
+ {
+  "prompt": "What do you call an extra amount of money you give to a waiter?",
+  "referenceAnswer": "A tip"
+ },
+ {
+  "prompt": "What do you call a person who gives advice about a subject for money?",
+  "referenceAnswer": "A consultant"
+ },
+ {
+  "prompt": "What do you call a place where you leave your coat in a theater?",
+  "referenceAnswer": "A cloakroom"
+ },
+ {
+  "prompt": "Which is more polite to say to a customer: please wait or wait here?",
+  "referenceAnswer": "Please wait"
+ },
+ {
+  "prompt": "What is the word for a short break in a long meeting?",
+  "referenceAnswer": "A recess or a break"
+ },
+ {
+  "prompt": "If a phone costs two hundred dollars and is half price, how much is it?",
+  "referenceAnswer": "One hundred dollars"
+ },
+ {
+  "prompt": "What do you call a person who comes to visit a hotel?",
+  "referenceAnswer": "A guest"
+ },
+ {
+  "prompt": "What do you call a list of things to do?",
+  "referenceAnswer": "A to-do list or a schedule"
+ },
+ {
+  "prompt": "What do you call a copy of a file kept in case the original is lost?",
+  "referenceAnswer": "A backup"
+ },
+ {
+  "prompt": "What do you call the first day of the working week?",
+  "referenceAnswer": "Monday"
+ },
+ {
+  "prompt": "What is a word that means to make something better?",
+  "referenceAnswer": "Improve"
+ },
+ {
+  "prompt": "How many days are there in two weeks?",
+  "referenceAnswer": "Fourteen"
+ },
+ {
+  "prompt": "What do you call a person who is learning a skill while working?",
+  "referenceAnswer": "A trainee or an apprentice"
+ },
+ {
+  "prompt": "What is a word that means the opposite of increase?",
+  "referenceAnswer": "Decrease or reduce"
+ },
+ {
+  "prompt": "What do you call a plan that shows when events will happen?",
+  "referenceAnswer": "A schedule or timetable"
+ },
+ {
+  "prompt": "If it is three in the afternoon, what time is it in the twenty-four hour clock?",
+  "referenceAnswer": "Fifteen hundred or fifteen o'clock"
+ },
+ {
+  "prompt": "What do you call a machine that makes copies of paper documents?",
+  "referenceAnswer": "A photocopier or a copier"
+ },
+ {
+  "prompt": "What is a word that means to ask someone for something politely?",
+  "referenceAnswer": "Request"
+ },
+ {
+  "prompt": "What do you call a person who is in charge of a team?",
+  "referenceAnswer": "A leader or a manager"
+ },
+ {
+  "prompt": "What do you call it when you tell someone that a meeting is canceled?",
+  "referenceAnswer": "Informing or notifying them"
+ },
+ {
+  "prompt": "If something is not allowed, what is it?",
+  "referenceAnswer": "Forbidden or prohibited"
+ },
+ {
+  "prompt": "What do you call a break from work that you take once a year to travel?",
+  "referenceAnswer": "A vacation or a holiday"
+ },
+ {
+  "prompt": "What do you call a place where you stay when you travel and pay each night?",
+  "referenceAnswer": "A hotel"
+ },
+ {
+  "prompt": "What is the opposite of the word maximum?",
+  "referenceAnswer": "Minimum"
+ },
+ {
+  "prompt": "What do you call a person who watches a game but does not play?",
+  "referenceAnswer": "A spectator or a fan"
+ },
+ {
+  "prompt": "How many weeks are there in a year, roughly?",
+  "referenceAnswer": "Fifty-two"
+ },
+ {
+  "prompt": "What do you call a bill you must pay for electricity?",
+  "referenceAnswer": "A utility bill or an electricity bill"
+ },
+ {
+  "prompt": "What word means a person who is good at solving problems with machines?",
+  "referenceAnswer": "An engineer or a technician"
+ },
+ {
+  "prompt": "What do you call it when two people agree after talking about a price?",
+  "referenceAnswer": "A deal or an agreement"
+ },
+ {
+  "prompt": "What is a word that means a little bit wet?",
+  "referenceAnswer": "Damp or moist"
+ },
+ {
+  "prompt": "If you are late, what should you say to the person waiting?",
+  "referenceAnswer": "Sorry or I apologize"
+ },
+ {
+  "prompt": "What do you call the money a company earns after paying all its costs?",
+  "referenceAnswer": "Profit"
+ },
+ {
+  "prompt": "What is the word for a person who has a job and works for a company?",
+  "referenceAnswer": "An employee"
+ },
+ {
+  "prompt": "What do you call a short talk given to a group about a topic?",
+  "referenceAnswer": "A presentation"
+ },
+ {
+  "prompt": "What word means to look at something carefully to find problems?",
+  "referenceAnswer": "Check, inspect, or review"
+ },
+ {
+  "prompt": "If the temperature drops below zero, what happens to water outside?",
+  "referenceAnswer": "It freezes"
+ },
+ {
+  "prompt": "What do you call a person who travels to a place for fun?",
+  "referenceAnswer": "A tourist"
+ },
+ {
+  "prompt": "What do you call something that happens every year on the same date?",
+  "referenceAnswer": "An annual event or an anniversary"
+ },
+ {
+  "prompt": "What is the word for the person who owns a shop?",
+  "referenceAnswer": "The owner or shopkeeper"
+ },
+ {
+  "prompt": "If you do not understand a word, what can you use to find its meaning?",
+  "referenceAnswer": "A dictionary"
+ },
+ {
+  "prompt": "What do you call the amount of space in a hotel room that is free for another guest?",
+  "referenceAnswer": "A vacancy"
+ },
+ {
+  "prompt": "What is a polite way to ask someone to repeat something?",
+  "referenceAnswer": "Pardon, or could you repeat that"
+ }
+]
