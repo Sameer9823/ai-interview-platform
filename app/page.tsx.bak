@@ -1,0 +1,370 @@
+import { getCurrent } from "@/lib/auth/session";
+import { dashboardFor } from "@/lib/permissions";
+import { LandingHeader } from "@/components/landing/landing-header";
+import { LandingEffects } from "@/components/landing/landing-effects";
+import { LandingFooter } from "@/components/landing/landing-footer";
+import { Button, Card, Heading, Text, VStack, HStack, Grid, Link, Icon } from "@astryxdesign/core";
+
+const TAGLINE = "Confidence is built out loud. Every answer you say today is one less surprise on interview day.";
+
+const FACTS: [string, string][] = [
+  ["6", "interview types"],
+  ["15 to 90", "minute sessions"],
+  ["6", "languages"],
+];
+
+const BENEFITS = [
+  { icon: "microphone", title: "Practice the speaking part", text: "Hear each question aloud and answer with your voice, so your pacing and phrasing get tested, not just your knowledge." },
+  { icon: "target", title: "Questions built around your role", text: "Tell it your target role and, if you have one, paste the job description. Questions follow from both." },
+  { icon: "chats", title: "Follow ups when an answer is thin", text: "The live interviewer can ask for detail on vague or incomplete answers, the way a real panel does." },
+  { icon: "success", title: "A scorecard you can act on", text: "Every interview ends with an overall score, a breakdown by skill, strengths, improvements and next steps." },
+];
+
+const STEPS: [string, string][] = [
+  ["Set it up in under a minute", "Pick your target role, the interview type, how long it should run and how hard it should be."],
+  ["Talk it through", "The interviewer asks, you answer out loud. Mute the microphone or end the interview whenever you want."],
+  ["Review your scorecard", "See your score by skill and which answers to rework before the real thing."],
+];
+
+const TYPES = [
+  { icon: "chats", title: "HR and behavioral", text: "Situational and teamwork questions" },
+  { icon: "code", title: "Technical", text: "Concepts and hands on knowledge" },
+  { icon: "check", title: "Coding", text: "Algorithms, talked through" },
+  { icon: "wrench", title: "System design", text: "Architecture and trade offs" },
+  { icon: "briefcase", title: "Mixed", text: "A balanced round of everything" },
+  { icon: "target", title: "Custom", text: "You choose the focus and topics" },
+];
+
+const FAQ: [string, string][] = [
+  ["Who is this for?", "Students and freshers preparing for campus rounds and first roles, and working professionals preparing for a job change or promotion."],
+  ["What do I need to start?", "A modern browser, a microphone and a quiet room. You are asked for microphone permission when the interview begins."],
+  ["How long is an interview?", "You choose when you set it up: from 15 to 90 minutes and from 3 to 20 questions."],
+  ["What can I practice?", "HR and behavioral, technical, coding, system design, mixed rounds and custom focus areas. You can also add a job description so the questions match a specific role."],
+  ["What is in the scorecard?", "An overall score, a breakdown by skill, strengths and improvements for each question, and recommendations for what to practice next."],
+  ["Which languages are supported?", "English (US and UK), Hindi, Spanish, French and German."],
+  ["Is my voice recorded?", "We ask for your consent before the microphone is used. Your interview is saved as a text transcript so it can be scored. The privacy policy explains what is stored."],
+  ["Can I do more than one interview?", "Yes. Each interview gets its own scorecard. Daily limits apply to keep the service available for everyone."],
+];
+
+const MicrophoneIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+    <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h2c0 2.76 2.24 5 5 5s5-2.24 5-5h-2v-6z" />
+  </svg>
+);
+
+const TargetIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+    <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z" />
+  </svg>
+);
+
+const ChatsIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 0h-2v-2h2v2z" />
+  </svg>
+);
+
+const CodeIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+  </svg>
+);
+
+const CheckIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+  </svg>
+);
+
+const WrenchIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M18.4 10.6l-6.7 6.7c-1.2 1.2-3.1 1.2-4.3 0l-2.6-2.6c-.4-.4-.4-1 0-1.4l6.7-6.7c1.2-1.2 3.1-1.2 4.3 0l2.6 2.6c.4.4.4 1 0 1.4z" />
+  </svg>
+);
+
+const BriefcaseIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M21 20V10c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM5 10h14v10H5v-10z" />
+    <path d="M19 2h-2V8H7V2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+  </svg>
+);
+
+const LockIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2h-1V6c0-2.76 2.24-5 5-5s5 2.24 5 5z" />
+  </svg>
+);
+
+const ShieldCheckIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 13c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7zm-1-9l-2 2 3 3-4 4 .8.8 3.2-3.2 4 4 .8-.8-5-5-.8-.8z" />
+  </svg>
+);
+
+const WaveformIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M3.5 13H2v-2h1.5v-2H2v-2h1.5V7H2V5.5H3.5v9H2v-2h1.5v-2H2v-2h1.5v-2zM7 17.5v-3.5H5.5V11h3v3.5H11V7h-3v3.5H7v6.5zM13 17.5v-3.5h-1.5V11h3v3.5H17V7h-3v3.5h4.5v3.5H13zM21.5 13H20v-2h1.5v-2H20v-2h1.5V7H20V5.5H21.5v9H20v-2h1.5v-2H20v-2h1.5v-2z" />
+  </svg>
+);
+
+export default async function Home() {
+  const { record } = await getCurrent();
+  const dashboardHref = record
+    ? record.onboardingDone && record.careerStage
+      ? dashboardFor(record.careerStage)
+      : "/onboarding"
+    : undefined;
+  const ctaHref = dashboardHref ?? "/sign-up";
+  const ctaLabel = dashboardHref ? "Open your dashboard" : "Start your first interview";
+
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
+
+  return (
+    <div className="lp">
+      <LandingHeader dashboardHref={dashboardHref} />
+      <LandingEffects />
+      <main id="main">
+        <section className="lp-hero" aria-labelledby="hero-title" style={{ padding: "80px 24px", background: "var(--color-background-body)" }}>
+          <div className="lp-page lp-hero-grid" style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "center" }}>
+            <div>
+              <Heading level={1} id="hero-title" style={{ fontSize: "clamp(32px, 5vw, 56px)", lineHeight: 1.1, marginBottom: 16 }}>
+                Say your answers out loud before the real interview
+              </Heading>
+              <Text type="body" color="secondary" style={{ fontSize: 18, lineHeight: 1.6, marginBottom: 24, maxWidth: 500 }}>
+                InterviewPilot is an AI interviewer you can talk to. It asks questions for your target role, listens to your answers and
+                sends back a scorecard that shows what to fix.
+              </Text>
+              <VStack gap={3} hAlign="start" style={{ marginBottom: 32 }}>
+                <Link href={ctaHref}>
+                  <Button label={ctaLabel} variant="primary" size="lg" icon={<Icon icon="chevronRight" size="md" />} />
+                </Link>
+                <Link href="#how" variant="ghost" size="base" style={{ textAlign: "center" }}>
+                  See how it works
+                </Link>
+              </VStack>
+              <HStack gap={4} wrap="wrap" style={{ marginTop: 24 }}>
+                {FACTS.map(([n, l]) => (
+                  <VStack key={l} gap={1} hAlign="center">
+                    <Heading level={2} accessibilityLevel={3} style={{ fontSize: 36, lineHeight: 1 }}>{n}</Heading>
+                    <Text type="supporting" color="secondary">{l}</Text>
+                  </VStack>
+                ))}
+              </HStack>
+            </div>
+
+            <figure className="lp-mock" aria-label="Illustration of the live interview screen" style={{ position: "relative" }}>
+              <div className="lp-mock-top" style={{ display: "flex", gap: 12, marginBottom: 16, justifyContent: "flex-end" }}>
+                <span className="chip" style={{ background: "var(--color-background-muted)", padding: "4px 12px", borderRadius: "999px", fontSize: 12 }}>Example session</span>
+                <span className="vr-live" data-pulse="true" style={{ background: "var(--color-accent)", color: "var(--color-on-accent)", padding: "4px 12px", borderRadius: "999px", fontSize: 12, fontWeight: 600, display: "flex", alignItems: "center" }}>
+                  Live
+                </span>
+              </div>
+              <div className="lp-mock-orb" aria-hidden="true" style={{ width: 200, height: 200, borderRadius: "50%", background: "radial-gradient(circle at 30% 30%, var(--color-accent), transparent 70%)", display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
+                <span className="ring" style={{ position: "absolute", inset: 0, border: "2px solid var(--color-accent)", borderRadius: "50%", opacity: 0.3, animation: "pulse 2s ease-out infinite" }} />
+                <span className="ring" style={{ position: "absolute", inset: 16, border: "2px solid var(--color-accent)", borderRadius: "50%", opacity: 0.2, animation: "pulse 2s ease-out infinite 0.5s" }} />
+                <span className="core" style={{ position: "relative", zIndex: 1 }}>
+                  <Icon icon={WaveformIcon} size="lg" color="accent" />
+                </span>
+              </div>
+              <div className="lp-bubble" style={{ background: "var(--color-background-card)", padding: 16, borderRadius: 16, marginTop: 16, border: "1px solid var(--color-border)" }}>
+                <small style={{ fontSize: 12, color: "var(--color-text-secondary)", display: "block", marginBottom: 4 }}>Interviewer</small>
+                Tell me about a time you had to change your approach halfway through a project.
+              </div>
+              <div className="lp-bubble you" style={{ background: "var(--color-accent)", color: "var(--color-on-accent)", padding: 16, borderRadius: 16, marginTop: 12, marginLeft: "auto", maxWidth: "70%", border: "1px solid var(--color-border)" }}>
+                <small style={{ fontSize: 12, opacity: 0.8, display: "block", marginBottom: 4 }}>You</small>
+                We were two weeks in when the requirements changed, so I split the work into…
+              </div>
+              <figcaption className="lp-mock-note" style={{ fontSize: 12, color: "var(--color-text-secondary)", textAlign: "center", marginTop: 12 }}>Illustration of the interview screen, not a real transcript.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section className="lp-tagline" aria-label="Our approach" style={{ padding: "48px 24px", background: "var(--color-background-surface)" }}>
+          <div className="lp-page" style={{ maxWidth: 1200, margin: "0 auto" }}>
+            <div style={{ textAlign: "center", fontSize: "clamp(18px, 3vw, 24px)", lineHeight: 1.5, maxWidth: 800, margin: "0 auto", fontWeight: 500 }}>
+              {TAGLINE.split(" ").map((w, i) => (
+                <>
+                  <span key={i} style={{ display: "inline-block" }}>{w}</span>
+                  <span> </span>
+                </>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="why" aria-labelledby="why-title" style={{ padding: "80px 24px", background: "var(--color-background-body)" }}>
+          <div className="lp-page" style={{ maxWidth: 1200, margin: "0 auto" }}>
+            <VStack gap={24} hAlign="start" style={{ marginBottom: 48 }}>
+              <Text type="label" color="secondary" weight="semibold">Why practice out loud</Text>
+              <Heading level={2} id="why-title" style={{ fontSize: "clamp(28px, 4vw, 40px)", lineHeight: 1.2 }}>
+                Reading answers silently feels like practice. It is not.
+              </Heading>
+              <Text type="body" color="secondary" style={{ fontSize: 18, lineHeight: 1.6, maxWidth: 600 }}>
+                In the room you have to find the words while someone watches. InterviewPilot gives you that pressure in private, as often as
+                you want, with feedback you can act on.
+              </Text>
+            </VStack>
+            <Grid columns={{minWidth: 300, max: 2, repeat: "fit"}} gap={4}>
+              {BENEFITS.map((b) => (
+                <Card key={b.title} padding={6} style={{ height: "100%" }}>
+                  <VStack gap={3} hAlign="start">
+                    <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--color-accent)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Icon icon={b.icon} size="lg" color="accent" />
+                    </div>
+                    <Heading level={3} accessibilityLevel={3}>{b.title}</Heading>
+                    <Text type="body" color="secondary">{b.text}</Text>
+                  </VStack>
+                </Card>
+              ))}
+            </Grid>
+          </div>
+        </section>
+
+        <section id="how" aria-labelledby="how-title" style={{ padding: "80px 24px", background: "var(--color-background-surface)" }}>
+          <div className="lp-page" style={{ maxWidth: 1200, margin: "0 auto" }}>
+            <VStack gap={24} hAlign="start" style={{ marginBottom: 48 }}>
+              <Text type="label" color="secondary" weight="semibold">How it works</Text>
+              <Heading level={2} id="how-title" style={{ fontSize: "clamp(28px, 4vw, 40px)", lineHeight: 1.2 }}>
+                From setup to scorecard in three steps
+              </Heading>
+            </VStack>
+            <Grid columns={{minWidth: 300, max: 3, repeat: "fit"}} gap={4}>
+              {STEPS.map(([t, d]) => (
+                <Card key={t} padding={6} style={{ height: "100%" }}>
+                  <VStack gap={3} hAlign="start">
+                    <Heading level={3} accessibilityLevel={3}>{t}</Heading>
+                    <Text type="body" color="secondary">{d}</Text>
+                  </VStack>
+                </Card>
+              ))}
+            </Grid>
+          </div>
+        </section>
+
+        <section id="practice" aria-labelledby="practice-title" style={{ padding: "80px 24px", background: "var(--color-background-body)" }}>
+          <div className="lp-page" style={{ maxWidth: 1200, margin: "0 auto" }}>
+            <VStack gap={24} hAlign="start" style={{ marginBottom: 48 }}>
+              <Text type="label" color="secondary" weight="semibold">What you can practice</Text>
+              <Heading level={2} id="practice-title" style={{ fontSize: "clamp(28px, 4vw, 40px)", lineHeight: 1.2 }}>
+                Pick the round you are most afraid of
+              </Heading>
+              <Text type="body" color="secondary" style={{ fontSize: 18, lineHeight: 1.6, maxWidth: 600 }}>
+                Set the difficulty, the style and the language, then add a job description to aim at one specific role.
+              </Text>
+            </VStack>
+            <Grid columns={{minWidth: 280, max: 3, repeat: "fit"}} gap={4}>
+              {TYPES.map((t) => (
+                <Card key={t.title} padding={6} style={{ height: "100%" }}>
+                  <VStack gap={3} hAlign="start">
+                    <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--color-background-muted)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Icon icon={t.icon} size="lg" color="secondary" />
+                    </div>
+                    <VStack gap={1} hAlign="start">
+                      <Heading level={3} accessibilityLevel={3}>{t.title}</Heading>
+                      <Text type="supporting" color="secondary">{t.text}</Text>
+                    </VStack>
+                  </VStack>
+                </Card>
+              ))}
+            </Grid>
+          </div>
+        </section>
+
+        <section id="privacy" aria-labelledby="privacy-title" style={{ padding: "80px 24px", background: "var(--color-background-surface)" }}>
+          <div className="lp-page lp-trust" style={{ maxWidth: 1200, margin: "0 auto" }}>
+            <VStack gap={24} hAlign="start" style={{ marginBottom: 48 }}>
+              <Text type="label" color="secondary" weight="semibold">Your voice, your control</Text>
+              <Heading level={2} id="privacy-title" style={{ fontSize: "clamp(28px, 4vw, 40px)", lineHeight: 1.2 }}>
+                Nothing is recorded until you agree
+              </Heading>
+              <Text type="body" color="secondary" style={{ fontSize: 18, lineHeight: 1.6, maxWidth: 600 }}>
+                Practice is personal. Here is what happens to your data.
+              </Text>
+            </VStack>
+            <VStack gap={4}>
+              <Card padding={6}>
+                <HStack gap={3} vAlign="start">
+                  <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--color-background-muted)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Icon icon="microphone" size="lg" color="secondary" />
+                  </div>
+                  <VStack gap={1} hAlign="start">
+                    <Heading level={3} accessibilityLevel={3}>Consent comes first</Heading>
+                    <Text type="body" color="secondary">We ask before the microphone is used, and you can end an interview at any time.</Text>
+                  </VStack>
+                </HStack>
+              </Card>
+              <Card padding={6}>
+                <HStack gap={3} vAlign="start">
+                  <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--color-background-muted)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Icon icon={LockIcon} size="lg" color="secondary" />
+                  </div>
+                  <VStack gap={1} hAlign="start">
+                    <Heading level={3} accessibilityLevel={3}>Passwords are stored as hashes</Heading>
+                    <Text type="body" color="secondary">We never keep your password in a readable form.</Text>
+                  </VStack>
+                </HStack>
+              </Card>
+              <Card padding={6}>
+                <HStack gap={3} vAlign="start">
+                  <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--color-background-muted)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Icon icon={ShieldCheckIcon} size="lg" color="secondary" />
+                  </div>
+                  <VStack gap={1} hAlign="start">
+                    <Heading level={3} accessibilityLevel={3}>Interviews are saved as text</Heading>
+                    <Text type="body" color="secondary">The transcript is kept so it can be scored. Read the <Link href="/privacy" style={{ textDecoration: "underline" }}>privacy policy</Link> for details.</Text>
+                  </VStack>
+                </HStack>
+              </Card>
+            </VStack>
+          </div>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-title" style={{ padding: "80px 24px", background: "var(--color-background-body)" }}>
+          <div className="lp-page" style={{ maxWidth: 1200, margin: "0 auto" }}>
+            <VStack gap={24} hAlign="start" style={{ marginBottom: 48 }}>
+              <Text type="label" color="secondary" weight="semibold">Questions</Text>
+              <Heading level={2} id="faq-title" style={{ fontSize: "clamp(28px, 4vw, 40px)", lineHeight: 1.2 }}>
+                Things people ask before they start
+              </Heading>
+            </VStack>
+            <VStack gap={3}>
+              {FAQ.map(([q, a]) => (
+                <details key={q} style={{ border: "1px solid var(--color-border)", borderRadius: "var(--radius-container)", padding: 16, background: "var(--color-background-card)" }}>
+                  <summary style={{ cursor: "pointer", fontWeight: 600, fontSize: 16, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    {q}
+                    <Icon icon="chevronDown" size="md" color="secondary" />
+                  </summary>
+                  <Text type="body" color="secondary" style={{ marginTop: 12 }}>{a}</Text>
+                </details>
+              ))}
+            </VStack>
+          </div>
+        </section>
+
+        <section aria-labelledby="final-title" style={{ padding: "80px 24px", background: "var(--color-background-surface)" }}>
+          <div className="lp-page" style={{ maxWidth: 1200, margin: "0 auto", textAlign: "center" }}>
+            <VStack gap={24} hAlign="center">
+              <Heading level={2} id="final-title" style={{ fontSize: "clamp(28px, 4vw, 40px)", lineHeight: 1.2 }}>
+                Say your answers out loud before the real interview
+              </Heading>
+              <Text type="body" color="secondary" style={{ fontSize: 18, lineHeight: 1.6, maxWidth: 600 }}>
+                No payment details are asked for. Set up an interview, speak your answers and see your scorecard.
+              </Text>
+              <Link href={ctaHref}>
+                <Button label={ctaLabel} variant="primary" size="lg" icon={<Icon icon="chevronRight" size="md" />} />
+              </Link>
+            </VStack>
+          </div>
+        </section>
+      </main>
+      <LandingFooter />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+    </div>
+  );
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "AssessmentResponse" ADD COLUMN "tries" INTEGER NOT NULL DEFAULT 0, ADD COLUMN "lockedUntil" TIMESTAMP(3), ADD COLUMN "evaluatedAt" TIMESTAMP(3), ADD COLUMN "lastError" TEXT;
